@@ -49,6 +49,11 @@ mkdir -p "$keep"
 for ref in "${refs[@]}"; do
     [[ "$ref" =~ ^[A-Za-z0-9._/-]{1,100}$ ]] || { echo "not a branch or a tag: $ref" >&2; exit 1; }
     dir="$keep/${ref//\//-}"
-    [ -d "$dir" ] || git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$ref" "$repo" "$dir"
+    # A release that is listed and no longer there (its tag deleted with
+    # its release) is said as that, with what puts the list right.
+    [ -d "$dir" ] || git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$ref" "$repo" "$dir" || {
+        echo "AerieOS at $ref could not be checked out from $repo: if that release was deleted, aerieos-releases still lists it, and tools/aerieos-release.py TAG --only (TAG the oldest release still served) takes the ones before it off" >&2
+        exit 1
+    }
     printf -- '--builderbot\n%s=%s\n' "$ref" "$dir"
 done
