@@ -75,11 +75,27 @@ jobs:
         run: |
           set -euo pipefail
           code=0
-          python3 "${AERIEOS}/tools/pins.py" --catalog . check || code=$?
-          # 0: nothing would move. 3: something would. Anything else is an error.
+          said="${RUNNER_TEMP}/check.txt"
+          python3 "${AERIEOS}/tools/pins.py" --catalog . check | tee "${said}" || code=$?
+          # 0: nothing would move. 3: something would. 1 with rows that could
+          # not be asked (a vendor's page down, its certificate out of date, a
+          # host that answers too many requests) is those rows' news and not
+          # the others': each is said and stays where it is, as the move below
+          # leaves it, and what would move is still proposed. Anything else is
+          # an error.
+          unasked="$(grep -c ': could not be asked: ' "${said}" || true)"
           case "${code}" in
             0) echo "nothing would move: nothing is proposed"; echo "moves=" >> "${GITHUB_OUTPUT}" ;;
             3) echo "moves=1" >> "${GITHUB_OUTPUT}" ;;
+            1)
+              [ "${unasked}" -gt 0 ] || exit 1
+              names="$(grep ': could not be asked: ' "${said}" | cut -d: -f1 | sort -u | paste -sd' ' | tr -cd 'A-Za-z0-9 ._-')"
+              echo "::warning::${unasked} row(s) could not be asked and stay where they are: ${names}"
+              if grep -Eq '^[1-9][0-9]* row\(s\) would move' "${said}"; then
+                echo "moves=1" >> "${GITHUB_OUTPUT}"
+              else
+                echo "nothing else would move: nothing is proposed"; echo "moves=" >> "${GITHUB_OUTPUT}"
+              fi ;;
             *) exit "${code}" ;;
           esac
       - name: Move the pins, and write the entries of the folders that changed
