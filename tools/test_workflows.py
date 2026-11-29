@@ -66,8 +66,8 @@ def scripts(name):
 class Every(unittest.TestCase):
     """What holds for every workflow."""
 
-    def test_the_workflows_are_the_four(self):
-        self.assertEqual(NAMES, ["check.yml", "pins.yml", "sign.yml", "whose.yml"])
+    def test_the_workflows_are_the_five(self):
+        self.assertEqual(NAMES, ["check.yml", "fresh.yml", "pins.yml", "sign.yml", "whose.yml"])
 
     def test_every_action_is_named_by_its_full_commit_with_its_version_beside_it(self):
         seen = 0
@@ -115,7 +115,7 @@ class Every(unittest.TestCase):
                 self.assertNotIn("${{", script, f"{name}: {script[:200]}")
         self.assertGreaterEqual(sum(len(scripts(n)) for n in NAMES), 12)
 
-    def test_a_token_that_can_write_is_given_to_two_jobs_and_no_other(self):
+    def test_a_token_that_can_write_is_given_to_three_jobs_and_no_other(self):
         writers = {}
         for name in NAMES:
             # Every workflow starts from read alone.
@@ -123,7 +123,7 @@ class Every(unittest.TestCase):
             for job, body in jobs(name).items():
                 if re.search(r":\s*write\b", body):
                     writers[f"{name}:{job}"] = body
-        self.assertEqual(sorted(writers), ["pins.yml:propose", "sign.yml:sign"])
+        self.assertEqual(sorted(writers), ["fresh.yml:fresh", "pins.yml:propose", "sign.yml:sign"])
         # Neither runs a program from a pull request, a branch or the
         # network: pins' proposer runs git and gh alone...
         self.assertNotRegex(writers["pins.yml:propose"], r"\b(python3?|pip|npm|uv|bash|sh) ")
@@ -138,6 +138,8 @@ class Every(unittest.TestCase):
                 self.assertEqual(args, '-m venv "${RUNNER_TEMP}/venv"')
             else:
                 self.assertRegex(args, r"^-I held/tools/catalog-sign\.py (sign|verify) ", (prog, args))
+        # ...and the one that says which index is current is held to its own
+        # limits (Fresh, below).
 
 
 class Sign(unittest.TestCase):
@@ -180,6 +182,59 @@ class Sign(unittest.TestCase):
         # No job but the signer keeps the token after its checkout.
         for job in ("check", "installs"):
             self.assertEqual(j[job].count("uses: actions/checkout@"), j[job].count("persist-credentials: false"), job)
+
+
+class Fresh(unittest.TestCase):
+    """The weekly statement of which signed index is current: main's tools
+    alone, a key that can say nothing else, and the branch fresh the one
+    place it writes."""
+
+    def test_it_runs_from_main_and_never_for_a_pull_request(self):
+        whole, j = code("fresh.yml"), jobs("fresh.yml")
+        self.assertEqual(sorted(j), ["fresh"])
+        self.assertNotRegex(whole, r"\n  pull_request(_target)?:")
+        self.assertRegex(whole, r"\non:\n  schedule:\n    - cron: \"[^\"]+\"\n  push:\n    branches: \[main\]\n    paths: \[index\.json, index\.sig\]\n  workflow_dispatch:\n")
+        # Started by hand from another branch, it does nothing: the job is main's.
+        self.assertIn("if: github.ref == 'refs/heads/main'", j["fresh"])
+        # One checkout, of main, whatever the run was started on.
+        self.assertEqual(whole.count("uses: actions/checkout@"), 1)
+        self.assertRegex(j["fresh"], r"uses: actions/checkout@[0-9a-f]{40}[^\n]*\n\s+with:\n\s+ref: main\n")
+        self.assertNotRegex(whole, r"uses: \./")
+
+    def test_its_key_is_the_freshness_key_and_no_other(self):
+        whole, j = code("fresh.yml"), jobs("fresh.yml")
+        self.assertIn("environment: fresh", j["fresh"])
+        self.assertEqual(re.findall(r"secrets\.([A-Z_]+)", whole), ["CATALOG_FRESH_KEY"])
+        # The maintainers' signing key is the sign workflow's alone.
+        self.assertEqual([n for n in NAMES if "CATALOG_SIGNING_KEY" in code(n)], ["sign.yml"])
+        self.assertEqual([n for n in NAMES if "CATALOG_FRESH_KEY" in code(n)], ["fresh.yml"])
+        # The key's file is taken away in the step that wrote it.
+        self.assertIn('rm -f "${key}"', j["fresh"])
+
+    def test_it_runs_mains_signing_tool_and_nothing_else(self):
+        lines = [ln.strip() for s in scripts("fresh.yml") for ln in s.splitlines() if ln.strip()]
+        # Every line that starts a python or a pip, however it is named...
+        ran = [ln for ln in lines if re.match(r'"?[^\s"]*(python3?|pip|\$\{python\})"? ', ln)]
+        self.assertEqual(ran, [
+            'python3 -m venv "${RUNNER_TEMP}/venv"',
+            '"${RUNNER_TEMP}/venv/bin/pip" install --require-hashes --no-deps --only-binary :all: -r tools/sign-requirements.txt',
+            '"${python}" -I tools/catalog-sign.py verify catalog.pub',
+            '"${python}" -I tools/catalog-sign.py fresh "${key}"'])
+        # ...and no other interpreter, fetch or borrowed script is started.
+        for ln in lines:
+            self.assertNotRegex(ln, r"^(bash|sh|npm|npx|node|uv|make|curl|wget|eval|source|\.) ", ln)
+        # Only an index the maintainers signed is said current: verified first.
+        whole = code("fresh.yml")
+        self.assertLess(whole.index("catalog-sign.py verify catalog.pub"), whole.index('catalog-sign.py fresh "${key}"'))
+
+    def test_it_writes_the_branch_fresh_and_nothing_else(self):
+        pushes = [ln.strip() for s in scripts("fresh.yml") for ln in s.splitlines() if re.search(r"\bgit push\b", ln)]
+        self.assertEqual(pushes, ["git push --force origin HEAD:refs/heads/fresh"])
+        # ...as one commit of the statement and its signature, on a branch with no history.
+        whole = code("fresh.yml")
+        self.assertIn("git checkout --orphan fresh-next", whole)
+        self.assertEqual([ln.strip() for ln in whole.splitlines() if re.match(r"\s*git add\b", ln)], ["git add fresh.json fresh.sig"])
+        self.assertNotRegex(whole, r"\bgh (pr|api|release)\b")
 
 
 class Whose(unittest.TestCase):
