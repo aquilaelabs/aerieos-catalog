@@ -11,6 +11,8 @@ itself is.
 import glob
 import os
 import re
+import subprocess
+import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -182,6 +184,44 @@ class Sign(unittest.TestCase):
         # No job but the signer keeps the token after its checkout.
         for job in ("check", "installs"):
             self.assertEqual(j[job].count("uses: actions/checkout@"), j[job].count("persist-credentials: false"), job)
+
+
+class Pins(unittest.TestCase):
+    """The scheduled look, its deciding step run as the runner runs it, with a
+    stand-in for the pin tool: what it says and how it ends."""
+
+    def decide(self, lines, code):
+        step = [s for s in scripts("pins.yml") if "pins.py\" --catalog . check" in s]
+        self.assertEqual(len(step), 1)
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, "aerieos", "tools"))
+        with open(os.path.join(d, "aerieos", "tools", "pins.py"), "w", encoding="utf-8") as f:
+            f.write("import sys\nprint(%r)\nsys.exit(%d)\n" % ("\n".join(lines), code))
+        out = os.path.join(d, "output")
+        open(out, "w").close()
+        p = subprocess.run(["bash", "-c", step[0]], capture_output=True, text=True, check=False, cwd=d,
+                           env={"PATH": os.environ["PATH"], "AERIEOS": os.path.join(d, "aerieos"), "RUNNER_TEMP": d, "GITHUB_OUTPUT": out})
+        with open(out, encoding="utf-8") as f:
+            return p.returncode, f.read().strip(), p.stdout
+
+    def test_nothing_to_move_proposes_nothing_and_something_proposes(self):
+        self.assertEqual(self.decide(["nginx: nothing to move", "nothing would move"], 0)[:2], (0, "moves="))
+        self.assertEqual(self.decide(["nginx: its image would move", "1 row(s) would move"], 3)[:2], (0, "moves=1"))
+
+    def test_a_row_that_could_not_be_asked_does_not_hold_the_others(self):
+        # The pin tool ends 1 when any row could not be asked, whatever else would move.
+        code, said, out = self.decide(["office: could not be asked: it could not be reached: certificate has expired",
+                                       "nginx: its image would move", "16 row(s) would move"], 1)
+        self.assertEqual((code, said), (0, "moves=1"))
+        self.assertIn("::warning::1 row(s) could not be asked and stay where they are: office", out)
+        # ...and with nothing else to move, nothing is proposed and the run is not a failure.
+        code, said, out = self.decide(["office: could not be asked: it could not be reached", "nothing would move"], 1)
+        self.assertEqual((code, said), (0, "moves="))
+        self.assertIn("::warning::1 row(s) could not be asked", out)
+
+    def test_any_other_failure_of_the_tool_is_the_jobs(self):
+        self.assertEqual(self.decide(["usage: pins.py check"], 1)[:2], (1, ""))
+        self.assertEqual(self.decide(["Traceback (most recent call last):"], 2)[:2], (2, ""))
 
 
 class Fresh(unittest.TestCase):

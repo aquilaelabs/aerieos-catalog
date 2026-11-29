@@ -374,7 +374,10 @@ newer version arrives as a change here, in three steps:
    download's `track` and `found`, a recipe's resolver, the registry for an
    image's tag). Where something would move, it moves it, writes the
    entries of the folders that changed, and opens a pull request that says
-   what moved from what to what. It moves Aerie's own packs only.
+   what moved from what to what. It moves Aerie's own packs only. A pack
+   that could not be asked (its vendor's page down, a certificate out of
+   date) stays where it is and is named in a warning on the run; the
+   others still move.
 2. **A person reviews.** A maintainer reads what moved.
 3. **The sign workflow publishes.** The job holds no key and signs
    nothing. A maintainer runs the sign workflow for the pull request's
