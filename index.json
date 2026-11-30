@@ -6,7 +6,7 @@
   "5": "0.9.0-dev.6645"
  },
  "version": 1,
- "generated": "2026-11-29T23:48:51Z",
+ "generated": "2026-11-30T17:02:21Z",
  "packs": [
   {
    "name": "jdk",
@@ -405,9 +405,9 @@
   {
    "name": "audio",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+   "commit": "16da830fc84e91b73b2d5afa82dc6158a49d72c3",
    "path": "packs/official/audio",
-   "sha256": "50a87277ba6138c563cc852b6fb681bebebefc8beab2dcb287842013a51651d5",
+   "sha256": "2c6e18c6d1a2bac2da5485a654fb0540d3a816fd224db08e49ff020700548b30",
    "tier": "official",
    "withdrawn": false,
    "about": "What aerie tool sound say and hear run: piper turns text into speech, and whisper turns a recording back into text with its times. About 800 MB.",
@@ -419,7 +419,7 @@
    "maker": "AerieOS",
    "framework": "5.1",
    "held": "pinned",
-   "shipped_rev": 3,
+   "shipped_rev": 4,
    "topics": [
     "media",
     "ai"
@@ -475,9 +475,9 @@
   {
    "name": "diagrams",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+   "commit": "16da830fc84e91b73b2d5afa82dc6158a49d72c3",
    "path": "packs/official/diagrams",
-   "sha256": "e4a9d33f09f20301908ffc11f99c7b636f57ca4e946429d15deb7d38e4148876",
+   "sha256": "55ce97191f31290b68f3557722115ed68eb2dc9cefbe8bd62245684778b908f4",
    "tier": "official",
    "withdrawn": false,
    "about": "What aerie tool diagrams runs: PlantUML and Mermaid, diagrams drawn from text. Needs jdk and playwright beside it.",
@@ -489,7 +489,7 @@
    "maker": "AerieOS",
    "framework": "5.1",
    "held": "pinned",
-   "shipped_rev": 3,
+   "shipped_rev": 4,
    "topics": [
     "documents"
    ],
@@ -498,9 +498,9 @@
   {
    "name": "documents",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+   "commit": "16da830fc84e91b73b2d5afa82dc6158a49d72c3",
    "path": "packs/official/documents",
-   "sha256": "041f9f35105efd25060cb557cdd645daca9945afe7c6f3361a2766d1bee44e3a",
+   "sha256": "a5166b3abf59af9c40cc085772e164fa4b5649e8ce8d83d96fbd0d76ed5a71ad",
    "tier": "official",
    "withdrawn": false,
    "about": "What aerie tool docs runs: reads a PDF, Word document, slide deck or spreadsheet as Markdown, draws a PDF's pages as pictures, and converts with pandoc. Also lets Claude Code read PDFs. About 650 MB.",
@@ -512,7 +512,7 @@
    "maker": "AerieOS",
    "framework": "5.1",
    "held": "pinned",
-   "shipped_rev": 3,
+   "shipped_rev": 4,
    "topics": [
     "documents"
    ],
