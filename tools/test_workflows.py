@@ -318,9 +318,15 @@ class Whose(unittest.TestCase):
         self.assertNotIn("secrets.", whole)
         self.assertNotIn("--outside", whole)
         self.assertEqual(whole.count("uses: actions/checkout@"), whole.count("persist-credentials: false"))
-        # Two verdicts: the one that reads the entries runs no third
-        # party's code, and the installs are a job of their own.
-        self.assertEqual(sorted(j), ["index", "installs"])
+        # Three verdicts: the one that reads the entries runs no third
+        # party's code, the installs are a job of their own, and a pull
+        # request's merge is held to the signature apart from both: red
+        # from the day the index moves until the sign workflow has run.
+        self.assertEqual(sorted(j), ["index", "installs", "signed"])
+        self.assertIn("if: github.event_name == 'pull_request'", j["signed"])
+        self.assertIn("tools/catalog-sign.py verify catalog.pub", j["signed"])
+        self.assertNotIn("catalog-check.py", j["signed"])
+        self.assertNotIn("needs:", j["signed"])
         self.assertNotRegex(j["index"], r"--run-installs|--installs-only")
         ran = [ln for ln in j["installs"].splitlines() if "catalog-check.py" in ln]
         self.assertTrue(len(ran) == 1 and "--installs-only" in ran[0], ran)

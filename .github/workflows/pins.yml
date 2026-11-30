@@ -217,7 +217,7 @@ jobs:
             echo
             echo "Two commits: the packs, then the index that pins that commit. The catalog's check passed on them before this was opened, by every AerieOS release listed."
             echo
-            echo "This job holds no signing key and signed nothing: index.sig here is the earlier index's. Before merging, a maintainer reads what moved, then runs the sign workflow for \`${BRANCH}\`, which checks every entry again and commits the signed index to this branch."
+            echo "This job holds no signing key and signed nothing: index.sig here is the earlier index's. Before merging, a maintainer reads what moved, then runs the sign workflow for \`${BRANCH}\`, which checks every entry again and commits the signed index to this branch. The check's job \`signed\` is red until it has."
             echo
             echo "The check workflow does not start by itself on a pull request this job opens. Close and reopen it to run it here."
           } > "${body}"

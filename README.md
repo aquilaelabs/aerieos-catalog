@@ -32,7 +32,9 @@ kind. [Submitting a pack](#submitting-a-pack), below, is its short form.
   of this repository's environment `sign`, and the `sign` workflow, run by
   hand from `main` with the branch that holds a changed index named,
   checks every entry, stamps and signs the index and commits `index.json`
-  and `index.sig` to that branch. What is handed the key is `main`'s: the
+  and `index.sig` to that branch; until it has, the check's job `signed`
+  is red on that branch's pull request, which holds the index as the merge
+  would leave it to its signature. What is handed the key is `main`'s: the
   workflow, the tools it runs and the library it installs
   (`tools/sign-requirements.txt`, each file held to its sha256) are the
   copies `main` has, the branch is read as data, and the job that holds
