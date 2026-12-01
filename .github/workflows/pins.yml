@@ -103,7 +103,7 @@ jobs:
         if: steps.check.outputs.moves == '1'
         env:
           AERIEOS: ${{ steps.aerieos.outputs.dir }}
-          UNATTENDED: ${{ vars.AGENT_PINS_UNATTENDED }}
+          UNATTENDED: ${{ vars.PINS_UNATTENDED }}
         run: |
           set -euo pipefail
           branch="pins/$(date -u +%Y-%m-%d)"
@@ -121,12 +121,19 @@ jobs:
             echo "left as it was, for its owner to move: ${path}" | tee -a "${said}"
             git checkout -- "${path}" 2>/dev/null || rm -rf -- "${path}"
           done
-          # The coding agents' pins are the agent pins workflow's where a
-          # maintainer turned it on: signed and landed by it every day,
-          # never proposed here beside it.
+          # Where a maintainer turned the moved pins workflow on, what it
+          # signs and lands by itself is not proposed here beside it: this
+          # proposal is what it left for a person, each pack it names in
+          # held.txt on the branch seen, with why.
           if [ "${UNATTENDED}" = 1 ]; then
-            git checkout -- packs/agents 2>/dev/null || true
-            echo "the coding agents' pins are left to the agent pins workflow" | tee -a "${said}"
+            held="$(git show origin/seen:held.txt 2>/dev/null | cut -d' ' -f1 | grep -E '^packs/[a-z]+/[a-z0-9][a-z0-9-]*$' || true)"
+            mapfile -t mine < <(git status --porcelain -- packs | cut -c4- | grep -E '^packs/(official|agents|services|aerie|apps)/' || true)
+            for path in "${mine[@]}"; do
+              if ! printf '%s\n' "${held}" | grep -Fxq "$(printf '%s' "${path}" | cut -d/ -f1-3)"; then
+                git checkout -- "${path}" 2>/dev/null || true
+              fi
+            done
+            echo "pins the moved pins workflow signs by itself are left to it" | tee -a "${said}"
           fi
           mapfile -t folders < <(git status --porcelain -- packs | cut -c4- | cut -d/ -f1-3 | sort -u)
           if [ "${#folders[@]}" = 0 ]; then
@@ -190,8 +197,8 @@ jobs:
           fi
           # One proposal at a time: an earlier one still open is reviewed
           # first, and the next run proposes what is left to move. One that
-          # main has moved under (the coding agents' pins land there by
-          # themselves) can no longer be merged as it is: it is closed with
+          # main has moved under (the moved pins workflow lands there by
+          # itself) can no longer be merged as it is: it is closed with
           # its branch, and this run's proposal, made on top of main and
           # holding everything still to move, takes its place.
           mapfile -t open < <(gh pr list --state open --json number,headRefName --jq '.[] | select(.headRefName | startswith("pins/")) | "\(.number) \(.headRefName)"')

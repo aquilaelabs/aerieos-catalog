@@ -1,0 +1,337 @@
+#!/usr/bin/env python3
+"""Whether a change to the catalog is nothing but pins moved.
+
+    tools/moved-pins.py only --from REF     the tree's HEAD against the commit REF: exit 0, a line
+                                            for each pack whose pins moved, when that is all the
+                                            change is; exit 1 naming each thing that is more
+    tools/moved-pins.py one FILE            one pack file as the tree holds it against HEAD's: exit 0
+                                            when its change is moved pins and nothing else
+
+An install takes the pin its entry carries and asks nobody what is newest,
+so a newer version arrives as a change here: a download's version and
+digest, a lock's set of files, an image's digest, and the index's entry
+pinning the commit that holds them. That one shape is what the moved pins
+workflow signs and lands with nobody's approval (the environment
+sign-pins), and this is the gate in front of the key: read by main's own
+copy, over the change as data, before the signing job is handed anything
+and again over exactly what it is about to push.
+
+What passes, and nothing else:
+
+  - the files changed are a pack's manifest under packs/official, agents,
+    services or aerie (bbtool.json), a Docker app's compose.yml under
+    packs/apps, index.json and index.sig;
+  - in a manifest: a `version`, a `sha256` (one, or one for each platform
+    it named before), a `rev` one higher, an image's digest under the
+    name and tag it had, a lock's files (`files` beside a `lock`), and a
+    list of downloads (`fetch`) whose every download comes from a host the
+    pack already downloaded from, over https, lands in a folder it already
+    wrote to, and is otherwise one of the downloads it was (its platform,
+    how its newer version is found), as many as there were but for a
+    lock's own files. Every other word is as it was: the
+    steps, the variables, what an agent may do, what a service is given;
+  - in a compose file: an image's digest, on its own line, under the name
+    and tag it had;
+  - in the index: its date, and in the entry of each such pack its
+    `commit`, `sha256` and the rev it repeats. Every other entry is as it
+    was, and none is added or taken out.
+
+Whose a pin is, that each entry's archive is its sha256 and that every
+AerieOS release listed takes the entry are the catalog's own check's
+(tools/catalog-check.py), run beside this one.
+"""
+import collections
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.parse
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+# The catalog this reads: the one this file is in, or CATALOG_ROOT's, which
+# is how main's copy reads a branch as data.
+ROOT = os.environ.get("CATALOG_ROOT") or os.path.dirname(HERE)
+
+MANIFEST = re.compile(r"packs/(official|agents|services|aerie)/([a-z0-9][a-z0-9-]{0,40})/bbtool\.json")
+COMPOSE = re.compile(r"packs/(apps)/([a-z0-9][a-z0-9-]{0,40})/compose\.yml")
+SHA256 = re.compile(r"[0-9a-f]{64}")
+COMMIT = re.compile(r"[0-9a-f]{40}")
+VERSION = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]{0,79}")
+NUMBERS = re.compile(r"[0-9]{1,6}(\.[0-9]{1,6}){1,3}")
+IMAGE = re.compile(r"([A-Za-z0-9][A-Za-z0-9._/:-]{0,200})@sha256:([0-9a-f]{64})")
+IMAGE_LINE = re.compile(r"(\s*image:\s*)([A-Za-z0-9][A-Za-z0-9._/:-]{0,200})@sha256:([0-9a-f]{64})\s*")
+ALSO = ("index.json", "index.sig")
+ENTRY_MOVES = ("commit", "sha256", "install_rev", "shipped_rev")
+# What of one download is its pin, and not which download it is.
+PINNED = ("url", "to", "sha256", "version")
+
+
+def _is_sha(v, was=None):
+    """A digest, or one for each platform the earlier one named."""
+    if isinstance(v, str):
+        return bool(SHA256.fullmatch(v)) and (was is None or isinstance(was, str))
+    return (isinstance(v, dict) and bool(v) and all(isinstance(x, str) and SHA256.fullmatch(x) for x in v.values())
+            and (was is None or (isinstance(was, dict) and set(was) == set(v))))
+
+
+def _host(url):
+    try:
+        u = urllib.parse.urlsplit(url)
+    except ValueError:
+        return ""
+    return (u.hostname or "").lower() if u.scheme == "https" else ""
+
+
+def _form(d):
+    """Which download one is: everything of it but its pin."""
+    return json.dumps({k: v for k, v in d.items() if k not in PINNED}, sort_keys=True)
+
+
+def _fetch(old, new, path, why, moved, locked):
+    """A list of downloads, before and after; `locked`, beside a lock, whose
+    set of files a resolver writes whole."""
+    hosts = {_host(d.get("url") or "") for d in old} - {""}
+    dirs = {os.path.dirname(str(d.get("to") or "")) for d in old}
+    # A lock's file is its address, its place and its digest, for a platform
+    # or for all: how many there are is the resolver's. Any other download
+    # is one the pack names, and stays one of the same.
+    loose = lambda d: locked and set(d) - set(PINNED) <= {"platform"}
+    fixed_old = collections.Counter(_form(d) for d in old if not loose(d))
+    fixed_new = collections.Counter(_form(d) for d in new if not loose(d))
+    if fixed_old != fixed_new:
+        why.append(f"{path}: a download is no longer the download it was (more than its address's version, its place and its digest)")
+    lock_old = {_form(d) for d in old if loose(d)}
+    if any(_form(d) not in lock_old for d in new if loose(d)):
+        why.append(f"{path}: a file with no way of its own to be found, where the pack had none like it")
+    if sum(1 for d in old if "sha256" not in d) != sum(1 for d in new if "sha256" not in d):
+        why.append(f"{path}: a download gained or lost its sha256")
+    for d in new:
+        to, url = str(d.get("to") or ""), str(d.get("url") or "")
+        if _host(url) not in hosts:
+            why.append(f"{path}: {url[:100]} is not https from a host the pack already downloaded from")
+        if os.path.dirname(to) not in dirs or to.startswith("/") or ".." in to.split("/"):
+            why.append(f"{path}: {to[:100]} is not in a folder the pack already wrote to")
+        if "sha256" in d and not _is_sha(d["sha256"]):
+            why.append(f"{path}: a download's sha256 is not one")
+        if "version" in d and not (isinstance(d["version"], str) and VERSION.fullmatch(d["version"])):
+            why.append(f"{path}: a download's version is not a version's name")
+    key = lambda d: json.dumps(d, sort_keys=True)
+    if sorted(map(key, old)) != sorted(map(key, new)):
+        moved.append(path)
+
+
+def _walk(a, b, path, why, moved):
+    if isinstance(a, dict) and isinstance(b, dict):
+        if set(a) != set(b):
+            why.append(f"{path or 'the manifest'} gained or lost {', '.join(sorted(set(a) ^ set(b)))[:120]}")
+            return
+        for k in sorted(a):
+            x, y, p = a[k], b[k], f"{path}.{k}" if path else k
+            if x == y:
+                continue
+            if k == "sha256":
+                if not (_is_sha(x) and _is_sha(y, x)):
+                    why.append(f"{p} is not a digest in the shape it had")
+                moved.append(p)
+            elif k == "version" and isinstance(x, str) and isinstance(y, str):
+                if not VERSION.fullmatch(y):
+                    why.append(f"{p} is not a version's name")
+                elif NUMBERS.fullmatch(x) and NUMBERS.fullmatch(y) and tuple(map(int, y.split("."))) < tuple(map(int, x.split("."))):
+                    why.append(f"{p} goes from {x} to {y}, which is older")
+                moved.append(p)
+            elif k == "rev" and all(isinstance(v, int) and not isinstance(v, bool) for v in (x, y)):
+                if y != x + 1:
+                    why.append(f"{p} goes from {x} to {y}, not up by one")
+            elif k == "images" and all(isinstance(v, dict) and all(isinstance(i, str) for i in v.values()) for v in (x, y)):
+                if set(x) != set(y):
+                    why.append(f"{p} names other images than it did")
+                    continue
+                for name in sorted(x):
+                    m, n = IMAGE.fullmatch(x[name]), IMAGE.fullmatch(y[name])
+                    if not (m and n and m.group(1) == n.group(1)):
+                        why.append(f"{p}.{name} is not the image it was at another digest")
+                    elif x[name] != y[name]:
+                        moved.append(f"{p}.{name}")
+            elif k == "fetch" and all(isinstance(v, list) and all(isinstance(d, dict) for d in v) for v in (x, y)):
+                _fetch(x, y, p, why, moved, "lock" in a)
+            elif k == "files" and "lock" in a and all(isinstance(v, dict) and all(isinstance(t, str) for t in v.values()) for v in (x, y)):
+                if set(x) != set(y):
+                    why.append(f"{p} names other files than the lock's")
+                moved.append(p)
+            else:
+                _walk(x, y, p, why, moved)
+    elif isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+        for i, (x, y) in enumerate(zip(a, b)):
+            _walk(x, y, f"{path}[{i}]", why, moved)
+    elif a != b:
+        why.append(f"{path} changed, which is no pin")
+
+
+def _versions(d, out):
+    if isinstance(d, dict):
+        for k, v in d.items():
+            if k == "version" and isinstance(v, str):
+                out.add(v)
+            else:
+                _versions(v, out)
+    elif isinstance(d, list):
+        for v in d:
+            _versions(v, out)
+    return out
+
+
+def manifest_moves(old, new):
+    """(what moved in a pack's manifest, [why it is more than moved pins])."""
+    if not isinstance(old, dict) or not isinstance(new, dict):
+        return "", ["it is not a pack's manifest, before or after"]
+    why, moved = [], []
+    _walk(old, new, "", why, moved)
+    if not moved and not why:
+        why.append("no pin moved")
+    was, now = _versions(old, set()), _versions(new, set())
+    said = (f"{', '.join(sorted(was - now)) or 'as it was'} -> {', '.join(sorted(now - was))}" if now - was
+            else f"{len(moved)} pin(s) moved at the version it had")
+    return ("" if why else said), why
+
+
+def compose_moves(old, new):
+    """(what moved in a Docker app's compose file, [why it is more than an image's digest])."""
+    if not isinstance(old, str) or not isinstance(new, str):
+        return "", ["it is not a compose file, before or after"]
+    a, b = old.split("\n"), new.split("\n")
+    if len(a) != len(b):
+        return "", ["it gained or lost a line"]
+    why, moved = [], []
+    for i, (x, y) in enumerate(zip(a, b)):
+        if x == y:
+            continue
+        m, n = IMAGE_LINE.fullmatch(x), IMAGE_LINE.fullmatch(y)
+        if not (m and n and m.group(1) == n.group(1) and m.group(2) == n.group(2)):
+            why.append(f"line {i + 1} changed, and it is not an image at another digest under the name and tag it had")
+        else:
+            moved.append(n.group(2))
+    if not moved and not why:
+        why.append("no pin moved")
+    return ("" if why else f"{', '.join(sorted(set(moved)))} at another digest"), why
+
+
+def index_moves(old, new, paths):
+    """[why the index changed by more than the entries of `paths` pinning a
+    new commit]: `old` and `new` are the index before and after, `paths`
+    the pack folders that moved."""
+    if not isinstance(old, dict) or not isinstance(new, dict):
+        return ["index.json is not an index, before or after"]
+    why = []
+    if {k: v for k, v in old.items() if k not in ("generated", "packs")} != {k: v for k, v in new.items() if k not in ("generated", "packs")}:
+        why.append("the index changed outside its packs and its date")
+    pa, pb = old.get("packs"), new.get("packs")
+    if not isinstance(pa, list) or not isinstance(pb, list) or len(pa) != len(pb):
+        return [*why, "the index gained or lost an entry"]
+    seen = set()
+    for x, y in zip(pa, pb):
+        if not isinstance(x, dict) or not isinstance(y, dict):
+            why.append("an entry of the index is not an entry")
+            continue
+        name = str(y.get("name") or "")[:60]
+        if x == y:
+            continue
+        if y.get("path") not in paths or x.get("path") != y.get("path"):
+            why.append(f"the entry {name} changed, and its pack did not move")
+            continue
+        if {k: v for k, v in x.items() if k not in ENTRY_MOVES} != {k: v for k, v in y.items() if k not in ENTRY_MOVES}:
+            why.append(f"the entry {name} changed more than its commit, its sha256 and its rev")
+        if not (isinstance(y.get("commit"), str) and COMMIT.fullmatch(y["commit"]) and y["commit"] != x.get("commit")):
+            why.append(f"the entry {name} does not pin a new commit")
+        if not (isinstance(y.get("sha256"), str) and SHA256.fullmatch(y["sha256"])):
+            why.append(f"the entry {name} carries no sha256 of its archive")
+        seen.add(y.get("path"))
+    for p in sorted(set(paths) - seen):
+        why.append(f"{p} moved and the index's entry for it did not")
+    return why
+
+
+def _git(*args):
+    return subprocess.run(["git", "-C", ROOT, "-c", "core.fsmonitor=false", *args], capture_output=True, text=True, check=False)
+
+
+def _at(ref, path, text=False):
+    """A file at a commit: its JSON, or its text; None where it is not there."""
+    r = _git("show", f"{ref}:{path}")
+    if r.returncode != 0:
+        return None
+    if text:
+        return r.stdout
+    try:
+        return json.loads(r.stdout)
+    except ValueError:
+        return None
+
+
+def only(ref):
+    """(lines for what moved, [why the change from `ref` to HEAD is more
+    than pins moved])."""
+    if not re.fullmatch(r"[A-Za-z0-9._/-]{1,120}", ref or "") or ref.startswith("-"):
+        return [], ["that is not a commit's name"]
+    if _git("merge-base", "--is-ancestor", ref, "HEAD").returncode != 0:
+        return [], [f"HEAD is not on top of {ref}"]
+    r = _git("diff", "--name-only", "--no-renames", "-z", ref, "HEAD")
+    if r.returncode != 0:
+        return [], ["the change could not be read"]
+    names = [n for n in r.stdout.split("\0") if n]
+    packs = [n for n in names if MANIFEST.fullmatch(n) or COMPOSE.fullmatch(n)]
+    why = [f"{n[:120]} changed, which is not a pack's manifest, an app's compose file, the index or its signature"
+           for n in names if n not in ALSO and n not in packs]
+    if not packs:
+        why.append("no pack changed")
+    if "index.json" not in names:
+        why.append("the index did not change, so it pins nothing new")
+    said = []
+    for n in packs:
+        text = bool(COMPOSE.fullmatch(n))
+        moved, more = (compose_moves if text else manifest_moves)(_at(ref, n, text), _at("HEAD", n, text))
+        why += [f"{n}: {m}" for m in more]
+        if moved:
+            said.append(f"{'/'.join(n.split('/')[1:3])}: {moved}")
+    why += index_moves(_at(ref, "index.json"), _at("HEAD", "index.json"), {os.path.dirname(n) for n in packs})
+    return said, why
+
+
+def one(path):
+    """(what moved, [why it is more]) for one pack file, the tree's against HEAD's."""
+    text = bool(COMPOSE.fullmatch(path or ""))
+    if not (text or MANIFEST.fullmatch(path or "")):
+        return "", ["it is not a pack's manifest or an app's compose file"]
+    try:
+        with open(os.path.join(ROOT, path), encoding="utf-8") as f:
+            now = f.read() if text else json.load(f)
+    except (OSError, ValueError):
+        now = None
+    return (compose_moves if text else manifest_moves)(_at("HEAD", path, text), now)
+
+
+def main(argv):
+    if len(argv) == 2 and argv[0] == "one":
+        said, why = one(argv[1])
+        for w in why:
+            print(w, file=sys.stderr)
+        if not why:
+            print(said)
+        return 1 if why else 0
+    if len(argv) != 3 or argv[0] != "only" or argv[1] != "--from":
+        print(__doc__)
+        return 64
+    said, why = only(argv[2])
+    for line in said:
+        print(line)
+    if why:
+        print("this is more than pins moved, so it is a person's to read and sign:", file=sys.stderr)
+        for w in why:
+            print(f"  {w}", file=sys.stderr)
+        return 1
+    print(f"{len(said)} pack(s) moved their pins, and nothing else")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

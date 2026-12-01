@@ -386,24 +386,46 @@ newer version arrives as a change here, in three steps:
    branch, which checks every entry again and commits the signed index,
    and then merges.
 
-**A coding agent's pin moves by itself.** An agent's maker ships a new
-program every few days, and a pin that waits for a person is days behind
-it. Where a maintainer has turned it on
+**A pin of Aerie's own packs moves by itself.** A maker ships when it
+ships, a coding agent's every few days, and a pin that waits for a person
+is days behind it. Where a maintainer has turned it on
 ([What the repository's settings hold](#what-the-repositorys-settings-hold)),
-`.github/workflows/agents.yml` runs once a day before the pins job: it
-moves the coding agents' pins alone, signs the index and lands it on
-`main`, and the pins job then proposes no agent's pin beside it. What it
-may sign is one shape of change, held by `main`'s own
-`tools/agent-pins.py` before the job with the key is handed anything, and
-again over exactly what is pushed: in a pack under `packs/agents`, a
-declared download's `version` and `sha256` and the recipe's `rev` (a
-version only ever goes up, the rev by one); in the index, its date and
-that pack's entry pinning the new commit. A step, an address, what an
-agent may do, another pack, a tool or a workflow is more than that, and
-stays a pull request a maintainer reads and signs. Turned off, the agents'
-pins are proposed with the rest. A pins pull request that `main` has moved
-under is closed by the next pins run, which opens its replacement on top
-of `main`.
+`.github/workflows/moves.yml` runs once a day before the pins job: it
+moves the pins of the toolchains, the coding agents, the services and the
+Docker apps, signs the index and lands it on `main`. A pin moves that way
+only when all of this holds, and a pack that fails any of it is left out,
+named with why (`held.txt` on the branch `seen`), and comes as the pins
+job's pull request for a maintainer:
+
+- **It has waited.** The job notes the day it first saw each newer pin
+  (`seen.json` on the branch `seen`, the catalog's own count and never a
+  date a maker states), and a pin moves once that is a day old for a
+  coding agent and three for the rest (`pin-waits.json`). A newer one seen
+  meanwhile starts the wait again; one that never settles in two weeks is
+  left for a person (`tools/pin-wait.py`).
+- **It is a moved pin and nothing else**, held by `main`'s own
+  `tools/moved-pins.py` before the job with the key is handed anything and
+  again over exactly what is pushed: a version, a digest, a lock's files,
+  an image's digest under the name and tag it had, a download from a host
+  the pack already downloaded from into a folder it already wrote to, and
+  the index's entry pinning the new commit. A step, a new host, what an
+  agent may do, another tag, a tool or a workflow is more than that.
+- **Its image scans no worse.** Trivy, the scanner AerieOS ships, named by
+  its digest (`tools/scan-image.txt`), reads the image at the new digest
+  and the one pinned now; a move that brings more serious findings a fix
+  exists for, or that could not be scanned, is not signed
+  (`tools/image-scan.py`). A scanner finds what is known, not a maker's
+  own bad release: that is what the wait and the attestation are for.
+- **It is its maker's, where the maker says so.** `makers.json` names, for
+  an image's repository, the GitHub owner whose workflows build it and
+  attest to the build; an image named there moves only when its new digest
+  carries that attestation. A maker who attests nothing is not named, and
+  its images are not asked.
+
+A third party's pack is not moved here. Turned off, every pin is proposed
+by the pins job as before. A pins pull request that `main` has moved under
+is closed by the next pins run, which opens its replacement on top of
+`main`.
 
 The same by hand, from a checkout of AerieOS:
 
@@ -500,18 +522,18 @@ settings:
   it was replaced; it can never say what an index holds. Until it is set the
   workflow says so and stops, and an AerieOS that ships no freshness key
   asks for none.
-- **The coding agents' pins by themselves**, which is off until all three
-  of these are set: the repository variable `AGENT_PINS_UNATTENDED` with
-  the value `1`; an environment `sign-agents`, limited to the branch
-  `main`, with no required reviewer and the secret `CATALOG_SIGNING_KEY`
-  in it (the same key the environment `sign` holds); and `main`'s ruleset
-  letting GitHub Actions push to it (its bypass list), since the job lands
-  a signed index there with no pull request. This is the one place the
-  signing key is used with nobody's approval: `agents.yml` hands it to
-  one job, from `main` alone, for a change `main`'s own
-  `tools/agent-pins.py` has said is coding agents' pins moved and nothing
-  else. Taking the variable away turns it off, and the agents' pins are
-  proposed with the rest again.
+- **Pins moved by themselves**, which is off until all of these are set:
+  the repository variable `PINS_UNATTENDED` with the value `1`; an
+  environment `sign-pins`, limited to the branch `main`, with no required
+  reviewer and the secret `CATALOG_SIGNING_KEY` in it (the same key the
+  environment `sign` holds); `main`'s ruleset letting GitHub Actions push
+  to it (its bypass list), since the job lands a signed index there with
+  no pull request; and the branch `seen` left writable by GitHub Actions,
+  which keeps there what the job saw. This is the one place the signing
+  key is used with nobody's approval: `moves.yml` hands it to one job,
+  from `main` alone, for a change `main`'s own `tools/moved-pins.py` has
+  said is pins moved and nothing else. Taking the variable away turns it
+  off, and every pin is proposed by the pins job again.
 - **A branch that moves a pin of a pack kept here is merged with a merge
   commit.** Squashed or rebased, the commit the index pins is on no
   branch, and the check on `main` refuses the pin.

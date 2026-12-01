@@ -69,7 +69,7 @@ class Every(unittest.TestCase):
     """What holds for every workflow."""
 
     def test_the_workflows_are_the_six(self):
-        self.assertEqual(NAMES, ["agents.yml", "check.yml", "fresh.yml", "pins.yml", "sign.yml", "whose.yml"])
+        self.assertEqual(NAMES, ["check.yml", "fresh.yml", "moves.yml", "pins.yml", "sign.yml", "whose.yml"])
 
     def test_every_action_is_named_by_its_full_commit_with_its_version_beside_it(self):
         seen = 0
@@ -117,7 +117,7 @@ class Every(unittest.TestCase):
                 self.assertNotIn("${{", script, f"{name}: {script[:200]}")
         self.assertGreaterEqual(sum(len(scripts(n)) for n in NAMES), 12)
 
-    def test_a_token_that_can_write_is_given_to_four_jobs_and_no_other(self):
+    def test_a_token_that_can_write_is_given_to_five_jobs_and_no_other(self):
         writers = {}
         for name in NAMES:
             # Every workflow starts from read alone.
@@ -125,7 +125,7 @@ class Every(unittest.TestCase):
             for job, body in jobs(name).items():
                 if re.search(r":\s*write\b", body):
                     writers[f"{name}:{job}"] = body
-        self.assertEqual(sorted(writers), ["agents.yml:sign", "fresh.yml:fresh", "pins.yml:propose", "sign.yml:sign"])
+        self.assertEqual(sorted(writers), ["fresh.yml:fresh", "moves.yml:remember", "moves.yml:sign", "pins.yml:propose", "sign.yml:sign"])
         # Neither runs a program from a pull request, a branch or the
         # network: pins' proposer runs git and gh alone...
         self.assertNotRegex(writers["pins.yml:propose"], r"\b(python3?|pip|npm|uv|bash|sh) ")
@@ -144,31 +144,33 @@ class Every(unittest.TestCase):
         # limits (Fresh, below).
 
 
-class AgentPins(unittest.TestCase):
+class MovedPins(unittest.TestCase):
     """The one path that signs with nobody's approval: off until it is
     turned on, the key in one job, and that job handed only a change main's
-    own tool said is coding agents' pins moved and nothing else."""
+    own tool said is pins moved and nothing else."""
 
     def test_it_is_off_until_a_maintainer_turns_it_on_and_never_runs_for_a_pull_request(self):
-        whole, j = code("agents.yml"), jobs("agents.yml")
-        self.assertEqual(sorted(j), ["hold", "look", "sign"])
-        self.assertIn("if: vars.AGENT_PINS_UNATTENDED == '1'", j["look"])
+        whole, j = code("moves.yml"), jobs("moves.yml")
+        self.assertEqual(sorted(j), ["hold", "look", "remember", "sign"])
+        self.assertIn("if: vars.PINS_UNATTENDED == '1'", j["look"])
         self.assertIn("needs: look", j["hold"])
         self.assertIn("if: needs.look.outputs.moved == '1'", j["hold"])
         self.assertIn("needs: [look, hold]", j["sign"])
+        self.assertIn("if: needs.look.outputs.seen == '1'", j["remember"])
         on = whole.split("\non:\n", 1)[1].split("\npermissions:", 1)[0]
         self.assertNotRegex(on, r"pull_request|push:|workflow_run")
         self.assertIn("schedule:", on)
-        # With it on, the pins workflow proposes no coding agent's pin beside it.
-        self.assertIn("UNATTENDED: ${{ vars.AGENT_PINS_UNATTENDED }}", code("pins.yml"))
-        self.assertIn('if [ "${UNATTENDED}" = 1 ]; then\n            git checkout -- packs/agents', code("pins.yml"))
+        # With it on, the pins workflow proposes only what this one left for a person.
+        pins = code("pins.yml")
+        self.assertIn("UNATTENDED: ${{ vars.PINS_UNATTENDED }}", pins)
+        self.assertIn("git show origin/seen:held.txt", pins)
 
     def test_the_key_is_in_one_job_behind_its_own_environment(self):
-        j = jobs("agents.yml")
+        j = jobs("moves.yml")
         with_key = [job for job, body in j.items() if "secrets." in body or "environment:" in body]
         self.assertEqual(with_key, ["sign"])
-        self.assertIn("environment: sign-agents", j["sign"])
-        self.assertEqual(re.findall(r"secrets\.([A-Z_]+)", code("agents.yml")), ["CATALOG_SIGNING_KEY"])
+        self.assertIn("environment: sign-pins", j["sign"])
+        self.assertEqual(re.findall(r"secrets\.([A-Z_]+)", code("moves.yml")), ["CATALOG_SIGNING_KEY"])
         self.assertIn('if [ "${RAN_FROM}" != refs/heads/main ]; then', j["sign"])
         self.assertIn('rm -f "${key}"', j["sign"])
         for job in ("look", "hold"):
@@ -176,8 +178,8 @@ class AgentPins(unittest.TestCase):
             self.assertIn("persist-credentials: false", j[job])
 
     def test_what_is_signed_was_held_to_moved_pins_by_mains_own_tool_twice(self):
-        j = jobs("agents.yml")
-        self.assertIn("python3 -I held/tools/agent-pins.py only --from origin/main", j["hold"])
+        j = jobs("moves.yml")
+        self.assertIn("python3 -I held/tools/moved-pins.py only --from origin/main", j["hold"])
         self.assertIn("held/tools/catalog-check.py", j["hold"])
         self.assertIn("--whose-from origin/main --every-pin", j["hold"])
         # The commit that was held is the commit that is signed...
@@ -185,14 +187,14 @@ class AgentPins(unittest.TestCase):
         self.assertIn("HELD: ${{ needs.hold.outputs.commit }}", j["sign"])
         # ...and what is pushed is held again, signature and all, by main's copy.
         push = j["sign"].index('git push origin "HEAD:refs/heads/main"')
-        again = j["sign"].index("python3 -I ../held/tools/agent-pins.py only --from origin/main")
+        again = j["sign"].index("python3 -I ../held/tools/moved-pins.py only --from origin/main")
         self.assertLess(j["sign"].index("catalog-sign.py verify held/catalog.pub"), again)
         self.assertLess(again, push)
         self.assertNotRegex(j["sign"], r"push[^\n]*(--force|-f\b|\+HEAD)")
 
     def test_the_job_with_the_key_runs_mains_tools_and_git_alone(self):
         ran = [m.groups() for m in (re.match(r'^\s*(?:[A-Z_]+="[^"]*" )?("?[^\s"]*(?:python3?|pip)"?|"\$\{python\}") (.*)$', ln)
-                                    for ln in jobs("agents.yml")["sign"].splitlines()) if m]
+                                    for ln in jobs("moves.yml")["sign"].splitlines()) if m]
         self.assertEqual(len(ran), 5, ran)
         for prog, args in ran:
             if "pip" in prog:
@@ -200,16 +202,33 @@ class AgentPins(unittest.TestCase):
             elif args.startswith("-m venv"):
                 self.assertEqual(args, '-m venv "${RUNNER_TEMP}/venv"')
             else:
-                self.assertRegex(args, r"^-I (\.\./)?held/tools/(catalog-sign\.py (sign|verify) |agent-pins\.py only --from origin/main$)", (prog, args))
-        # Nothing of the bundle's is run: no npm, no uv, no pack's script.
-        self.assertNotRegex(jobs("agents.yml")["sign"], r"\b(npm|uv|bash|sh) [^\n]*branch")
+                self.assertRegex(args, r"^-I (\.\./)?held/tools/(catalog-sign\.py (sign|verify) |moved-pins\.py only --from origin/main$)", (prog, args))
+        # Nothing of the bundle's is run, and no image is pulled beside the key.
+        self.assertNotRegex(jobs("moves.yml")["sign"], r"\b(npm|uv|bash|sh|docker|gh) ")
 
-    def test_the_look_keeps_the_coding_agents_manifests_alone(self):
-        look = jobs("agents.yml")["look"]
-        self.assertIn("grep -Ev '^packs/agents/[a-z0-9][a-z0-9-]*/bbtool\\.json$'", look)
-        self.assertIn("git add -- packs/agents", look)
+    def test_the_look_keeps_aeries_own_packs_and_what_passed_each_check(self):
+        look = jobs("moves.yml")["look"]
+        self.assertIn("grep -Ev '^packs/((official|agents|services|aerie)/[a-z0-9][a-z0-9-]*/bbtool\\.json|apps/[a-z0-9][a-z0-9-]*/compose\\.yml)$'", look)
+        order = [look.index(x) for x in ('tools/pins.py" --catalog . move', "tools/pin-wait.py weigh", "tools/moved-pins.py one",
+                                         "tools/image-scan.py worse", "gh attestation verify", "git bundle create")]
+        self.assertEqual(order, sorted(order), "moved, waited, held to its shape, scanned, attested, and only then bundled")
+        # The scanner is named by its digest, from a file of this repository.
+        self.assertIn('trivy="$(cat tools/scan-image.txt)"', look)
+        with open(os.path.join(ROOT, "tools", "scan-image.txt"), encoding="utf-8") as f:
+            self.assertRegex(f.read().strip(), r"^aquasec/trivy:[0-9.]+@sha256:[0-9a-f]{64}$")
+        # A scan that did not run is never a pass.
+        self.assertIn('could not be scanned"', look)
         self.assertNotIn("git push", look)
-        self.assertNotIn("gh ", look)
+        self.assertNotRegex(look, r"gh pr |gh api ")
+
+    def test_what_was_seen_is_written_by_a_job_that_holds_no_key_and_runs_git_alone(self):
+        r = jobs("moves.yml")["remember"]
+        self.assertNotIn("secrets.", r)
+        self.assertNotIn("environment:", r)
+        self.assertNotRegex(r, r"\b(python3?|pip|npm|uv|docker|gh) ")
+        self.assertIn('git push --force origin "HEAD:refs/heads/seen"', r)
+        self.assertEqual(re.findall(r"git push[^\n]*", r), ['git push --force origin "HEAD:refs/heads/seen"'], "that branch and no other")
+        self.assertIn("git add -- seen.json held.txt", r)
 
 
 class Sign(unittest.TestCase):
@@ -315,8 +334,8 @@ class Fresh(unittest.TestCase):
         self.assertEqual(re.findall(r"secrets\.([A-Z_]+)", whole), ["CATALOG_FRESH_KEY"])
         # The maintainers' signing key is the sign workflow's alone.
         # The maintainers' signing key is the sign workflow's, and the
-        # agent pins workflow's for the one shape of change it may sign.
-        self.assertEqual([n for n in NAMES if "CATALOG_SIGNING_KEY" in code(n)], ["agents.yml", "sign.yml"])
+        # moved pins workflow's for the one shape of change it may sign.
+        self.assertEqual([n for n in NAMES if "CATALOG_SIGNING_KEY" in code(n)], ["moves.yml", "sign.yml"])
         self.assertEqual([n for n in NAMES if "CATALOG_FRESH_KEY" in code(n)], ["fresh.yml"])
         # The key's file is taken away in the step that wrote it.
         self.assertIn('rm -f "${key}"', j["fresh"])

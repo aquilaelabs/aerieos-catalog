@@ -1,0 +1,370 @@
+# Pins moved every day with nobody's approval, for what Aerie packages.
+#
+# An install takes the pin its entry carries and asks nobody what is newest,
+# so a newer version arrives as a change here. Proposed as a pull request
+# and waiting for a maintainer to read, sign and merge, a pin was days
+# behind its maker, and a coding agent's maker ships every few days. This
+# job moves the pins of Aerie's own packs (the toolchains, the coding
+# agents, the services, the Docker apps), signs the index and lands it on
+# main by itself.
+#
+# What it may sign is one shape of change and no other: a pack whose pins
+# moved (a version, a digest, a lock's files, an image's digest) with every
+# other word as it was, and the index's entry pinning the commit that holds
+# it. Not a step, not a new host, not what an agent may do, not a tool or a
+# workflow: main's own tools/moved-pins.py holds the change to that shape
+# before the signing job is handed anything, and the signing job holds it
+# again over what it is about to push. Anything more is the pins
+# workflow's pull request, read and signed by a maintainer.
+#
+# It is off until a maintainer turns it on: the repository variable
+# PINS_UNATTENDED set to 1, an environment `sign-pins` limited to main that
+# holds CATALOG_SIGNING_KEY and asks no reviewer, and main's rules letting
+# this workflow's token push to main (README, For the maintainers). Until
+# then every pin is proposed by the pins workflow, as before.
+#
+# A pin moves only once it has waited (tools/pin-wait.py: the days since
+# this job first saw that newer pin, a day for a coding agent and a few for
+# the rest), its image scans no worse than the one pinned now
+# (tools/image-scan.py, Trivy named by its digest) and, where its maker
+# attests to its builds (makers.json), carries that attestation. A pack
+# that fails one is left out, named with why on the branch `seen`, and
+# comes as the pins workflow's pull request.
+#
+# Four jobs, each given only what it needs. `look` reads the network and
+# holds nothing that can write: it runs AerieOS's pin tool, keeps what
+# moved in Aerie's own packs and passed the above, makes the two commits
+# (the packs, then the index that pins that commit) and hands them on as a
+# git bundle. `remember` writes what was seen to the branch `seen`, two
+# files by git alone. `hold`
+# takes the bundle as data and asks main's tools whether it is only moved
+# pins, whose each pin is and whether every AerieOS release listed takes
+# every entry. `sign` is the one job with the key: it runs main's signing
+# tool and git, and nothing of the bundle's.
+name: moved pins
+on:
+  schedule:
+    - cron: "47 4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: moved-pins
+  cancel-in-progress: false
+jobs:
+  look:
+    if: vars.PINS_UNATTENDED == '1'
+    runs-on: ubuntu-24.04
+    outputs:
+      moved: ${{ steps.commits.outputs.moved }}
+      branch: ${{ steps.commits.outputs.branch }}
+      seen: ${{ steps.commits.outputs.seen }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, pinned by commit
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: AerieOS at the newest release the catalog serves
+        id: aerieos
+        run: |
+          set -euo pipefail
+          code=0
+          tools/aerieos-checkouts.sh > "${RUNNER_TEMP}/releases" || code=$?
+          if [ "${code}" = 3 ]; then
+            echo "no AerieOS release is listed yet (aerieos-releases): nothing is moved."
+            echo "dir=" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          [ "${code}" = 0 ] || exit "${code}"
+          mapfile -t releases < "${RUNNER_TEMP}/releases"
+          newest="${releases[-1]}"
+          echo "the pin tool is AerieOS ${newest%%=*}'s"
+          echo "dir=${newest#*=}" >> "${GITHUB_OUTPUT}"
+      - name: The resolver a pip lock is resolved by, pinned
+        if: steps.aerieos.outputs.dir != ''
+        run: |
+          set -euo pipefail
+          python3 -m venv "${RUNNER_TEMP}/resolvers"
+          "${RUNNER_TEMP}/resolvers/bin/pip" install --require-hashes --no-deps -r tools/pins-requirements.txt
+          echo "${RUNNER_TEMP}/resolvers/bin" >> "${GITHUB_PATH}"
+      # What the job saw on earlier days: when each newer pin was first
+      # seen. Read as data; the job that writes it back is `remember`.
+      - name: The branch seen, where it is there
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/seen"
+          for f in seen.json held.txt; do
+            git show "origin/seen:${f}" > "${RUNNER_TEMP}/seen/${f}" 2>/dev/null || rm -f "${RUNNER_TEMP}/seen/${f}"
+          done
+      - name: Move the pins, and keep what has waited, scans no worse and is its maker's
+        id: commits
+        if: steps.aerieos.outputs.dir != ''
+        env:
+          AERIEOS: ${{ steps.aerieos.outputs.dir }}
+          GH_TOKEN: ${{ github.token }}
+          SEEN: ${{ runner.temp }}/seen
+        run: |
+          set -euo pipefail
+          branch="moves/$(date -u +%Y-%m-%d)"
+          # A row moves whole or stays, and one that could not be asked is
+          # left where it is: its exit is not the job's.
+          python3 "${AERIEOS}/tools/pins.py" --catalog . move | tee "${RUNNER_TEMP}/move.txt" || true
+          # Everything but a manifest or a compose file of Aerie's own packs is
+          # put back: a third party's pack moves by its owner, never here.
+          mapfile -t others < <(git status --porcelain -- . | cut -c4- | grep -Ev '^packs/((official|agents|services|aerie)/[a-z0-9][a-z0-9-]*/bbtool\.json|apps/[a-z0-9][a-z0-9-]*/compose\.yml)$' || true)
+          for path in "${others[@]}"; do
+            git checkout -- "${path}" 2>/dev/null || rm -rf -- "${path}"
+          done
+          # The waiting period: a newer pin not yet seen for its kind's days
+          # is put back, and waits.
+          python3 tools/pin-wait.py weigh "${SEEN}" "$(date -u +%Y-%m-%d)"
+          # A pack whose change is more than moved pins is a person's: said
+          # here pack by pack, so one such pack does not hold the others.
+          mapfile -t files < <(git status --porcelain -- packs | cut -c4-)
+          for f in "${files[@]}"; do
+            folder="$(printf '%s' "${f}" | cut -d/ -f1-3)"
+            if ! why="$(python3 tools/moved-pins.py one "${f}" 2>&1)"; then
+              python3 tools/pin-wait.py hold "${SEEN}" "${folder}" "more than a moved pin: $(printf '%s' "${why}" | tail -n 1)"
+            fi
+          done
+          # An image's newer digest is scanned beside the one pinned now, by
+          # the scanner AerieOS itself ships, named by its digest: a move
+          # that brings more serious findings a fix exists for is a
+          # person's, and so is one that could not be scanned.
+          trivy="$(cat tools/scan-image.txt)"
+          mkdir -p "${RUNNER_TEMP}/trivy"
+          while read -r folder old new; do
+            [ -n "${folder}" ] || continue
+            ok=1
+            for which in old new; do
+              docker run --rm -v "${RUNNER_TEMP}/trivy:/root/.cache" "${trivy}" image --quiet --severity CRITICAL,HIGH \
+                --ignore-unfixed --format json "${!which}" > "${RUNNER_TEMP}/${which}.json" || ok=0
+            done
+            if [ "${ok}" = 0 ]; then
+              python3 tools/pin-wait.py hold "${SEEN}" "${folder}" "its image ${new} could not be scanned"
+            elif ! said="$(python3 tools/image-scan.py worse "${RUNNER_TEMP}/old.json" "${RUNNER_TEMP}/new.json")"; then
+              python3 tools/pin-wait.py hold "${SEEN}" "${folder}" "its image ${new} scans worse than the one pinned: ${said}"
+            fi
+          done < <(python3 tools/image-scan.py moved)
+          # ...and where its maker attests to its builds (makers.json), the
+          # newer digest carries that attestation or the move is a person's.
+          while read -r folder new owner; do
+            [ -n "${folder}" ] || continue
+            if ! gh attestation verify "oci://${new}" --owner "${owner}" >/dev/null 2>&1; then
+              python3 tools/pin-wait.py hold "${SEEN}" "${folder}" "its image ${new} carries no build attestation of ${owner}'s"
+            fi
+          done < <(python3 tools/image-scan.py attested)
+          echo "seen=1" >> "${GITHUB_OUTPUT}"
+          mapfile -t folders < <(git status --porcelain -- packs | cut -c4- | cut -d/ -f1-3 | sort -u)
+          if [ "${#folders[@]}" = 0 ]; then
+            echo "no pin is ready to move: nothing is signed"
+            echo "moved=" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -b "${branch}"
+          # Two commits, since an index cannot pin the commit that holds it.
+          git add -- packs
+          git commit -q -m "Pins moved by the scheduled job, to be signed by it: ${folders[*]}"
+          python3 "${AERIEOS}/tools/packs-export.py" --catalog . --entry "${folders[@]}"
+          git add -- index.json
+          git commit -q -m "The index pins the folders the scheduled job moved"
+          git bundle create "${RUNNER_TEMP}/moves.bundle" "origin/main..${branch}"
+          echo "moved=1" >> "${GITHUB_OUTPUT}"
+          echo "branch=${branch}" >> "${GITHUB_OUTPUT}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2, pinned by commit
+        if: steps.commits.outputs.moved == '1'
+        with:
+          name: moves
+          path: ${{ runner.temp }}/moves.bundle
+          retention-days: 3
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2, pinned by commit
+        if: steps.commits.outputs.seen == '1'
+        with:
+          name: seen
+          path: |
+            ${{ runner.temp }}/seen/seen.json
+            ${{ runner.temp }}/seen/held.txt
+          retention-days: 3
+  # What was seen today, written to the branch seen: the day each newer pin
+  # was first seen, and what is left for a person. Two files, replaced
+  # whole, by git alone; nothing here reads the network or holds a key.
+  remember:
+    needs: look
+    if: needs.look.outputs.seen == '1'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, pinned by commit
+        with:
+          ref: main
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093   # v4.3.0, pinned by commit
+        with:
+          name: seen
+          path: ${{ runner.temp }}/seen
+      - name: The two files, on a commit of their own with no history
+        env:
+          FROM: ${{ runner.temp }}/seen
+        run: |
+          set -euo pipefail
+          for f in seen.json held.txt; do
+            [ -f "${FROM}/${f}" ] || : > "${FROM}/${f}"
+            # Data, held to its size: neither is ever more than a line a pack.
+            [ "$(wc -c < "${FROM}/${f}")" -le 1000000 ] || { echo "${f} is not what this job writes"; exit 1; }
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan seen
+          git rm -rq --cached .
+          git clean -qfdx
+          cp "${FROM}/seen.json" "${FROM}/held.txt" .
+          git add -- seen.json held.txt
+          git commit -q -m "What the moved pins job saw on $(date -u +%Y-%m-%d)"
+          git push --force origin "HEAD:refs/heads/seen"
+  hold:
+    needs: look
+    if: needs.look.outputs.moved == '1'
+    runs-on: ubuntu-24.04
+    outputs:
+      commit: ${{ steps.commit.outputs.commit }}
+    steps:
+      # main twice: once as the tools that judge, once as the tree the
+      # bundle's commits are read on top of, as data.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, pinned by commit
+        with:
+          ref: main
+          path: held
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, pinned by commit
+        with:
+          ref: main
+          fetch-depth: 0
+          path: branch
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093   # v4.3.0, pinned by commit
+        with:
+          name: moves
+          path: ${{ runner.temp }}/moves
+      - name: The bundle, on top of main
+        id: commit
+        env:
+          BRANCH: ${{ needs.look.outputs.branch }}
+          FROM: ${{ runner.temp }}/moves
+        working-directory: branch
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "${BRANCH}" | grep -Eq '^moves/[0-9]{4}-[0-9]{2}-[0-9]{2}$'; then
+            echo "not this job's branch: ${BRANCH}"
+            exit 1
+          fi
+          git bundle verify "${FROM}/moves.bundle"
+          git fetch -q "${FROM}/moves.bundle" "refs/heads/${BRANCH}:refs/heads/${BRANCH}"
+          git checkout -q --detach "${BRANCH}"
+          echo "commit=$(git rev-parse HEAD)" >> "${GITHUB_OUTPUT}"
+      - name: Nothing but pins moved
+        run: |
+          set -euo pipefail
+          CATALOG_ROOT="${PWD}/branch" python3 -I held/tools/moved-pins.py only --from origin/main
+      - name: Every entry, as each AerieOS release still supported would take it
+        run: |
+          set -euo pipefail
+          CATALOG_ROOT="${PWD}/branch" held/tools/aerieos-checkouts.sh "" > "${RUNNER_TEMP}/releases"
+          mapfile -t releases < "${RUNNER_TEMP}/releases"
+          CATALOG_ROOT="${PWD}/branch" python3 -I held/tools/catalog-check.py "${releases[@]}" --whose-from origin/main --every-pin
+  sign:
+    needs: [look, hold]
+    runs-on: ubuntu-24.04
+    environment: sign-pins
+    permissions:
+      contents: write
+    steps:
+      - name: Run from main
+        env:
+          RAN_FROM: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          if [ "${RAN_FROM}" != refs/heads/main ]; then
+            echo "this workflow signs from main alone: a run from ${RAN_FROM} is given no key"
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, pinned by commit
+        with:
+          ref: main
+          path: held
+          persist-credentials: false
+      - name: The signing library, pinned, from main's list
+        run: |
+          set -euo pipefail
+          python3 -m venv "${RUNNER_TEMP}/venv"
+          "${RUNNER_TEMP}/venv/bin/pip" install --require-hashes --no-deps --only-binary :all: -r held/tools/sign-requirements.txt
+      # main, with the one credential this job has: the token that lands
+      # the signed index on it.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, pinned by commit
+        with:
+          ref: main
+          fetch-depth: 0
+          path: branch
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093   # v4.3.0, pinned by commit
+        with:
+          name: moves
+          path: ${{ runner.temp }}/moves
+      - name: The commits that were held are the ones that are signed
+        env:
+          BRANCH: ${{ needs.look.outputs.branch }}
+          HELD: ${{ needs.hold.outputs.commit }}
+          FROM: ${{ runner.temp }}/moves
+        working-directory: branch
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "${BRANCH}" | grep -Eq '^moves/[0-9]{4}-[0-9]{2}-[0-9]{2}$'; then
+            echo "not this job's branch: ${BRANCH}"
+            exit 1
+          fi
+          git bundle verify "${FROM}/moves.bundle"
+          git fetch -q "${FROM}/moves.bundle" "refs/heads/${BRANCH}:refs/heads/${BRANCH}"
+          now="$(git rev-parse "${BRANCH}")"
+          if [ "${now}" != "${HELD}" ]; then
+            echo "the bundle's commit ${now} is not the one that was held (${HELD}): nothing is signed"
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor origin/main "${BRANCH}"; then
+            echo "main moved while the pins were looked at: nothing is signed, tomorrow's run moves them"
+            exit 1
+          fi
+          git checkout -q --detach "${BRANCH}"
+      - name: Sign the index
+        env:
+          CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CATALOG_SIGNING_KEY}" ]; then
+            echo "the environment sign-pins holds no secret CATALOG_SIGNING_KEY for this run: nothing is signed"
+            exit 1
+          fi
+          python="${RUNNER_TEMP}/venv/bin/python"
+          key="${RUNNER_TEMP}/catalog.key"
+          case "${CATALOG_SIGNING_KEY}" in
+            builderbot-catalog-ed25519-private*) line="${CATALOG_SIGNING_KEY}" ;;
+            *) line="builderbot-catalog-ed25519-private $(printf '%s' "${CATALOG_SIGNING_KEY}" | tr -d '[:space:]')" ;;
+          esac
+          ( umask 077; printf '%s\n' "${line}" > "${key}" )
+          CATALOG_ROOT="${PWD}/branch" "${python}" -I held/tools/catalog-sign.py sign "${key}"
+          rm -f "${key}"
+          # The secret is the key main names, or nothing is landed.
+          CATALOG_ROOT="${PWD}/branch" "${python}" -I held/tools/catalog-sign.py verify held/catalog.pub
+      - name: Land the signed index on main
+        working-directory: branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json index.sig
+          git commit -q -m "The index stamped and signed for the moved pins (the moved pins workflow, run ${GITHUB_RUN_ID})"
+          # Held once more, over exactly what is about to be pushed.
+          CATALOG_ROOT="${PWD}" python3 -I ../held/tools/moved-pins.py only --from origin/main
+          # Never forced: a main that moved meanwhile refuses this, and
+          # tomorrow's run moves the pins on top of it.
+          git push origin "HEAD:refs/heads/main"
