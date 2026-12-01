@@ -19,6 +19,12 @@
 # answer and nothing of what `index` says of its entry. Neither is given a
 # secret or a token that can write.
 #
+# A third, `signed`, on a pull request alone: the index as the merge would
+# leave it on main, held to index.sig. Main serves what it holds the moment
+# a merge lands, and an index its signature does not cover is refused by
+# every install, so this one is red from the day a proposal moves the index
+# until the sign workflow has run for its branch, and a merge waits on it.
+#
 # With no release listed there is nothing to hold an entry to, and the run
 # fails and says so: tools/aerieos-release.py TAG lists the first.
 name: check
@@ -82,6 +88,25 @@ jobs:
           whose=()
           if git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then whose=(--whose-from "${BEFORE}"); fi
           python3 tools/catalog-check.py "${releases[@]}" --signed "${whose[@]}"
+  signed:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, pinned by commit
+        with:
+          persist-credentials: false
+      - name: The library a signature is checked with, pinned
+        run: |
+          set -euo pipefail
+          python3 -m venv "${RUNNER_TEMP}/venv"
+          "${RUNNER_TEMP}/venv/bin/pip" install --require-hashes --no-deps --only-binary :all: -r tools/sign-requirements.txt
+      - name: the index this merge would leave on main, under the maintainers' signature
+        run: |
+          set -euo pipefail
+          if ! "${RUNNER_TEMP}/venv/bin/python" tools/catalog-sign.py verify catalog.pub; then
+            echo "::error::index.sig does not cover index.json as this merge would leave it: run the sign workflow for this branch before merging, or every install refuses the index main serves"
+            exit 1
+          fi
   installs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04

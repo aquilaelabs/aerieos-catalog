@@ -1,0 +1,64 @@
+# For a pack's author: add this file to your pack's own repository as
+# .github/workflows/pins.yml, and a new release of the tool your pack installs
+# needs nothing more from you.
+#
+# Once a day it asks, the way your manifest itself says a newer version is
+# found (each declared download's `track` and `found`), whether the tool
+# moved, and commits the new version and its sha256 to your pack. The
+# AerieOS catalog watches your repository's default branch: a commit that
+# moves a pin and nothing else is picked up by itself where the catalog's
+# maintainers marked your entry to be followed, and opens a pull request
+# there for them where they did not. Either way you open none.
+#
+# Anything else you change in your pack (a step, an address, a new file)
+# is yours to commit as you always did, and reaches the catalog as a pull
+# request its own job opens for the maintainers to read.
+#
+# PACK is the folder of this repository your bbtool.json is in ("." for its
+# root). AERIEOS is the release of AerieOS whose pin tool is run, by its
+# tag: name the newest release you have tried your pack on.
+name: pins
+on:
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  move:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      PACK: "."
+      AERIEOS: v0.9.0-dev.6665
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, pinned by commit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, pinned by commit
+        with:
+          repository: aquilaelabs/aerieos
+          ref: ${{ env.AERIEOS }}
+          path: .aerieos
+          persist-credentials: false
+      - name: Move the pins the manifest says how to find
+        run: |
+          set -euo pipefail
+          # The pin tool reads a catalog's layout: this pack, as its one row.
+          cat="${RUNNER_TEMP}/catalog"
+          mkdir -p "${cat}/packs"
+          cp -r "${PACK}" "${cat}/packs/pack"
+          rm -rf "${cat}/packs/pack/.git" "${cat}/packs/pack/.aerieos"
+          python3 .aerieos/tools/pins.py --catalog "${cat}" move || true
+          # Only the manifest and what a lock wrote beside it come back.
+          cp "${cat}/packs/pack/bbtool.json" "${PACK}/bbtool.json"
+          if [ -d "${cat}/packs/pack/dl" ]; then cp -r "${cat}/packs/pack/dl" "${PACK}/"; fi
+          rm -rf .aerieos
+          if git diff --quiet; then
+            echo "nothing moved"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- "${PACK}"
+          git commit -q -m "Pins moved: $(git diff --cached --name-only | head -3 | paste -sd' ')"
+          git push
