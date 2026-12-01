@@ -542,15 +542,21 @@ settings:
 - **Pins moved by themselves**, which is off until all of these are set:
   the repository variable `PINS_UNATTENDED` with the value `1`; an
   environment `sign-pins`, limited to the branch `main`, with no required
-  reviewer and the secret `CATALOG_SIGNING_KEY` in it (the same key the
-  environment `sign` holds); `main`'s ruleset letting GitHub Actions push
-  to it (its bypass list), since the job lands a signed index there with
-  no pull request; and the branch `seen` left writable by GitHub Actions,
-  which keeps there what the job saw. This is the one place the signing
-  key is used with nobody's approval: `moves.yml` hands it to one job,
-  from `main` alone, for a change `main`'s own `tools/moved-pins.py` has
-  said is pins moved and nothing else. Taking the variable away turns it
-  off, and every pin is proposed by the pins job again.
+  reviewer and two secrets in it: `CATALOG_SIGNING_KEY` (the same key the
+  environment `sign` holds) and `CATALOG_PUSH_KEY`, the private half of an
+  SSH key made for this alone (`ssh-keygen -t ed25519 -N "" -f push`),
+  whose public half is a deploy key of this repository with write access;
+  **Deploy keys** in the bypass list of `main`'s ruleset, since the job
+  lands a signed index there with no pull request and a ruleset lets a
+  deploy key past it, never the token a workflow is handed; and the branch
+  `seen` left writable by GitHub Actions, which keeps there what the job
+  saw. The bypass is every write deploy key's, so this repository keeps no
+  other. This is the one place the signing key is used with nobody's
+  approval: `moves.yml` hands both to one job, from `main` alone, for a
+  change `main`'s own `tools/moved-pins.py` has said is pins moved and
+  nothing else, and the push key is written for the push and removed after
+  it. Taking the variable away turns it off, and every pin is proposed by
+  the pins job again.
 - **A branch that moves a pin of a pack kept here is merged with a merge
   commit.** Squashed or rebased, the commit the index pins is on no
   branch, and the check on `main` refuses the pin.

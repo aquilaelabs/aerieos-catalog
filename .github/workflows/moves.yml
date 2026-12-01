@@ -19,9 +19,10 @@
 #
 # It is off until a maintainer turns it on: the repository variable
 # PINS_UNATTENDED set to 1, an environment `sign-pins` limited to main that
-# holds CATALOG_SIGNING_KEY and asks no reviewer, and main's rules letting
-# this workflow's token push to main (README, For the maintainers). Until
-# then every pin is proposed by the pins workflow, as before.
+# holds CATALOG_SIGNING_KEY and CATALOG_PUSH_KEY and asks no reviewer, and
+# main's rules letting a deploy key push to main (README, For the
+# maintainers). Until then every pin is proposed by the pins workflow, as
+# before.
 #
 # A pin moves only once it has waited (tools/pin-wait.py: the days since
 # this job first saw that newer pin, a day for a coding agent and a few for
@@ -339,8 +340,6 @@ jobs:
     needs: [look, hold, installs]
     runs-on: ubuntu-24.04
     environment: sign-pins
-    permissions:
-      contents: write
     steps:
       - name: Run from main
         env:
@@ -361,13 +360,14 @@ jobs:
           set -euo pipefail
           python3 -m venv "${RUNNER_TEMP}/venv"
           "${RUNNER_TEMP}/venv/bin/pip" install --require-hashes --no-deps --only-binary :all: -r held/tools/sign-requirements.txt
-      # main, with the one credential this job has: the token that lands
-      # the signed index on it.
+      # main, read with no credential left behind: what lands the signed
+      # index on it is the deploy key below, at the push and nowhere else.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, pinned by commit
         with:
           ref: main
           fetch-depth: 0
           path: branch
+          persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093   # v4.3.0, pinned by commit
         with:
           name: moves
@@ -416,16 +416,36 @@ jobs:
           rm -f "${key}"
           # The secret is the key main names, or nothing is landed.
           CATALOG_ROOT="${PWD}/branch" "${python}" -I held/tools/catalog-sign.py verify held/catalog.pub
+      # A ruleset on main lets a deploy key past it and never the token a
+      # workflow is handed, so the push is made with one: its private half is
+      # this environment's secret CATALOG_PUSH_KEY, its public half a deploy
+      # key of this repository with write access, and Deploy keys is in the
+      # ruleset's bypass list. The key is written for the push alone, to
+      # GitHub's own host key and no other, and removed after it.
       - name: Land the signed index on main
         working-directory: branch
+        env:
+          CATALOG_PUSH_KEY: ${{ secrets.CATALOG_PUSH_KEY }}
         run: |
           set -euo pipefail
+          if [ -z "${CATALOG_PUSH_KEY}" ]; then
+            echo "the environment sign-pins holds no secret CATALOG_PUSH_KEY for this run: nothing is landed"
+            exit 1
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.json index.sig
           git commit -q -m "The index stamped and signed for the moved pins (the moved pins workflow, run ${GITHUB_RUN_ID})"
           # Held once more, over exactly what is about to be pushed.
           CATALOG_ROOT="${PWD}" python3 -I ../held/tools/moved-pins.py only --from origin/main
+          push="${RUNNER_TEMP}/push.key"
+          hosts="${RUNNER_TEMP}/push.hosts"
+          ( umask 077; printf '%s\n' "${CATALOG_PUSH_KEY}" | tr -d '\r' > "${push}" )
+          printf '%s\n' "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" > "${hosts}"
+          export GIT_SSH_COMMAND="ssh -i ${push} -o IdentitiesOnly=yes -o UserKnownHostsFile=${hosts} -o StrictHostKeyChecking=yes"
           # Never forced: a main that moved meanwhile refuses this, and
           # tomorrow's run moves the pins on top of it.
-          git push origin "HEAD:refs/heads/main"
+          landed=0
+          git push "git@github.com:${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/main" || landed=$?
+          rm -f "${push}"
+          exit "${landed}"
