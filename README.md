@@ -386,6 +386,25 @@ newer version arrives as a change here, in three steps:
    branch, which checks every entry again and commits the signed index,
    and then merges.
 
+**A coding agent's pin moves by itself.** An agent's maker ships a new
+program every few days, and a pin that waits for a person is days behind
+it. Where a maintainer has turned it on
+([What the repository's settings hold](#what-the-repositorys-settings-hold)),
+`.github/workflows/agents.yml` runs once a day before the pins job: it
+moves the coding agents' pins alone, signs the index and lands it on
+`main`, and the pins job then proposes no agent's pin beside it. What it
+may sign is one shape of change, held by `main`'s own
+`tools/agent-pins.py` before the job with the key is handed anything, and
+again over exactly what is pushed: in a pack under `packs/agents`, a
+declared download's `version` and `sha256` and the recipe's `rev` (a
+version only ever goes up, the rev by one); in the index, its date and
+that pack's entry pinning the new commit. A step, an address, what an
+agent may do, another pack, a tool or a workflow is more than that, and
+stays a pull request a maintainer reads and signs. Turned off, the agents'
+pins are proposed with the rest. A pins pull request that `main` has moved
+under is closed by the next pins run, which opens its replacement on top
+of `main`.
+
 The same by hand, from a checkout of AerieOS:
 
 ```sh
@@ -456,7 +475,7 @@ index, and every install that holds it says so on its bell.
 
 ### What the repository's settings hold
 
-Four things no file here can say. Each is set once, in the repository's
+Five things no file here can say. Each is set once, in the repository's
 settings:
 
 - **A ruleset on `main`** (or a branch protection rule) that takes changes
@@ -481,6 +500,18 @@ settings:
   it was replaced; it can never say what an index holds. Until it is set the
   workflow says so and stops, and an AerieOS that ships no freshness key
   asks for none.
+- **The coding agents' pins by themselves**, which is off until all three
+  of these are set: the repository variable `AGENT_PINS_UNATTENDED` with
+  the value `1`; an environment `sign-agents`, limited to the branch
+  `main`, with no required reviewer and the secret `CATALOG_SIGNING_KEY`
+  in it (the same key the environment `sign` holds); and `main`'s ruleset
+  letting GitHub Actions push to it (its bypass list), since the job lands
+  a signed index there with no pull request. This is the one place the
+  signing key is used with nobody's approval: `agents.yml` hands it to
+  one job, from `main` alone, for a change `main`'s own
+  `tools/agent-pins.py` has said is coding agents' pins moved and nothing
+  else. Taking the variable away turns it off, and the agents' pins are
+  proposed with the rest again.
 - **A branch that moves a pin of a pack kept here is merged with a merge
   commit.** Squashed or rebased, the commit the index pins is on no
   branch, and the check on `main` refuses the pin.

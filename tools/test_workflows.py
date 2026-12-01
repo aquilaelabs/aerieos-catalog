@@ -68,8 +68,8 @@ def scripts(name):
 class Every(unittest.TestCase):
     """What holds for every workflow."""
 
-    def test_the_workflows_are_the_five(self):
-        self.assertEqual(NAMES, ["check.yml", "fresh.yml", "pins.yml", "sign.yml", "whose.yml"])
+    def test_the_workflows_are_the_six(self):
+        self.assertEqual(NAMES, ["agents.yml", "check.yml", "fresh.yml", "pins.yml", "sign.yml", "whose.yml"])
 
     def test_every_action_is_named_by_its_full_commit_with_its_version_beside_it(self):
         seen = 0
@@ -117,7 +117,7 @@ class Every(unittest.TestCase):
                 self.assertNotIn("${{", script, f"{name}: {script[:200]}")
         self.assertGreaterEqual(sum(len(scripts(n)) for n in NAMES), 12)
 
-    def test_a_token_that_can_write_is_given_to_three_jobs_and_no_other(self):
+    def test_a_token_that_can_write_is_given_to_four_jobs_and_no_other(self):
         writers = {}
         for name in NAMES:
             # Every workflow starts from read alone.
@@ -125,7 +125,7 @@ class Every(unittest.TestCase):
             for job, body in jobs(name).items():
                 if re.search(r":\s*write\b", body):
                     writers[f"{name}:{job}"] = body
-        self.assertEqual(sorted(writers), ["fresh.yml:fresh", "pins.yml:propose", "sign.yml:sign"])
+        self.assertEqual(sorted(writers), ["agents.yml:sign", "fresh.yml:fresh", "pins.yml:propose", "sign.yml:sign"])
         # Neither runs a program from a pull request, a branch or the
         # network: pins' proposer runs git and gh alone...
         self.assertNotRegex(writers["pins.yml:propose"], r"\b(python3?|pip|npm|uv|bash|sh) ")
@@ -142,6 +142,74 @@ class Every(unittest.TestCase):
                 self.assertRegex(args, r"^-I held/tools/catalog-sign\.py (sign|verify) ", (prog, args))
         # ...and the one that says which index is current is held to its own
         # limits (Fresh, below).
+
+
+class AgentPins(unittest.TestCase):
+    """The one path that signs with nobody's approval: off until it is
+    turned on, the key in one job, and that job handed only a change main's
+    own tool said is coding agents' pins moved and nothing else."""
+
+    def test_it_is_off_until_a_maintainer_turns_it_on_and_never_runs_for_a_pull_request(self):
+        whole, j = code("agents.yml"), jobs("agents.yml")
+        self.assertEqual(sorted(j), ["hold", "look", "sign"])
+        self.assertIn("if: vars.AGENT_PINS_UNATTENDED == '1'", j["look"])
+        self.assertIn("needs: look", j["hold"])
+        self.assertIn("if: needs.look.outputs.moved == '1'", j["hold"])
+        self.assertIn("needs: [look, hold]", j["sign"])
+        on = whole.split("\non:\n", 1)[1].split("\npermissions:", 1)[0]
+        self.assertNotRegex(on, r"pull_request|push:|workflow_run")
+        self.assertIn("schedule:", on)
+        # With it on, the pins workflow proposes no coding agent's pin beside it.
+        self.assertIn("UNATTENDED: ${{ vars.AGENT_PINS_UNATTENDED }}", code("pins.yml"))
+        self.assertIn('if [ "${UNATTENDED}" = 1 ]; then\n            git checkout -- packs/agents', code("pins.yml"))
+
+    def test_the_key_is_in_one_job_behind_its_own_environment(self):
+        j = jobs("agents.yml")
+        with_key = [job for job, body in j.items() if "secrets." in body or "environment:" in body]
+        self.assertEqual(with_key, ["sign"])
+        self.assertIn("environment: sign-agents", j["sign"])
+        self.assertEqual(re.findall(r"secrets\.([A-Z_]+)", code("agents.yml")), ["CATALOG_SIGNING_KEY"])
+        self.assertIn('if [ "${RAN_FROM}" != refs/heads/main ]; then', j["sign"])
+        self.assertIn('rm -f "${key}"', j["sign"])
+        for job in ("look", "hold"):
+            self.assertNotRegex(j[job], r":\s*write\b", job)
+            self.assertIn("persist-credentials: false", j[job])
+
+    def test_what_is_signed_was_held_to_moved_pins_by_mains_own_tool_twice(self):
+        j = jobs("agents.yml")
+        self.assertIn("python3 -I held/tools/agent-pins.py only --from origin/main", j["hold"])
+        self.assertIn("held/tools/catalog-check.py", j["hold"])
+        self.assertIn("--whose-from origin/main --every-pin", j["hold"])
+        # The commit that was held is the commit that is signed...
+        self.assertIn('if [ "${now}" != "${HELD}" ]; then', j["sign"])
+        self.assertIn("HELD: ${{ needs.hold.outputs.commit }}", j["sign"])
+        # ...and what is pushed is held again, signature and all, by main's copy.
+        push = j["sign"].index('git push origin "HEAD:refs/heads/main"')
+        again = j["sign"].index("python3 -I ../held/tools/agent-pins.py only --from origin/main")
+        self.assertLess(j["sign"].index("catalog-sign.py verify held/catalog.pub"), again)
+        self.assertLess(again, push)
+        self.assertNotRegex(j["sign"], r"push[^\n]*(--force|-f\b|\+HEAD)")
+
+    def test_the_job_with_the_key_runs_mains_tools_and_git_alone(self):
+        ran = [m.groups() for m in (re.match(r'^\s*(?:[A-Z_]+="[^"]*" )?("?[^\s"]*(?:python3?|pip)"?|"\$\{python\}") (.*)$', ln)
+                                    for ln in jobs("agents.yml")["sign"].splitlines()) if m]
+        self.assertEqual(len(ran), 5, ran)
+        for prog, args in ran:
+            if "pip" in prog:
+                self.assertIn("-r held/tools/sign-requirements.txt", args)
+            elif args.startswith("-m venv"):
+                self.assertEqual(args, '-m venv "${RUNNER_TEMP}/venv"')
+            else:
+                self.assertRegex(args, r"^-I (\.\./)?held/tools/(catalog-sign\.py (sign|verify) |agent-pins\.py only --from origin/main$)", (prog, args))
+        # Nothing of the bundle's is run: no npm, no uv, no pack's script.
+        self.assertNotRegex(jobs("agents.yml")["sign"], r"\b(npm|uv|bash|sh) [^\n]*branch")
+
+    def test_the_look_keeps_the_coding_agents_manifests_alone(self):
+        look = jobs("agents.yml")["look"]
+        self.assertIn("grep -Ev '^packs/agents/[a-z0-9][a-z0-9-]*/bbtool\\.json$'", look)
+        self.assertIn("git add -- packs/agents", look)
+        self.assertNotIn("git push", look)
+        self.assertNotIn("gh ", look)
 
 
 class Sign(unittest.TestCase):
@@ -246,7 +314,9 @@ class Fresh(unittest.TestCase):
         self.assertIn("environment: fresh", j["fresh"])
         self.assertEqual(re.findall(r"secrets\.([A-Z_]+)", whole), ["CATALOG_FRESH_KEY"])
         # The maintainers' signing key is the sign workflow's alone.
-        self.assertEqual([n for n in NAMES if "CATALOG_SIGNING_KEY" in code(n)], ["sign.yml"])
+        # The maintainers' signing key is the sign workflow's, and the
+        # agent pins workflow's for the one shape of change it may sign.
+        self.assertEqual([n for n in NAMES if "CATALOG_SIGNING_KEY" in code(n)], ["agents.yml", "sign.yml"])
         self.assertEqual([n for n in NAMES if "CATALOG_FRESH_KEY" in code(n)], ["fresh.yml"])
         # The key's file is taken away in the step that wrote it.
         self.assertIn('rm -f "${key}"', j["fresh"])
