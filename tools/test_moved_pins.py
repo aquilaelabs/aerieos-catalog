@@ -201,6 +201,18 @@ class TheIndex(unittest.TestCase):
     def test_the_moved_packs_entry_pins_a_new_commit_and_nothing_else_moves(self):
         self.assertEqual(mp.index_moves(index(CLAUDE, JDK), index(self.moved(), JDK, generated="2026-12-02T05:47:00Z"), self.PATHS), [])
 
+    def test_a_third_partys_entry_moves_its_pin_and_nothing_else_of_itself(self):
+        theirs = entry("tool", "pack", url="https://github.com/somebody/tool", tier="vetted")
+        theirs["url"], theirs["tier"] = "https://github.com/somebody/tool", "vetted"
+        moved = dict(theirs, commit="c" * 40, sha256="8" * 64)
+        self.assertTrue(mp.followed(theirs))
+        self.assertFalse(mp.followed(CLAUDE))
+        self.assertEqual(mp.index_moves(index(CLAUDE, theirs), index(CLAUDE, moved), set()), [])
+        for what, new in (("more than its commit", dict(moved, tier="verified")), ("more than its commit", dict(moved, withdrawn=True)),
+                          ("does not pin a new commit", dict(theirs, sha256="8" * 64)), ("does not pin a new commit", dict(moved, commit="main")),
+                          ("did not move", dict(moved, url="https://github.com/aquilaelabs/aerieos-catalog"))):
+            self.assertIn(what, " ".join(mp.index_moves(index(CLAUDE, theirs), index(CLAUDE, new), set())), what)
+
     def test_each_way_of_being_more(self):
         old = index(CLAUDE, JDK)
         for what, new in (("changed, and its pack did not move", index(self.moved(), dict(JDK, commit="c" * 40))),
@@ -304,6 +316,15 @@ class ARepository(unittest.TestCase):
         self.assertIn("not on top of", " ".join(mp.only(tip)[1]))
         for bad in ("", "--upload-pack=x", "a b", "x" * 200):
             self.assertEqual(mp.only(bad)[1], ["that is not a commit's name"], bad)
+
+    def test_an_index_that_moves_only_a_third_partys_pin_passes_the_shape(self):
+        theirs = {"name": "tool", "url": "https://github.com/somebody/tool", "commit": "a" * 40, "sha256": "0" * 64, "tier": "vetted", "withdrawn": False}
+        self.write("index.json", index(CLAUDE, JDK, theirs))
+        self.commit("their entry")
+        git(self.repo, "tag", "-f", "base")
+        self.write("index.json", index(CLAUDE, JDK, dict(theirs, commit="b" * 40, sha256="9" * 64), generated="2026-12-02T05:47:00Z"))
+        self.commit("their newer commit")
+        self.assertEqual(mp.only("base"), (["tool: its own repository's newer commit"], []))
 
     def test_a_pack_that_moved_without_its_entry_is_refused(self):
         self.write("packs/agents/claude/bbtool.json", pack("1.2.4", 5, (H3, H1)))

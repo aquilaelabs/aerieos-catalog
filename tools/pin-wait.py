@@ -8,6 +8,10 @@ approval, and the list of what is left for a person.
     tools/pin-wait.py hold SEEN PATH WHY...   a pack folder left for a person, with why, in
                                               SEEN/held.txt; its moved file is put back
 
+A third party's entry followed in its own repository waits the same way
+(entry(), asked by tools/follow.py), under its name and the commit it
+would move to, for the days pin-waits.json gives `third-party`.
+
 A release its maker pulls is usually pulled within days, so a pin moves by
 itself only once the version it would move to has been its maker's newest
 for a while: a day for a coding agent, a few days for the rest
@@ -34,6 +38,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get("CATALOG_ROOT") or os.path.dirname(HERE)
 FILE = re.compile(r"packs/((official|agents|services|aerie)/[a-z0-9][a-z0-9-]{0,40}/bbtool\.json|(apps)/[a-z0-9][a-z0-9-]{0,40}/compose\.yml)")
+# A third party's entry, followed in a repository of its own (tools/follow.py).
+ENTRY = re.compile(r"entry:[A-Za-z0-9][A-Za-z0-9._-]{0,80}")
 DAY = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
 
@@ -68,29 +74,56 @@ def _load(seen):
             d = json.load(f)
     except (OSError, ValueError):
         return {}
-    return {k: v for k, v in d.items() if isinstance(v, dict) and FILE.fullmatch(k)
+    return {k: v for k, v in d.items() if isinstance(v, dict) and (FILE.fullmatch(k) or ENTRY.fullmatch(k))
             and all(isinstance(v.get(x), str) and DAY.fullmatch(v[x]) for x in ("since", "first"))} if isinstance(d, dict) else {}
+
+
+def one(e, sha, today, need, longest):
+    """(the record of one newer pin after today, verdict, words): `e` is
+    what was recorded of it before, `sha` what it would move to now."""
+    e = e or {}
+    first = e.get("first") or today
+    since = e["since"] if e.get("sha256") == sha else today
+    waited = days(since, today)
+    if waited >= need:
+        said = ("move", f"its newer pin was first seen {since}, {waited} day(s) ago")
+    elif days(first, today) > longest:
+        said = ("hold", f"its newer pin has kept changing since {first}, longer than is waited out")
+    else:
+        said = ("wait", f"its newer pin was first seen {since}: {need - waited} more day(s)")
+    return {"sha256": sha, "since": since, "first": first}, said
 
 
 def weigh(seen, today, files, digest, wait):
     """(the record after today, {file: (verdict, words)}): verdict is move,
     wait or hold. `files` are the pack files that moved, `digest` gives a
-    file's sha256 as the tree holds it now."""
-    was, now, said = _load(seen) if isinstance(seen, str) else dict(seen), {}, {}
+    file's sha256 as the tree holds it now. What is recorded of a third
+    party's entry is kept as it is: that is tools/follow.py's to weigh."""
+    was, said = _load(seen) if isinstance(seen, str) else dict(seen), {}
+    now = {k: v for k, v in was.items() if ENTRY.fullmatch(k)}
     for f in files:
         kind = f.split("/")[1]
-        sha, e = digest(f), was.get(f) or {}
-        first = e.get("first") if e else today
-        since = e["since"] if e.get("sha256") == sha else today
-        now[f] = {"sha256": sha, "since": since, "first": first}
-        need, waited = wait.get(kind, max(wait.values())), days(since, today)
-        if waited >= need:
-            said[f] = ("move", f"its newer pin was first seen {since}, {waited} day(s) ago")
-        elif days(first, today) > wait.get("longest", 14):
-            said[f] = ("hold", f"its newer pin has kept changing since {first}, longer than is waited out")
-        else:
-            said[f] = ("wait", f"its newer pin was first seen {since}: {need - waited} more day(s)")
+        now[f], said[f] = one(was.get(f), digest(f), today, wait.get(kind, max(wait.values())), wait.get("longest", 14))
     return now, said
+
+
+def entry(seen, today, name, commit):
+    """(verdict, words) for a third party's entry that would move to
+    `commit`, noted in SEEN/seen.json; with no commit, forgotten."""
+    key = f"entry:{name}"
+    if not ENTRY.fullmatch(key):
+        return "hold", "its name is not one this job keeps a day for"
+    os.makedirs(seen, exist_ok=True)
+    was, wait = _load(seen), waits()
+    if not commit:
+        was.pop(key, None)
+        said = ("none", "")
+    else:
+        was[key], said = one(was.get(key), commit, today, wait.get("third-party", max(v for k, v in wait.items() if k != "longest")), wait.get("longest", 14))
+    with open(os.path.join(seen, "seen.json"), "w", encoding="utf-8") as out:
+        json.dump(was, out, indent=1, sort_keys=True)
+        out.write("\n")
+    return said
 
 
 def main(argv):

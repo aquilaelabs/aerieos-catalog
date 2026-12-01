@@ -151,11 +151,11 @@ class MovedPins(unittest.TestCase):
 
     def test_it_is_off_until_a_maintainer_turns_it_on_and_never_runs_for_a_pull_request(self):
         whole, j = code("moves.yml"), jobs("moves.yml")
-        self.assertEqual(sorted(j), ["hold", "look", "remember", "sign"])
+        self.assertEqual(sorted(j), ["hold", "installs", "look", "remember", "sign"])
         self.assertIn("if: vars.PINS_UNATTENDED == '1'", j["look"])
         self.assertIn("needs: look", j["hold"])
         self.assertIn("if: needs.look.outputs.moved == '1'", j["hold"])
-        self.assertIn("needs: [look, hold]", j["sign"])
+        self.assertIn("needs: [look, hold, installs]", j["sign"])
         self.assertIn("if: needs.look.outputs.seen == '1'", j["remember"])
         on = whole.split("\non:\n", 1)[1].split("\npermissions:", 1)[0]
         self.assertNotRegex(on, r"pull_request|push:|workflow_run")
@@ -173,9 +173,22 @@ class MovedPins(unittest.TestCase):
         self.assertEqual(re.findall(r"secrets\.([A-Z_]+)", code("moves.yml")), ["CATALOG_SIGNING_KEY"])
         self.assertIn('if [ "${RAN_FROM}" != refs/heads/main ]; then', j["sign"])
         self.assertIn('rm -f "${key}"', j["sign"])
-        for job in ("look", "hold"):
+        for job in ("look", "hold", "installs"):
             self.assertNotRegex(j[job], r":\s*write\b", job)
             self.assertIn("persist-credentials: false", j[job])
+
+    def test_a_third_partys_pack_is_followed_only_as_mains_own_tool_allows(self):
+        j = jobs("moves.yml")
+        # The look pins a marked entry's newer commit once it has waited...
+        self.assertIn('tools/follow.py look --write --seen "${SEEN}"', j["look"])
+        # ...the hold asks its repository again, by main's copy...
+        self.assertIn("python3 -I held/tools/follow.py held --from origin/main", j["hold"])
+        # ...and it is installed in a sandbox, in a job of its own, on the commit that was held.
+        self.assertIn("--whose-from origin/main --installs-only", j["installs"])
+        self.assertIn('= "${HELD}" ] || { echo "not the commit that was held"; exit 1; }', j["installs"])
+        self.assertNotIn("needs.installs.outputs", code("moves.yml"))
+        # What is unmarked or more than a pin is the pins workflow's pull request, opened by itself.
+        self.assertIn("tools/follow.py look --write --asks", jobs("pins.yml")["look"])
 
     def test_what_is_signed_was_held_to_moved_pins_by_mains_own_tool_twice(self):
         j = jobs("moves.yml")

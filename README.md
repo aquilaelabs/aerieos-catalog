@@ -422,8 +422,25 @@ job's pull request for a maintainer:
   carries that attestation. A maker who attests nothing is not named, and
   its images are not asked.
 
-A third party's pack is not moved here. Turned off, every pin is proposed
-by the pins job as before. A pins pull request that `main` has moved under
+**A third party's pack is followed in its own repository.** Its author
+opens no pull request for a new version of the tool it installs. The daily
+jobs look at the default branch of each such pack's repository
+(`tools/follow.py`), and what a newer commit there becomes depends on two
+things: whether the pack changed by a moved pin and nothing else since the
+commit pinned (its manifest alone, held to the same shape as above), and
+whether a maintainer marked the entry to be followed (`follows.json`,
+changed only by a maintainer's merge). Both, and the moved pins job pins
+the newer commit once it has waited its days, installs the pack in a
+sandbox with each release's own installer, asks the repository again in
+the job that holds the change, and signs it. Either missing (an unmarked
+entry, a changed step, a new file, a branch that lost the pinned commit),
+and the pins job opens the pull request itself, saying what changed, for a
+maintainer to read and sign. An author who wants their pack's own pins to
+move without them adds one workflow file to their repository
+(`templates/follow-pins.yml`), which runs AerieOS's pin tool there once a
+day and commits what moved.
+
+Turned off, every pin is proposed by the pins job as before. A pins pull request that `main` has moved under
 is closed by the next pins run, which opens its replacement on top of
 `main`.
 
@@ -469,10 +486,10 @@ In short:
    downloads. Never change `index.sig`: it is the maintainers'.
    Your entry and nothing else: a pull request that also touches another
    owner's entry, Aerie's own, or any other file here is refused by the
-   check ([Whose an entry is](#whose-an-entry-is)). A later pin is the
-   same pull request again, from the fork of the account your repository
-   is under; where that is an organization, write to the maintainers and
-   one of them moves it.
+   check ([Whose an entry is](#whose-an-entry-is)). A later pin needs no
+   pull request of yours: the catalog looks at your repository's default
+   branch every day and takes it from there
+   ([How a pin moves](#how-a-pin-moves)).
 3. The vetting check (`.github/workflows/check.yml`,
    `tools/catalog-check.py`) fetches each entry the pull request changes
    at its pin, checks the commit and the sha256, and reads its manifest

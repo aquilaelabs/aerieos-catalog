@@ -33,8 +33,12 @@ What passes, and nothing else:
   - in a compose file: an image's digest, on its own line, under the name
     and tag it had;
   - in the index: its date, and in the entry of each such pack its
-    `commit`, `sha256` and the rev it repeats. Every other entry is as it
-    was, and none is added or taken out.
+    `commit`, `sha256` and the rev it repeats; and, of a third party's pack
+    in a repository of its own, its `commit` and `sha256` alone (whether a
+    maintainer marked it to be followed, and whether its repository's
+    change is moved pins and nothing else, is tools/follow.py's to ask of
+    that repository). Every other entry is as it was, and none is added or
+    taken out.
 
 Whose a pin is, that each entry's archive is its sha256 and that every
 AerieOS release listed takes the entry are the catalog's own check's
@@ -62,6 +66,7 @@ NUMBERS = re.compile(r"[0-9]{1,6}(\.[0-9]{1,6}){1,3}")
 IMAGE = re.compile(r"([A-Za-z0-9][A-Za-z0-9._/:-]{0,200})@sha256:([0-9a-f]{64})")
 IMAGE_LINE = re.compile(r"(\s*image:\s*)([A-Za-z0-9][A-Za-z0-9._/:-]{0,200})@sha256:([0-9a-f]{64})\s*")
 ALSO = ("index.json", "index.sig")
+SELF = ("https://github.com/aquilaelabs/aerieos-catalog", "https://github.com/aquilaelabs/builderbot-catalog")
 ENTRY_MOVES = ("commit", "sha256", "install_rev", "shipped_rev")
 # What of one download is its pin, and not which download it is.
 PINNED = ("url", "to", "sha256", "version")
@@ -216,6 +221,12 @@ def compose_moves(old, new):
     return ("" if why else f"{', '.join(sorted(set(moved)))} at another digest"), why
 
 
+def followed(entry):
+    """Whether an entry is a third party's pack in a repository of its own."""
+    return (isinstance(entry, dict) and entry.get("tier") not in ("official", "aerie")
+            and isinstance(entry.get("url"), str) and entry["url"].rstrip("/") not in SELF)
+
+
 def index_moves(old, new, paths):
     """[why the index changed by more than the entries of `paths` pinning a
     new commit]: `old` and `new` are the index before and after, `paths`
@@ -235,6 +246,17 @@ def index_moves(old, new, paths):
             continue
         name = str(y.get("name") or "")[:60]
         if x == y:
+            continue
+        if followed(x) and followed(y):
+            # A third party's pack in a repository of its own: its pin, and
+            # nothing else of its entry. Whether a maintainer marked it and
+            # whether its repository's change is moved pins alone is asked
+            # of that repository beside this (tools/follow.py held).
+            if {k: v for k, v in x.items() if k not in ("commit", "sha256")} != {k: v for k, v in y.items() if k not in ("commit", "sha256")}:
+                why.append(f"the entry {name} changed more than its commit and its sha256")
+            elif not (isinstance(y.get("commit"), str) and COMMIT.fullmatch(y["commit"]) and y["commit"] != x.get("commit")
+                      and isinstance(y.get("sha256"), str) and SHA256.fullmatch(y["sha256"])):
+                why.append(f"the entry {name} does not pin a new commit with its archive's sha256")
             continue
         if y.get("path") not in paths or x.get("path") != y.get("path"):
             why.append(f"the entry {name} changed, and its pack did not move")
@@ -282,7 +304,10 @@ def only(ref):
     packs = [n for n in names if MANIFEST.fullmatch(n) or COMPOSE.fullmatch(n)]
     why = [f"{n[:120]} changed, which is not a pack's manifest, an app's compose file, the index or its signature"
            for n in names if n not in ALSO and n not in packs]
-    if not packs:
+    was, now = _at(ref, "index.json"), _at("HEAD", "index.json")
+    theirs = [str(y.get("name")) for x, y in zip((was or {}).get("packs") or [], (now or {}).get("packs") or [])
+              if x != y and followed(x) and followed(y)] if isinstance(was, dict) and isinstance(now, dict) else []
+    if not packs and not theirs:
         why.append("no pack changed")
     if "index.json" not in names:
         why.append("the index did not change, so it pins nothing new")
@@ -293,7 +318,8 @@ def only(ref):
         why += [f"{n}: {m}" for m in more]
         if moved:
             said.append(f"{'/'.join(n.split('/')[1:3])}: {moved}")
-    why += index_moves(_at(ref, "index.json"), _at("HEAD", "index.json"), {os.path.dirname(n) for n in packs})
+    why += index_moves(was, now, {os.path.dirname(n) for n in packs})
+    said += [f"{name}: its own repository's newer commit" for name in theirs]
     return said, why
 
 

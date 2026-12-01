@@ -136,23 +136,30 @@ jobs:
             echo "pins the moved pins workflow signs by itself are left to it" | tee -a "${said}"
           fi
           mapfile -t folders < <(git status --porcelain -- packs | cut -c4- | cut -d/ -f1-3 | sort -u)
-          if [ "${#folders[@]}" = 0 ]; then
-            echo "nothing moved after all: nothing is proposed"
-            echo "moved=" >> "${GITHUB_OUTPUT}"
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -q -b "${branch}"
           # Two commits, since an index cannot pin the commit that holds it:
           # the packs first, then the index that pins that commit.
-          git add -- packs
-          git commit -q -m "Pins moved by the scheduled job: ${folders[*]}"
-          # Each folder that changed, by name: the entry written from its own
-          # manifest at that commit, and nothing else of the index touched.
-          python3 "${AERIEOS}/tools/packs-export.py" --catalog . --entry "${folders[@]}"
+          if [ "${#folders[@]}" != 0 ]; then
+            git add -- packs
+            git commit -q -m "Pins moved by the scheduled job: ${folders[*]}"
+            # Each folder that changed, by name: the entry written from its own
+            # manifest at that commit, and nothing else of the index touched.
+            python3 "${AERIEOS}/tools/packs-export.py" --catalog . --entry "${folders[@]}"
+          fi
+          # A third party's pack whose own repository moved: its author opens
+          # no pull request for it. One a maintainer did not mark to be
+          # followed, or whose change is more than a moved pin, is proposed
+          # here, with what changed said.
+          python3 tools/follow.py look --write --asks | { grep -E '^[^ ]+ ask ' || true; } | tee -a "${said}"
+          if git diff --quiet -- index.json; then
+            echo "nothing moved after all: nothing is proposed"
+            echo "moved=" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
           git add -- index.json
-          git commit -q -m "The index pins the folders the scheduled job moved"
+          git commit -q -m "The index pins what the scheduled job moved"
           # Held to the catalog's own check before it is proposed, by every
           # release listed: the signature aside, which is the maintainers'.
           mapfile -t releases < "${RUNNER_TEMP}/releases"

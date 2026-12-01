@@ -26,7 +26,7 @@ A, T = "packs/agents/claude/bbtool.json", "packs/official/jdk/bbtool.json"
 class Weighed(unittest.TestCase):
     def test_mains_own_waits_are_read_and_a_coding_agent_waits_least(self):
         w = pw.waits()
-        self.assertEqual(sorted(w), ["aerie", "agents", "apps", "longest", "official", "services"])
+        self.assertEqual(sorted(w), ["aerie", "agents", "apps", "longest", "official", "services", "third-party"])
         self.assertLess(w["agents"], w["apps"])
         self.assertGreater(w["longest"], max(v for k, v in w.items() if k != "longest"))
 
@@ -54,6 +54,19 @@ class Weighed(unittest.TestCase):
             seen, said = pw.weigh(seen, f"2026-12-{day:02d}", [T], lambda f, d=day: f"digest {d}", WAIT)
         self.assertEqual(said[T][0], "hold")
         self.assertIn("kept changing since 2026-12-01", said[T][1])
+
+    def test_what_is_recorded_of_a_third_partys_entry_is_kept_through_a_weighing(self):
+        seen = {"entry:tool": {"sha256": "c" * 40, "since": "2026-12-01", "first": "2026-12-01"}}
+        now, _ = pw.weigh(seen, "2026-12-02", [T], lambda f: "one", WAIT)
+        self.assertEqual(now["entry:tool"], seen["entry:tool"])
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, True)
+        self.assertEqual(pw.entry(d, "2026-12-01", "tool", "c" * 40)[0], "wait")
+        self.assertEqual(pw.entry(d, "2026-12-04", "tool", "c" * 40)[0], "move")
+        self.assertEqual(pw.entry(d, "2026-12-05", "tool", "d" * 40)[0], "wait", "a newer commit starts again")
+        self.assertEqual(pw.entry(d, "2026-12-05", "../x", "d" * 40)[0], "hold")
+        self.assertEqual(pw.entry(d, "2026-12-06", "tool", ""), ("none", ""))
+        self.assertEqual(pw._load(d), {})
 
     def test_a_record_that_is_not_one_is_read_as_none(self):
         d = tempfile.mkdtemp()

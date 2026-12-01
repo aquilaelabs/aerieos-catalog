@@ -31,7 +31,14 @@
 # that fails one is left out, named with why on the branch `seen`, and
 # comes as the pins workflow's pull request.
 #
-# Four jobs, each given only what it needs. `look` reads the network and
+# A third party's pack is followed in its own repository where a maintainer
+# marked its entry (follows.json): a newer commit there that moved a pin
+# and nothing else waits its days, is installed in a sandbox by each
+# release's own installer, and is pinned and signed here too
+# (tools/follow.py). Unmarked, or more than a pin, it is the pins
+# workflow's pull request.
+#
+# Five jobs, each given only what it needs. `look` reads the network and
 # holds nothing that can write: it runs AerieOS's pin tool, keeps what
 # moved in Aerie's own packs and passed the above, makes the two commits
 # (the packs, then the index that pins that commit) and hands them on as a
@@ -157,20 +164,27 @@ jobs:
           done < <(python3 tools/image-scan.py attested)
           echo "seen=1" >> "${GITHUB_OUTPUT}"
           mapfile -t folders < <(git status --porcelain -- packs | cut -c4- | cut -d/ -f1-3 | sort -u)
-          if [ "${#folders[@]}" = 0 ]; then
-            echo "no pin is ready to move: nothing is signed"
-            echo "moved=" >> "${GITHUB_OUTPUT}"
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -q -b "${branch}"
           # Two commits, since an index cannot pin the commit that holds it.
-          git add -- packs
-          git commit -q -m "Pins moved by the scheduled job, to be signed by it: ${folders[*]}"
-          python3 "${AERIEOS}/tools/packs-export.py" --catalog . --entry "${folders[@]}"
+          if [ "${#folders[@]}" != 0 ]; then
+            git add -- packs
+            git commit -q -m "Pins moved by the scheduled job, to be signed by it: ${folders[*]}"
+            python3 "${AERIEOS}/tools/packs-export.py" --catalog . --entry "${folders[@]}"
+          fi
+          # A third party's pack a maintainer marked, where its own
+          # repository moved a pin and nothing else and that has waited: the
+          # index's entry pins its newer commit. Anything more is the pins
+          # workflow's pull request.
+          python3 tools/follow.py look --write --seen "${SEEN}" "$(date -u +%Y-%m-%d)" | tee "${RUNNER_TEMP}/follow.txt"
+          if git diff --quiet -- index.json; then
+            echo "no pin is ready to move: nothing is signed"
+            echo "moved=" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
           git add -- index.json
-          git commit -q -m "The index pins the folders the scheduled job moved"
+          git commit -q -m "The index pins what the scheduled job moved"
           git bundle create "${RUNNER_TEMP}/moves.bundle" "origin/main..${branch}"
           echo "moved=1" >> "${GITHUB_OUTPUT}"
           echo "branch=${branch}" >> "${GITHUB_OUTPUT}"
@@ -268,14 +282,61 @@ jobs:
         run: |
           set -euo pipefail
           CATALOG_ROOT="${PWD}/branch" python3 -I held/tools/moved-pins.py only --from origin/main
+      # A third party's entry that moved is one a maintainer marked, and
+      # its repository's change is moved pins alone: asked of that
+      # repository again here, by main's own copy.
+      - name: Every third party's entry that moved is one this may move
+        run: |
+          set -euo pipefail
+          CATALOG_ROOT="${PWD}/branch" python3 -I held/tools/follow.py held --from origin/main
       - name: Every entry, as each AerieOS release still supported would take it
         run: |
           set -euo pipefail
           CATALOG_ROOT="${PWD}/branch" held/tools/aerieos-checkouts.sh "" > "${RUNNER_TEMP}/releases"
           mapfile -t releases < "${RUNNER_TEMP}/releases"
           CATALOG_ROOT="${PWD}/branch" python3 -I held/tools/catalog-check.py "${releases[@]}" --whose-from origin/main --every-pin
-  sign:
+  # Each third party's pack the change moved, installed in a sandbox by each
+  # release's own installer, in a job of its own: nothing it says reaches
+  # the job that signs but whether it ended well.
+  installs:
     needs: [look, hold]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, pinned by commit
+        with:
+          ref: main
+          path: held
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, pinned by commit
+        with:
+          ref: main
+          fetch-depth: 0
+          path: branch
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093   # v4.3.0, pinned by commit
+        with:
+          name: moves
+          path: ${{ runner.temp }}/moves
+      - name: The commit that was held, installed
+        env:
+          BRANCH: ${{ needs.look.outputs.branch }}
+          HELD: ${{ needs.hold.outputs.commit }}
+          FROM: ${{ runner.temp }}/moves
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "${BRANCH}" | grep -Eq '^moves/[0-9]{4}-[0-9]{2}-[0-9]{2}$'; then
+            echo "not this job's branch: ${BRANCH}"
+            exit 1
+          fi
+          git -C branch bundle verify "${FROM}/moves.bundle"
+          git -C branch fetch -q "${FROM}/moves.bundle" "refs/heads/${BRANCH}:refs/heads/${BRANCH}"
+          [ "$(git -C branch rev-parse "${BRANCH}")" = "${HELD}" ] || { echo "not the commit that was held"; exit 1; }
+          git -C branch checkout -q --detach "${BRANCH}"
+          CATALOG_ROOT="${PWD}/branch" held/tools/aerieos-checkouts.sh "" > "${RUNNER_TEMP}/releases"
+          mapfile -t releases < "${RUNNER_TEMP}/releases"
+          CATALOG_ROOT="${PWD}/branch" python3 -I held/tools/catalog-check.py "${releases[@]}" --whose-from origin/main --installs-only
+  sign:
+    needs: [look, hold, installs]
     runs-on: ubuntu-24.04
     environment: sign-pins
     permissions:
