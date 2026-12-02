@@ -20,8 +20,7 @@
 # It is off until a maintainer turns it on: the repository variable
 # PINS_UNATTENDED set to 1, an environment `sign-pins` limited to main that
 # holds CATALOG_SIGNING_KEY and CATALOG_PUSH_KEY and asks no reviewer, and
-# main's rules letting a deploy key push to main (README, For the
-# maintainers). Until then every pin is proposed by the pins workflow, as
+# main's rules letting a deploy key push to main (docs/maintainers.md). Until then every pin is proposed by the pins workflow, as
 # before.
 #
 # A pin moves only once it has waited (tools/pin-wait.py: the days since

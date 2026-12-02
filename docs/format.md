@@ -1,0 +1,84 @@
+# The format and its versions
+
+## The framework's version
+
+The framework a manifest is written in has a version of its own, apart
+from AerieOS's, and it moves whenever the framework changes: two numbers,
+`X.Y`. X is the pack format, which moves when an older AerieOS could not
+run an entry at all (it hides the entry and says what it needs). Y moves
+when something is added that an older AerieOS simply leaves out. A
+manifest says both, `"format": 2` and `"framework": "2.1"`, its index entry
+repeats them, and the check holds what a manifest uses to the version it
+says. AerieOS's docs/tool-packs.md lists what each version added and what
+an AerieOS from before it does with such an entry.
+
+## The format, and what it promises
+
+A manifest is written in AerieOS's pack format, which has a number and only
+grows: a manifest valid at one number is valid at every later one, so
+nothing here is rewritten because something was added beside it. A manifest
+says the number it needs (`format`, 1 when it says none), its entry repeats
+it, and the index's `formats` says which AerieOS first reads each number
+past the first. AerieOS's `docs/tool-packs.md` says what each number added.
+
+`aerieos-releases` lists the AerieOS releases the catalog serves. The
+check holds every entry to each of them that reads a pin of it, so an
+entry is signed only when the oldest install that takes it does so as the
+newest does; an entry no listed release reads is refused, since nobody
+could install it. Adding something written in a format installs already
+read needs no release of AerieOS: it is a signed commit here.
+
+The first AerieOS that reads pack format 5 is the oldest release the
+catalog serves. The releases before it are off the list, and nothing here
+is kept for them.
+
+### An entry's older pins
+
+From that release on, a pack that moves to a newer pack format keeps
+serving the installs that read only the one before. Its earlier manifest
+is still in its repository at its earlier commit, so the entry keeps that
+pin beside the new one, under `older`, newest first:
+
+```json
+{"name": "hexkit", "format": 6, "framework": "6.0", "commit": "89ab...", "sha256": "5e1f...", "held": "pinned",
+ "older": [
+   {"format": 5, "framework": "5.2", "commit": "0123...", "sha256": "9c4d...",
+    "platforms": ["linux/amd64"], "held": "pinned"}
+ ]}
+```
+
+Each install takes the newest pin whose format it reads. An older pin
+says everything that moves with a pin (`format`, `framework`, `commit`,
+`sha256`, `platforms`, `label`, `works_with`, `held`, `online`, a recipe's
+rev) and nothing the entry says once. The tools write it: a pin in a
+newer format than the entry's becomes the newest and the one that was
+there moves under `older`.
+
+The check holds this from both sides. Every pin is read at its own commit
+by each listed release that reads its format. And nothing is taken away
+from a listed release: an entry it could take before a change still
+answers it a pin after, or is marked withdrawn. A change that would leave
+a listed release with nothing is refused.
+
+A pin goes only when no listed release needs it: once the last release
+that read only its format is taken off `aerieos-releases`,
+`tools/packs-export.py --catalog DIR --drop-older N` drops the pins
+written in format N.
+
+### At an AerieOS release
+
+Once a release is out, a maintainer lists it:
+
+```sh
+tools/aerieos-release.py v0.9.0
+```
+
+It adds the tag to `aerieos-releases` and writes into `index.json`'s
+`formats` which AerieOS first reads each pack format that release
+brought, read from AerieOS at that tag. `--only` takes every other
+release off the list. It signs nothing: the index changed, so the sign
+workflow is run for the branch, and the branch merged.
+
+While `aerieos-releases` lists no release, nothing passes for want of
+one: the check fails when it is handed no AerieOS and says which command
+lists the first, and the pins job says so and does nothing.
