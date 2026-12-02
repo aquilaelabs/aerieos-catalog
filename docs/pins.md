@@ -7,9 +7,11 @@ newer version arrives as a change here, in three steps:
    hand. AerieOS's `tools/pins.py --catalog . check`, at the newest release
    listed, asks each pack how its own entry says a newer pin is found (a
    download's `track` and `found`, a recipe's resolver, the registry for an
-   image's tag). Where something would move, it moves it, writes the
-   entries of the folders that changed, and opens a pull request that says
-   what moved from what to what. It moves Aerie's own packs only. A pack
+   image's tag). Where something would move, it moves it, adds what moved
+   to the folder's `history.json` with the maker's notes for the version
+   now pinned ([Its history](entries.md#its-history)), writes the entries
+   of the folders that changed, and opens a pull request that says what
+   moved from what to what. It moves Aerie's own packs only. A pack
    that could not be asked (its vendor's page down, a certificate out of
    date) stays where it is and is named in a warning on the run; the
    others still move.
@@ -41,8 +43,11 @@ job's pull request for a maintainer:
   again over exactly what is pushed: a version, a digest, a lock's files,
   an image's digest under the name and tag it had, a download from a host
   the pack already downloaded from into a folder it already wrote to, and
-  the index's entry pinning the new commit. A step, a new host, what an
-  agent may do, another tag, a tool or a workflow is more than that.
+  the index's entry pinning the new commit; and beside it one entry more
+  at the top of the pack's history, in the shape the tool writes, its
+  address the one the pack's own manifest gives for that version's notes.
+  A step, a new host, what an agent may do, another tag, a tool, a
+  workflow, or a history rewritten is more than that.
 - **Its image scans no worse.** Trivy, the scanner AerieOS ships, named by
   its digest (`tools/scan-image.txt`), reads the image at the new digest
   and the one pinned now; a move that brings more serious findings a fix

@@ -208,6 +208,42 @@ def aerieos(fetched, pf=Format, held=("pinned", "every download is held")):
     return types.SimpleNamespace(toolpacks=fetched, nasapps=fetched, catalogentry=fetched, packformat=fmt, reads=5)
 
 
+class History(unittest.TestCase):
+    """What an entry keeps of the versions it served (history.json), read at
+    its pin and held to growing only, by the AerieOS that reads one."""
+
+    def reads(self, at):
+        """An AerieOS whose folder read answers `at`'s history by commit:
+        a list, a string for bytes that are no JSON, None for no file."""
+        def fetch_folder(url, commit, sha256, path, files, cap=0, maybe=(), top=False):
+            if commit not in at:
+                return {"error": f"could not fetch {url}"}
+            h = at[commit]
+            return {"files": {} if h is None else {"history.json": h.encode() if isinstance(h, str) else json.dumps({"history": h}).encode()}}
+        pf = types.SimpleNamespace(
+            HISTORY="history.json", HISTORY_BYTES=1 << 18,
+            history_checked=lambda doc: (doc["history"], []) if all("on" in e for e in doc.get("history", [{}])) else ([], ["history entry 1: on is the day the pin moved"]),
+            history_grows=lambda was, now: "" if now[len(now) - len(was):] == was else "its history rewrites or drops an entry it had")
+        return types.SimpleNamespace(packformat=pf, toolpacks=types.SimpleNamespace(fetch_folder=fetch_folder))
+
+    def test_a_history_is_read_at_the_pin_and_only_ever_added_to(self):
+        one, two = {"on": "2026-11-01", "version": "1.0"}, {"on": "2026-12-02", "version": "1.1"}
+        a, b = entry("hexkit", commit="a" * 40), entry("hexkit", commit="b" * 40)
+        said = lambda at, before=None: cc.history_said(b, "https://example.org/x", self.reads(at), before, "https://example.org/x")   # noqa: E731
+        self.assertEqual(said({"b" * 40: None}), [], "an entry that keeps none")
+        self.assertEqual(said({"a" * 40: [one], "b" * 40: [two, one]}, a), [], "one entry more on top")
+        self.assertEqual(said({"a" * 40: None, "b" * 40: [two]}, a), [], "its first")
+        self.assertEqual(said({"a" * 40: [one], "b" * 40: [two]}, a), ["hexkit: its history rewrites or drops an entry it had"])
+        self.assertEqual(said({"a" * 40: [one], "b" * 40: None}, a), ["hexkit: its history rewrites or drops an entry it had"], "taken away whole")
+        self.assertEqual(said({"b" * 40: [{"version": "1.1"}]}), ["hexkit: its history.json: history entry 1: on is the day the pin moved"])
+        self.assertEqual(said({"b" * 40: "{not json"}), ["hexkit: its history.json is not JSON"])
+        # The same pin compared with itself is no change to hold.
+        self.assertEqual(cc.history_said(b, "u", self.reads({"b" * 40: [two]}), b, "u"), [])
+
+    def test_an_aerieos_from_before_it_passes_it_over(self):
+        self.assertEqual(cc.history_said(entry("hexkit"), "u", aerieos(Fetched({}))), [])
+
+
 PINNED = ("pinned", "every download it makes is held to a pin")
 OPEN = ("open", "its install steps run with the network, and its entry does not say what they fetch")
 

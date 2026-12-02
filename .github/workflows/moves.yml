@@ -119,16 +119,19 @@ jobs:
           python3 "${AERIEOS}/tools/pins.py" --catalog . move | tee "${RUNNER_TEMP}/move.txt" || true
           # Everything but a manifest or a compose file of Aerie's own packs is
           # put back: a third party's pack moves by its owner, never here.
-          mapfile -t others < <(git status --porcelain -- . | cut -c4- | grep -Ev '^packs/((official|agents|services|aerie)/[a-z0-9][a-z0-9-]*/bbtool\.json|apps/[a-z0-9][a-z0-9-]*/compose\.yml)$' || true)
+          mapfile -t others < <(git status --porcelain -- . | cut -c4- | grep -Ev '^packs/((official|agents|services|aerie)/[a-z0-9][a-z0-9-]*/(bbtool|history)\.json|apps/[a-z0-9][a-z0-9-]*/(compose\.yml|history\.json))$' || true)
           for path in "${others[@]}"; do
             git checkout -- "${path}" 2>/dev/null || rm -rf -- "${path}"
           done
           # The waiting period: a newer pin not yet seen for its kind's days
           # is put back, and waits.
           python3 tools/pin-wait.py weigh "${SEEN}" "$(date -u +%Y-%m-%d)"
+          # A history moves with its pack's pins: one whose move waits is put
+          # back with it.
+          python3 tools/moved-pins.py histories
           # A pack whose change is more than moved pins is a person's: said
           # here pack by pack, so one such pack does not hold the others.
-          mapfile -t files < <(git status --porcelain -- packs | cut -c4-)
+          mapfile -t files < <(git status --porcelain --untracked-files=all -- packs | cut -c4-)
           for f in "${files[@]}"; do
             folder="$(printf '%s' "${f}" | cut -d/ -f1-3)"
             if ! why="$(python3 tools/moved-pins.py one "${f}" 2>&1)"; then
@@ -163,7 +166,9 @@ jobs:
             fi
           done < <(python3 tools/image-scan.py attested)
           echo "seen=1" >> "${GITHUB_OUTPUT}"
-          mapfile -t folders < <(git status --porcelain -- packs | cut -c4- | cut -d/ -f1-3 | sort -u)
+          # ...and the history of a pack held just now goes back with it.
+          python3 tools/moved-pins.py histories
+          mapfile -t folders < <(git status --porcelain --untracked-files=all -- packs | cut -c4- | cut -d/ -f1-3 | sort -u)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -q -b "${branch}"

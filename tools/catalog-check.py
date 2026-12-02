@@ -576,11 +576,49 @@ def folder_of(p, url, aerieos):
     return (got["held"]["word"], got["held"]["why"]), got["manifest"], ""
 
 
-def check_entry(p, aerieos):
+def history_said(p, url, aerieos, before=None, before_url=""):
+    """What is wrong with the history an entry keeps beside its manifest
+    (history.json, AerieOS's packformat.HISTORY), read at its pin as an
+    install reads it: a list, empty for an entry that keeps none. One that
+    does is a history this AerieOS reads, and it is only ever added to:
+    every entry the pin before it had (`before`, the entry as the index it
+    is compared with has it) is still there unchanged, under the new ones.
+    An AerieOS from before an entry kept one passes it over."""
+    pf, toolpacks = aerieos.packformat, aerieos.toolpacks
+    if not hasattr(pf, "history_checked"):
+        return []
+
+    def read(e, at):
+        got = toolpacks.fetch_folder(at, e["commit"], e["sha256"], str(e.get("path") or ""), (), cap=pf.HISTORY_BYTES, maybe=(pf.HISTORY,), top=True)
+        if got.get("error"):
+            return None, got["error"]
+        if pf.HISTORY not in got["files"]:
+            return [], ""
+        try:
+            doc = json.loads(got["files"][pf.HISTORY].decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            return None, f"its {pf.HISTORY} is not JSON"
+        rows, errors = pf.history_checked(doc)
+        return (None, f"its {pf.HISTORY}: {errors[0]}") if errors else (rows, "")
+
+    rows, why = read(p, url)
+    if why:
+        return [f"{p['name']}: {why}"]
+    if before and before.get("commit") != p.get("commit"):
+        was, _ = read(before, before_url or url)
+        grown = pf.history_grows(was or [], rows)
+        if grown:
+            return [f"{p['name']}: {grown}"]
+    return []
+
+
+def check_entry(p, aerieos, before=None):
     """What is wrong with one entry at the pin a release takes, fetched at
     that pin: a list, empty when an install would take it. `p` is the entry
     as that AerieOS takes it (packformat.pin_for); `aerieos` its modules:
-    toolpacks, nasapps, packformat and catalogentry."""
+    toolpacks, nasapps, packformat and catalogentry; `before` the entry as
+    the index it is compared with pins it, where there is one, for what
+    only ever grows (its history)."""
     pf = aerieos.packformat
     name, path = p["name"], str(p.get("path") or "")
     url = p["url"]
@@ -638,6 +676,10 @@ def check_entry(p, aerieos):
             bad.append(f"{name}: bbapp.json names no license")
     elif (doc.get("tier") == "official") != (p["tier"] == "official"):
         bad.append(f"{name}: the entry is {p['tier']} and its manifest {doc.get('tier') or 'url'}")
+    # What each version it has served changed, kept beside its manifest: a
+    # history an install reads, and one that is only ever added to.
+    was_url = "file://" + ROOT if before and str(before.get("url") or "").rstrip("/") in SELF else (before or {}).get("url") or ""
+    bad += history_said(p, url, aerieos, before, was_url)
     return bad
 
 
@@ -689,6 +731,9 @@ def one(checkout, changed_from, since, report):
     packs = [p for p in d["packs"] if not p.get("withdrawn")]
     if changed_from:
         packs = changed(packs, changed_from)
+    # Each entry as the index it is compared with had it, for what of an
+    # entry only ever grows.
+    base = {p.get("name"): p for p in index_at(changed_from or since).get("packs", []) if isinstance(p, dict)} if changed_from or since else {}
     bad, read, past, newest = [], [], [], []
     for p in packs:
         why = pf.older_refused(p)
@@ -702,7 +747,8 @@ def one(checkout, changed_from, since, report):
             past.append(p["name"])
             continue
         for n, pin in enumerate(pins):
-            said = check_entry(pin, aerieos)
+            had = base.get(p["name"])
+            said = check_entry(pin, aerieos, pf.pin_for(had, pf.of(pin) or 1) if had and not pf.older_refused(had) else None)
             what = f"{p['name']} at {pin['commit'][:12]}" + ("" if not n and pf.of(pin) == pf.of(p) else f" (its pack format {pf.of(pin)} pin)")
             print(("FAIL  " + "; ".join(said)) if said else f"ok    {what}, {pin.get('held')}")
             bad += said

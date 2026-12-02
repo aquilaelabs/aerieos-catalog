@@ -65,6 +65,19 @@ that read only its format is taken off `aerieos-releases`,
 `tools/packs-export.py --catalog DIR --drop-older N` drops the pins
 written in format N.
 
+### What an entry is, in one word
+
+From catalog framework 5.5 an entry's `kind` is one of five words (`agent`,
+`toolchain`, `pack`, `service`, `app`) that every AerieOS page reads. The
+releases listed before it read an entry's kind as a pack, an app or a
+service, and a coding agent by `"agent": true`, and their own check holds
+an entry to those words. So the index keeps saying it their way while one
+of them is listed, and every later AerieOS reads both. Once the last
+release from before 5.5 is taken off `aerieos-releases`,
+`tools/packs-export.py --catalog DIR --index --kinds` (and `--entry FOLDER
+--kinds` for an entry that is not official) writes the word, and every
+later write of an entry keeps it.
+
 ### At an AerieOS release
 
 Once a release is out, a maintainer lists it:

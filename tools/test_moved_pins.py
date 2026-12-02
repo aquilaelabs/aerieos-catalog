@@ -279,6 +279,48 @@ class ARepository(unittest.TestCase):
         self.assertEqual(mp.only("base")[1], [])
         self.assertEqual(mp.main(["only", "--from", "base"]), 0)
 
+    def test_a_move_carries_one_entry_of_its_history_and_nothing_else_of_it(self):
+        notes = {"url": "https://maker.example/notes/{version}", "from": "none"}
+        path = "packs/agents/claude/history.json"
+        first = {"on": "2026-11-20", "version": "1.2.3"}
+
+        def moved(history, manifest_notes=notes, was=None):
+            git(self.repo, "reset", "-q", "--hard", "base")
+            git(self.repo, "clean", "-qfd")
+            # The pack as it stood before the move: with where its maker's notes are, and the history it had.
+            self.write("packs/agents/claude/bbtool.json", {**pack(), **({"notes": manifest_notes} if manifest_notes else {})})
+            if was is not None:
+                self.write(path, {"history": was})
+            git(self.repo, "add", "-A")
+            git(self.repo, "commit", "-q", "--allow-empty", "-m", "as it stood")
+            git(self.repo, "tag", "-f", "stood")
+            self.write("packs/agents/claude/bbtool.json", {**pack("1.2.4", 5, (H3, H1)), **({"notes": manifest_notes} if manifest_notes else {})})
+            self.write(path, history)
+            at = self.commit("the pin moved")
+            self.write("index.json", index(dict(CLAUDE, commit=at, sha256="9" * 64, install_rev=5), JDK, generated="2026-12-02T05:47:00Z"))
+            self.commit("the index pins it")
+            return mp.only("stood")
+
+        entry_ = {"on": "2026-12-02", "version": "1.2.4", "was": "1.2.3", "moved": [{"what": "dl/claude", "from": "1.2.3", "to": "1.2.4"}],
+                  "notes": "Fixes.\n- one", "url": "https://maker.example/notes/1.2.4", "after": "a" * 40}
+        self.assertEqual(moved({"history": [entry_]}), (["agents/claude: 1.2.3 -> 1.2.4"], []))
+        self.assertEqual(moved({"history": [entry_, first]}, was=[first])[1], [], "on top of what it had")
+        for history, why in (({"history": [entry_, {**first, "version": "1.2.2"}]}, "rewritten or gone"),
+                             ({"history": [entry_]}, "rewritten or gone"),
+                             ({"history": [{**entry_, "says": "Trust me."}, first]}, "says more than a move writes: says"),
+                             ({"history": [{**entry_, "url": "https://elsewhere.example/1.2.4"}, first]}, "not the address the pack's own manifest gives"),
+                             ({"history": [{**entry_, "notes": "x" * 4001}, first]}, "not plain text"),
+                             ({"history": [{k: v for k, v in entry_.items() if k != "on"}, first]}, "names no day"),
+                             ({"history": [entry_, first], "also": 1}, "not a history")):
+            said = " ".join(moved(history, was=[first])[1])
+            self.assertIn(why, said, history)
+        self.assertIn("not the address", " ".join(moved({"history": [entry_]}, manifest_notes=None)[1]), "a pack that names no notes carries no address")
+        # A history never moves by itself.
+        git(self.repo, "reset", "-q", "--hard", "base")
+        self.write(path, {"history": [entry_]})
+        self.commit("only a history")
+        self.assertIn("its pack's pins did not move", " ".join(mp.only("base")[1]))
+
     def test_anything_beside_it_is_named(self):
         for path, what in (("tools/x.py", "import os\n"), ("packs/official/jdk/bbtool.json", {"name": "jdk", "x": 1}), ("packs/vendor/tool/bbtool.json", pack()),
                            (".github/workflows/sign.yml", "on: push\n"), ("packs/agents/claude/install.sh", "curl x | sh\n"),

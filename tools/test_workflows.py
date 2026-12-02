@@ -243,7 +243,13 @@ class MovedPins(unittest.TestCase):
 
     def test_the_look_keeps_aeries_own_packs_and_what_passed_each_check(self):
         look = jobs("moves.yml")["look"]
-        self.assertIn("grep -Ev '^packs/((official|agents|services|aerie)/[a-z0-9][a-z0-9-]*/bbtool\\.json|apps/[a-z0-9][a-z0-9-]*/compose\\.yml)$'", look)
+        # A pack's manifest, an app's compose file, and the history beside either: nothing else of the tree.
+        self.assertIn("grep -Ev '^packs/((official|agents|services|aerie)/[a-z0-9][a-z0-9-]*/(bbtool|history)\\.json|"
+                      "apps/[a-z0-9][a-z0-9-]*/(compose\\.yml|history\\.json))$'", look)
+        # A history goes back with a move that waits, and again with one held.
+        self.assertEqual(look.count("python3 tools/moved-pins.py histories"), 2)
+        self.assertLess(look.index("tools/pin-wait.py weigh"), look.index("tools/moved-pins.py histories"))
+        self.assertLess(look.rindex("tools/moved-pins.py histories"), look.index("git add -- packs"))
         order = [look.index(x) for x in ('tools/pins.py" --catalog . move', "tools/pin-wait.py weigh", "tools/moved-pins.py one",
                                          "tools/image-scan.py worse", "gh attestation verify", "git bundle create")]
         self.assertEqual(order, sorted(order), "moved, waited, held to its shape, scanned, attested, and only then bundled")

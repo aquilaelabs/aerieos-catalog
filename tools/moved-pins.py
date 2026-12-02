@@ -6,6 +6,9 @@
                                             change is; exit 1 naming each thing that is more
     tools/moved-pins.py one FILE            one pack file as the tree holds it against HEAD's: exit 0
                                             when its change is moved pins and nothing else
+    tools/moved-pins.py histories           put back each history.json the tree changed whose pack
+                                            beside it is as HEAD has it: a history moves with its
+                                            pack's pins, and one whose move was put back goes with it
 
 An install takes the pin its entry carries and asks nobody what is newest,
 so a newer version arrives as a change here: a download's version and
@@ -20,7 +23,13 @@ What passes, and nothing else:
 
   - the files changed are a pack's manifest under packs/official, agents,
     services or aerie (bbtool.json), a Docker app's compose.yml under
-    packs/apps, index.json and index.sig;
+    packs/apps, the history.json beside one of those that moved, index.json
+    and index.sig;
+  - in a history: one entry more, at its top, saying the day, the version
+    before and after, what moved, the maker's notes for that version as
+    plain text and their address, which is the one the pack's own manifest
+    gives for that version (its notes.url); every entry it had is as it
+    was, the oldest past thirty gone;
   - in a manifest: a `version`, a `sha256` (one, or one for each platform
     it named before), a `rev` one higher, an image's digest under the
     name and tag it had, a lock's files (`files` beside a `lock`), and a
@@ -65,6 +74,10 @@ VERSION = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]{0,79}")
 NUMBERS = re.compile(r"[0-9]{1,6}(\.[0-9]{1,6}){1,3}")
 IMAGE = re.compile(r"([A-Za-z0-9][A-Za-z0-9._/:-]{0,200})@sha256:([0-9a-f]{64})")
 IMAGE_LINE = re.compile(r"(\s*image:\s*)([A-Za-z0-9][A-Za-z0-9._/:-]{0,200})@sha256:([0-9a-f]{64})\s*")
+HISTORY = re.compile(r"packs/(official|agents|services|aerie|apps)/([a-z0-9][a-z0-9-]{0,40})/history\.json")
+HISTORY_MOST, NOTES_MAX = 30, 4000
+HISTORY_KEYS = {"on", "version", "was", "moved", "notes", "url", "after"}
+DAY = re.compile(r"20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])")
 ALSO = ("index.json", "index.sig")
 SELF = ("https://github.com/aquilaelabs/aerieos-catalog", "https://github.com/aquilaelabs/builderbot-catalog")
 ENTRY_MOVES = ("commit", "sha256", "install_rev", "shipped_rev")
@@ -200,6 +213,49 @@ def manifest_moves(old, new):
     return ("" if why else said), why
 
 
+def history_moves(old, new, manifest):
+    """[why a pack's history.json, `old` to `new`, is more than the entry
+    a move adds]: one entry at its top in the shape the pin tool writes
+    (never the mover's own words, which are a person's), its address the
+    one `manifest` (the pack's own, as the change leaves it) gives for the
+    version, and everything it had as it was."""
+    had = old.get("history") if isinstance(old, dict) else [] if old is None else None
+    now = new.get("history") if isinstance(new, dict) else None
+    if not isinstance(had, list) or not isinstance(now, list) or set(new) != {"history"}:
+        return ["it is not a history, before or after"]
+    if not now or len(now) > HISTORY_MOST:
+        return [f"it holds no entry, or more than {HISTORY_MOST}"]
+    e, rest = now[0], now[1:]
+    if rest != had[:len(rest)] or not (len(rest) == len(had) or len(now) == HISTORY_MOST):
+        return ["an entry it had is rewritten or gone: a move adds one entry at the top, and the rest is as it was"]
+    if not isinstance(e, dict) or set(e) - HISTORY_KEYS:
+        return ["its new entry says more than a move writes: " + ", ".join(sorted(set(e) - HISTORY_KEYS)) if isinstance(e, dict) else "its new entry is no entry"]
+    why = []
+    if not (isinstance(e.get("on"), str) and DAY.fullmatch(e["on"])):
+        why.append("its new entry names no day")
+    for k in ("version", "was"):
+        if k in e and not (isinstance(e[k], str) and VERSION.fullmatch(e[k])):
+            why.append(f"its new entry's {k} is no version")
+    moved = e.get("moved", [])
+    if not (isinstance(moved, list) and len(moved) <= 40 and all(
+            isinstance(m, dict) and set(m) <= {"what", "from", "to"} and all(isinstance(v, str) and len(v) <= 120 and v.isprintable() for v in m.values())
+            for m in moved)):
+        why.append("its new entry's moved is not a list of what moved, from and to")
+    if "notes" in e and not (isinstance(e["notes"], str) and len(e["notes"]) <= NOTES_MAX
+                              and all(c == "\n" or c == "\t" or c.isprintable() for c in e["notes"])):
+        why.append(f"its new entry's notes are not plain text of up to {NOTES_MAX} characters")
+    if "after" in e and not (isinstance(e["after"], str) and COMMIT.fullmatch(e["after"])):
+        why.append("its new entry's after is no commit")
+    if "url" in e:
+        notes = manifest.get("notes") if isinstance(manifest, dict) else None
+        want = str(notes.get("url") or "").replace("{version}", str(e.get("version") or "")) if isinstance(notes, dict) else ""
+        if not want or e["url"] != want or not want.startswith("https://"):
+            why.append("its new entry's url is not the address the pack's own manifest gives for that version's notes")
+    if "notes" in e and "url" not in e:
+        why.append("its new entry carries notes with no address they came from")
+    return why
+
+
 def compose_moves(old, new):
     """(what moved in a Docker app's compose file, [why it is more than an image's digest])."""
     if not isinstance(old, str) or not isinstance(new, str):
@@ -302,8 +358,18 @@ def only(ref):
         return [], ["the change could not be read"]
     names = [n for n in r.stdout.split("\0") if n]
     packs = [n for n in names if MANIFEST.fullmatch(n) or COMPOSE.fullmatch(n)]
-    why = [f"{n[:120]} changed, which is not a pack's manifest, an app's compose file, the index or its signature"
-           for n in names if n not in ALSO and n not in packs]
+    histories = [n for n in names if HISTORY.fullmatch(n)]
+    why = [f"{n[:120]} changed, which is not a pack's manifest, an app's compose file, a history beside one that moved, the index or its signature"
+           for n in names if n not in ALSO and n not in packs and n not in histories]
+    # A history moves with its pack's pins and never by itself.
+    for n in histories:
+        folder = os.path.dirname(n)
+        beside = next((p for p in packs if os.path.dirname(p) == folder), "")
+        if not beside:
+            why.append(f"{n}: its pack's pins did not move")
+            continue
+        manifest = _at("HEAD", f"{folder}/{'bbapp.json' if COMPOSE.fullmatch(beside) else 'bbtool.json'}")
+        why += [f"{n}: {m}" for m in history_moves(_at(ref, n), _at("HEAD", n), manifest)]
     was, now = _at(ref, "index.json"), _at("HEAD", "index.json")
     theirs = [str(y.get("name")) for x, y in zip((was or {}).get("packs") or [], (now or {}).get("packs") or [])
               if x != y and followed(x) and followed(y)] if isinstance(was, dict) and isinstance(now, dict) else []
@@ -323,8 +389,34 @@ def only(ref):
     return said, why
 
 
+def _tree(path, text=False):
+    """A file as the tree holds it: its JSON, or its text; None where it is not there."""
+    try:
+        with open(os.path.join(ROOT, path), encoding="utf-8") as f:
+            return f.read() if text else json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def histories():
+    """Each history.json the tree changed from HEAD whose pack file beside
+    it did not, put back (a new one taken away): the paths."""
+    changed = [ln[3:] for ln in _git("status", "--porcelain", "--untracked-files=all", "--", "packs").stdout.splitlines()]
+    moved = {os.path.dirname(n) for n in changed if MANIFEST.fullmatch(n) or COMPOSE.fullmatch(n)}
+    back = [n for n in changed if HISTORY.fullmatch(n) and os.path.dirname(n) not in moved]
+    for n in back:
+        if _git("checkout", "--", n).returncode != 0:
+            os.remove(os.path.join(ROOT, n))
+    return back
+
+
 def one(path):
     """(what moved, [why it is more]) for one pack file, the tree's against HEAD's."""
+    if HISTORY.fullmatch(path or ""):
+        folder = os.path.dirname(path)
+        manifest = _tree(f"{folder}/bbtool.json") if _tree(f"{folder}/bbtool.json") is not None else _tree(f"{folder}/bbapp.json")
+        why = history_moves(_at("HEAD", path), _tree(path), manifest)
+        return ("" if why else "one entry more of its history"), why
     text = bool(COMPOSE.fullmatch(path or ""))
     if not (text or MANIFEST.fullmatch(path or "")):
         return "", ["it is not a pack's manifest or an app's compose file"]
@@ -344,6 +436,10 @@ def main(argv):
         if not why:
             print(said)
         return 1 if why else 0
+    if argv == ["histories"]:
+        for n in histories():
+            print(f"{n}: put back with its pack's move")
+        return 0
     if len(argv) != 3 or argv[0] != "only" or argv[1] != "--from":
         print(__doc__)
         return 64
