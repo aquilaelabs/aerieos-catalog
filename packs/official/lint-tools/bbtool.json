@@ -44,7 +44,7 @@
  "shipped": {
   "probe": "lint-tools",
   "reports": "shellcheck",
-  "rev": 2,
+  "rev": 3,
   "source": {
    "checksum": {
     "found": {
@@ -93,14 +93,14 @@
       "from": "github-asset"
      },
      "platform": "linux/amd64",
-     "sha256": "8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198",
+     "sha256": "28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754",
      "to": "dl/shellcheck.tar.xz",
      "track": {
       "repo": "koalaman/shellcheck",
       "resolver": "github-release"
      },
      "url": "https://github.com/koalaman/shellcheck/releases/download/{version}/shellcheck-{version}.linux.x86_64.tar.xz",
-     "version": "v0.11.0"
+     "version": "v0.12.0"
     },
     {
      "found": {

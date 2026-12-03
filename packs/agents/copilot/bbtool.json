@@ -19,7 +19,7 @@
       "from": "github-asset"
      },
      "platform": "linux/amd64",
-     "sha256": "d12052d8cb42c0ee4345fb625d3d65dfc6e19f65277e2a4827ee10723adce8aa",
+     "sha256": "196e9265e0cc37308c99b9286244833bdc82db572284595b2ff08969fa745fce",
      "to": "dl/copilot.tar.gz",
      "track": {
       "repo": "github/copilot-cli",
@@ -27,14 +27,14 @@
       "trim_prefix": "v"
      },
      "url": "https://github.com/github/copilot-cli/releases/download/v{version}/copilot-linux-x64.tar.gz",
-     "version": "1.0.117"
+     "version": "1.0.119"
     },
     {
      "found": {
       "from": "github-asset"
      },
      "platform": "linux/arm64",
-     "sha256": "24591c89a6a155f26e97bd081ea20f55c12e8a423eaad01386e7c49a80990846",
+     "sha256": "e4559593be2846f894187ad960c31198816273307c3a8a7cd7800452efced5df",
      "to": "dl/copilot.tar.gz",
      "track": {
       "repo": "github/copilot-cli",
@@ -42,12 +42,12 @@
       "trim_prefix": "v"
      },
      "url": "https://github.com/github/copilot-cli/releases/download/v{version}/copilot-linux-arm64.tar.gz",
-     "version": "1.0.117"
+     "version": "1.0.119"
     }
    ],
    "fresh": "",
    "pin": null,
-   "rev": 3,
+   "rev": 4,
    "steps": [
     [
      "mkdir",
