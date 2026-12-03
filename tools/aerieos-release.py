@@ -21,9 +21,19 @@ tools/aerieos-checkouts.sh makes, or DIR where one is named (taken as TAG's
 on the word of whoever names it). A format the index uses that TAG does not
 read is said, and nothing is written.
 
+Which releases stay listed is a rule, applied here and never by hand
+(served): the stable releases of the two newest minor lines (every 1.1.x
+and every 1.0.x once 1.1.0 is listed) and the newest dev build alone, and
+that one only while it is newer than every stable release. Listing TAG
+takes off whatever the rule no longer serves and names each one; a TAG the
+rule itself would not serve is refused, and nothing is written. While no
+stable release is listed the rule holds nothing: the dev builds listed
+stay until --only takes them off.
+
 --only takes every other release off the list: TAG is then the oldest the
 catalog serves, and every format it reads is dated to it. Taking a release
-off ends the promise to its installs, so it is asked for by name.
+off ends the promise to its installs, so beyond the rule it is asked for by
+name.
 
 Nothing here signs. index.json changes (formats), so the index needs the
 maintainers' signing run afterwards: the sign workflow, for the branch this
@@ -50,7 +60,9 @@ HEADER = """\
 # it as the newest does, and nothing an install of a listed release could
 # take is taken away from it. A release is listed by tools/aerieos-release.py
 # TAG once it is out; one no longer served is taken off, and with it the
-# promise to its installs and the older pins only it needed.
+# promise to its installs and the older pins only it needed. Served are the
+# stable releases of the two newest minor lines and the newest dev build;
+# the tool takes the rest off as a release is listed.
 """
 NONE_YET = """\
 #
@@ -79,6 +91,50 @@ def listed():
 def releases_text(tags):
     """aerieos-releases as it is written for these releases."""
     return HEADER + ("".join(f"{t}\n" for t in tags) if tags else NONE_YET)
+
+
+STABLE = re.compile(r"v(\d{1,4})\.(\d{1,4})\.\d{1,4}")
+SERVED = "the catalog serves the stable releases of the two newest minor lines and the newest dev build"
+
+
+def served(tags):
+    """(kept, off) of the releases `tags` lists, oldest listed first: the
+    stable releases of the two newest minor lines among them, and the dev
+    build listed last where it was listed after every stable release. With
+    no stable release listed every one is kept, since the rule starts with
+    the first."""
+    lines = sorted({(int(m[1]), int(m[2])) for m in map(STABLE.fullmatch, tags) if m})
+    if not lines:
+        return list(tags), []
+    newest = set(lines[-2:])
+    last = max(i for i, t in enumerate(tags) if STABLE.fullmatch(t))
+    devs = [i for i, t in enumerate(tags) if not STABLE.fullmatch(t)]
+    dev = devs[-1] if devs and devs[-1] > last else -1
+    kept = []
+    for i, t in enumerate(tags):
+        m = STABLE.fullmatch(t)
+        if (m and (int(m[1]), int(m[2])) in newest) or i == dev:
+            kept.append(t)
+    return kept, [t for t in tags if t not in kept]
+
+
+def redated(formats, was, kept):
+    """(formats, said): the index's formats with each one that was dated to
+    a release taken off the list dated to the first release still listed
+    that came after it, which reads everything that one read. `was` is the
+    list before, oldest first, and `kept` what stays of it. A card on an
+    older install then names a release the catalog serves as what it
+    needs."""
+    out, said = dict(formats), []
+    for fmt, version in formats.items():
+        tag = f"v{version}"
+        if tag in kept or tag not in was:
+            continue
+        after = next((t for t in was[was.index(tag) + 1:] if t in kept), "")
+        if after:
+            out[fmt] = after[1:]
+            said.append(f"pack format {fmt} is first read by AerieOS {after[1:]} among the releases served (it said {version})")
+    return out, said
 
 
 def checkout_of(tag):
@@ -157,14 +213,21 @@ def main(argv):
     except (OSError, ValueError) as e:
         sys.exit(f"index.json could not be read: {e}")
     was = listed()
-    tags = [a.tag] if a.only else [*(t for t in was if t != a.tag), a.tag]
-    formats, said, refused = dated(d, version, newest, alone=tags == [a.tag])
+    tags = [a.tag] if a.only else served([*(t for t in was if t != a.tag), a.tag])[0]
+    if a.tag not in tags:
+        sys.exit(f"{a.tag} is no release the catalog would serve: {SERVED}, and {', '.join(tags)} {'is' if len(tags) == 1 else 'are'} "
+                 "listed. Nothing was written")
+    # What a release taken off was named for is named for the next one served.
+    order = [*(t for t in was if t != a.tag), a.tag]
+    moved, resaid = redated(d.get("formats") if isinstance(d.get("formats"), dict) else {}, order, tags)
+    formats, said, refused = dated({**d, "formats": moved}, version, newest, alone=tags == [a.tag])
+    said = [*resaid, *said]
     if refused:
         sys.exit(f"the index has entries in pack format {', '.join(map(str, refused))}, which AerieOS {version} does not read (it reads up to "
                  f"{newest}) and no listed release is named for: nothing was written")
     for t in was:
         if t not in tags:
-            print(f"{t} is taken off the list: the catalog no longer serves it")
+            print(f"{t} is taken off the list: the catalog no longer serves it" + ("" if a.only else f" ({SERVED})"))
     print(f"{a.tag} is listed" if a.tag not in was else f"{a.tag} was listed already")
     with open(RELEASES, "w", encoding="utf-8") as f:
         f.write(releases_text(tags))

@@ -616,6 +616,48 @@ class Release(unittest.TestCase):
         with open(os.path.join(self.d, "index.json"), encoding="utf-8") as f:
             return json.load(f)
 
+    def test_which_releases_stay_listed_is_a_rule(self):
+        served = self.ar.served
+        devs = ["v0.9.0-dev.6645", "v0.9.0-dev.6665", "v0.9.0-dev.6752"]
+        self.assertEqual(served(devs), (devs, []), "with no stable release listed the rule holds nothing")
+        self.assertEqual(served([*devs, "v0.9.0"]), (["v0.9.0"], devs), "the first stable release ends the dev builds before it")
+        self.assertEqual(served(["v0.9.0", "v0.9.1-dev.7000", "v0.9.1-dev.7100"]), (["v0.9.0", "v0.9.1-dev.7100"], ["v0.9.1-dev.7000"]), "the newest dev build alone")
+        self.assertEqual(served(["v0.9.0", "v0.9.1", "v1.0.0", "v1.0.1", "v1.1.0"]), (["v1.0.0", "v1.0.1", "v1.1.0"], ["v0.9.0", "v0.9.1"]),
+                         "every patch of the two newest minor lines")
+        self.assertEqual(served(["v1.9.0", "v1.9.1", "v2.0.0"])[0], ["v1.9.0", "v1.9.1", "v2.0.0"], "the line before, across a major")
+        self.assertEqual(served(["v1.0.0", "v1.1.0", "v1.2.0", "v1.0.9"])[1], ["v1.0.0", "v1.0.9"], "a patch of a line no longer served is not kept by coming late")
+        self.assertEqual(served([]), ([], []))
+
+    def test_listing_a_release_takes_off_what_the_rule_no_longer_serves(self):
+        for tag in ("v0.9.0-dev.6645", "v0.9.0-dev.6752"):
+            self.assertEqual(self.run_tool(tag)[0], 0)
+        self.assertEqual(self.ar.listed(), ["v0.9.0-dev.6645", "v0.9.0-dev.6752"], "dev builds stay until a stable release is listed")
+        code, out = self.run_tool("v0.9.0")
+        self.assertEqual((code, self.ar.listed()), (0, ["v0.9.0"]), out)
+        self.assertIn("v0.9.0-dev.6645 is taken off the list: the catalog no longer serves it (the catalog serves the stable releases of the two newest "
+                      "minor lines and the newest dev build)", out)
+        self.assertEqual(set(self.now()["formats"].values()), {"0.9.0"}, "alone, every format it reads is dated to it")
+        self.reads(6)
+        self.assertEqual(self.run_tool("v0.9.1-dev.7000")[0], 0)
+        self.assertEqual(self.now()["formats"]["6"], "0.9.1-dev.7000")
+        self.reads(7)
+        for tag in ("v1.0.0", "v1.1.0"):
+            code, out = self.run_tool(tag)
+            self.assertEqual(code, 0, out)
+        self.assertEqual(self.ar.listed(), ["v1.0.0", "v1.1.0"])
+        # What a release taken off was named for is named for the next one served.
+        self.assertEqual(self.now()["formats"], {"2": "1.0.0", "3": "1.0.0", "4": "1.0.0", "5": "1.0.0", "6": "1.0.0", "7": "1.0.0"})
+        self.assertIn("pack format 5 is first read by AerieOS 1.0.0 among the releases served (it said 0.9.0)", out)
+        self.assertEqual(self.ar.redated({"5": "0.9.0", "6": "1.0.1-dev.7", "7": "1.1.0", "8": "0.1.0"}, ["v0.9.0", "v1.0.0", "v1.0.1-dev.7", "v1.1.0"], ["v1.0.0", "v1.1.0"])[0],
+                         {"5": "1.0.0", "6": "1.1.0", "7": "1.1.0", "8": "0.1.0"}, "each to the first release still served that came after it")
+        # One the rule would not serve is refused, and nothing is written.
+        with open(os.path.join(self.d, "aerieos-releases"), encoding="utf-8") as f:
+            before = f.read()
+        code, _out = self.run_tool("v0.9.5")
+        self.assertIn("v0.9.5 is no release the catalog would serve", str(code))
+        with open(os.path.join(self.d, "aerieos-releases"), encoding="utf-8") as f:
+            self.assertEqual(f.read(), before)
+
     def test_the_first_release(self):
         code, out = self.run_tool("v0.9.0-dev.5700")
         self.assertEqual(code, 0, out)
@@ -638,10 +680,10 @@ class Release(unittest.TestCase):
     def test_a_later_release_dates_only_what_it_brought(self):
         self.run_tool("v0.9.0-dev.5700")
         self.reads(6)
-        code, out = self.run_tool("v0.10.0")
+        code, out = self.run_tool("v0.9.0-dev.5900")
         self.assertEqual(code, 0, out)
-        self.assertEqual(self.ar.listed(), ["v0.9.0-dev.5700", "v0.10.0"])
-        self.assertEqual(self.now()["formats"], {"2": "0.9.0-dev.5700", "3": "0.9.0-dev.5700", "4": "0.9.0-dev.5700", "5": "0.9.0-dev.5700", "6": "0.10.0"})
+        self.assertEqual(self.ar.listed(), ["v0.9.0-dev.5700", "v0.9.0-dev.5900"])
+        self.assertEqual(self.now()["formats"], {"2": "0.9.0-dev.5700", "3": "0.9.0-dev.5700", "4": "0.9.0-dev.5700", "5": "0.9.0-dev.5700", "6": "0.9.0-dev.5900"})
 
     def test_only_takes_the_others_off(self):
         self.run_tool("v0.9.0-dev.5700")

@@ -123,6 +123,38 @@ brought, read from AerieOS at that tag. `--only` takes every other
 release off the list. It signs nothing: the index changed, so the sign
 workflow is run for the branch, and the branch merged.
 
+### The releases the catalog serves
+
+Which releases stay on the list is a rule the tool applies as a release is
+listed, never a maintainer's choice of the day:
+
+- the **stable releases of the two newest minor lines**, every patch of
+  each (all of 1.1.x and all of 1.0.x once 1.1.0 is listed);
+- the **newest dev build** alone, and only while it is newer than every
+  stable release.
+
+So an install has the whole life of the next minor line to upgrade before
+the catalog stops promising it anything, and a dev build is served until
+the next one or the release it led to. Listing a release takes off what
+the rule no longer serves and names each one; a pack format that was first
+read by a release taken off is then said to be first read by the next
+release still served, which is what a card on an older install names as
+what it needs; and an entry's older pins that only those releases read are
+dropped with `tools/packs-export.py --catalog DIR --drop-older N`. A tag
+the rule would not serve (a patch of a line already off) is refused. Until
+the first stable release is listed the rule holds nothing, and the dev
+builds listed stay until `--only` takes them off.
+
+### What an AerieOS release may do to the format
+
+A **patch** release (1.0.x) moves neither number of the framework's
+version. A **minor** release (1.x) may add keys that an older AerieOS
+passes over (the second number) and may bring a new pack format (the
+first), and it still reads every older one. A key that is marked as going
+stops being read only at a **major** release (2.0), after at least one
+minor release carried the mark. A manifest valid at one number is valid at
+every later one, whatever the release.
+
 While `aerieos-releases` lists no release, nothing passes for want of
 one: the check fails when it is handed no AerieOS and says which command
 lists the first, and the pins job says so and does nothing.
