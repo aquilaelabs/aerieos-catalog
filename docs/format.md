@@ -32,6 +32,37 @@ The first AerieOS that reads pack format 5 is the oldest release the
 catalog serves. The releases before it are off the list, and nothing here
 is kept for them.
 
+### Every key is read by somebody
+
+A key at the top of a pack's manifest that an AerieOS does not read is
+passed over by it, never refused: that is how the second number adds a
+key. So the check asks each release it is handed which keys of an entry's
+newest manifest it left unread, from the first release that can say.
+
+- A key **every** release asked leaves unread was checked by nobody. The
+  entry fails until the key is put right (a slip of the hand), starts with
+  `x-` (a maker's own, which nobody reads and no later format takes), or
+  the AerieOS that reads it is named beside the releases
+  (`tools/aerieos-checkouts.sh REF`).
+- A key only **some** pass over is the second number at work, and is said
+  once as a note.
+- A key an AerieOS marks as **going** is said as a note with what replaces
+  it. An entry is never touched for it: its pin stays as it is, and moves
+  when its maker writes the newer form.
+
+### The manifests each AerieOS keeps
+
+Each AerieOS keeps manifests of every pack format it has read
+(`scripts/dashboard/unit/packformat/N/`), and its own tests hold its
+readers to them. The check has each release it is handed read the ones
+every other keeps, as far as its own format goes. One that an AerieOS
+keeps and reads, and another release that reads the same format refuses,
+fails: what that manifest says belongs to a new format number. A kept
+file that two releases carry and that differs between them fails too,
+since a kept manifest is never rewritten. A release is held to this from
+the day it is listed; to hold a branch of AerieOS to it before its release
+is out, name the branch beside the releases.
+
 ### An entry's older pins
 
 From that release on, a pack that moves to a newer pack format keeps

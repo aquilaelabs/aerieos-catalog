@@ -320,6 +320,131 @@ class Entry(unittest.TestCase):
         self.assertTrue(len(said) == 1 and "names who its tool is by" in said[0], said)
 
 
+class Keys(unittest.TestCase):
+    """Every key at the top of an entry's newest manifest is read by one of
+    the releases named, and a key that is going is said."""
+
+    def test_what_a_release_says_of_a_manifests_keys(self):
+        doc = {"name": "hexkit", "verbz": {}, "notes": {}, "x-mine": 1}
+        says = types.SimpleNamespace(unread=lambda d: [k for k in d if k in ("verbz", "notes")], deprecated=lambda d: [("about", "say it in label")] if "about" in d else [])
+        self.assertEqual(cc.keys_said(doc, types.SimpleNamespace(packformat=says)), {"unread": ["verbz", "notes"], "deprecated": []})
+        self.assertEqual(cc.keys_said({**doc, "about": "x"}, types.SimpleNamespace(packformat=says))["deprecated"], [["about", "say it in label"]])
+        # A third party's pack is read by the fetch an install makes, whose answer carries both.
+        checked = {"name": "hexkit", "unread": ["verbz"], "going": [{"key": "about", "instead": "say it in label"}]}
+        self.assertEqual(cc.keys_said(checked, types.SimpleNamespace(packformat=says), True), {"unread": ["verbz"], "deprecated": [["about", "say it in label"]]})
+        self.assertEqual(cc.keys_said({"name": "hexkit"}, types.SimpleNamespace(packformat=says), True), {"unread": [], "deprecated": []})
+        self.assertEqual(cc.keys_said(checked, types.SimpleNamespace(packformat=types.SimpleNamespace()), True), {"unread": None, "deprecated": None})
+        # A release from before it could say says nothing, which is not "none".
+        self.assertEqual(cc.keys_said(doc, types.SimpleNamespace(packformat=types.SimpleNamespace())), {"unread": None, "deprecated": None})
+
+    def test_a_key_every_release_asked_leaves_unread_is_read_by_nobody(self):
+        self.assertEqual(cc.nobody_reads({"0.9.0": ["verbz", "notes"], "0.9.1": ["verbz"]}), (["verbz"], {"notes": ["0.9.0"]}))
+        self.assertEqual(cc.nobody_reads({"0.9.0": None, "0.9.1": ["verbz"]}), (["verbz"], {}), "one that cannot say is not asked")
+        self.assertEqual(cc.nobody_reads({"0.9.0": ["notes"], "0.9.1": []}), ([], {"notes": ["0.9.0"]}), "the second number at work")
+        self.assertEqual(cc.nobody_reads({"0.9.0": None}), ([], {}), "nobody asked, nothing said")
+        self.assertEqual(cc.nobody_reads({}), ([], {}))
+
+    def test_an_entry_hands_back_the_manifest_it_was_read_from(self):
+        f, seen = Fetched({"a" * 40: {"doc": {"name": "hexkit", "verbz": {}}, "held": PINNED}}), {}
+        self.assertEqual(cc.check_entry(entry("hexkit"), aerieos(f), None, seen), [])
+        self.assertEqual(seen, {"doc": {"name": "hexkit", "verbz": {}}, "checked": True})
+        cc.check_entry(entry("zig", tier="official", url=SELF, path="packs/official/zig"), aerieos(Fetched({"a" * 40: {"doc": {"name": "zig", "tier": "official", "_at": "a" * 40}, "held": PINNED}})), None, seen)
+        self.assertEqual(seen["checked"], False, "one of AerieOS's own is read as it is written")
+        seen = {}
+        cc.check_entry(entry("hexkit", commit="c" * 40), aerieos(f), None, seen)
+        self.assertEqual(seen, {}, "one that could not be read hands back none")
+
+
+class Kept(unittest.TestCase):
+    """The manifests each AerieOS keeps of the pack formats it has read,
+    read by every release named that reads the format."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.dir, True)
+
+    def checkout(self, label, files):
+        top = os.path.join(self.dir, label)
+        for key, text in files.items():
+            os.makedirs(os.path.dirname(os.path.join(top, cc.KEPT, key)), exist_ok=True)
+            with open(os.path.join(top, cc.KEPT, key), "w", encoding="utf-8") as f:
+                f.write(text)
+        os.makedirs(top, exist_ok=True)
+        return label, top
+
+    @staticmethod
+    def reader(reads, refuses=()):
+        """An AerieOS that reads up to `reads` and refuses a manifest that
+        says one of `refuses`."""
+        def validate(doc, shipped=(), official=False):
+            return doc, [f"{k} is no key of {'an official' if official else 'a'} manifest" for k in refuses if k in doc]
+        check_app = lambda meta, compose: {"error": "compose.yml names no service"} if "services" not in compose else {}   # noqa: E731
+        return types.SimpleNamespace(reads=reads, toolpacks=types.SimpleNamespace(validate=validate), nasapps=types.SimpleNamespace(check_app=check_app))
+
+    def test_what_an_aerieos_keeps(self):
+        _, where = self.checkout("a", {"1/hexkit.json": "{}", "1/whoami.bbapp.json": "{}", "1/whoami.compose.yml": "services: {}", "1/README": "no"})
+        os.makedirs(os.path.join(where, cc.KEPT, "notes"))
+        self.assertEqual(cc.kept_in(where), {"1/hexkit.json": "{}", "1/whoami.bbapp.json": "{}", "1/whoami.compose.yml": "services: {}"})
+        self.assertEqual(cc.kept_in(os.path.join(self.dir, "nowhere")), {}, "a release from before it kept any")
+
+    def test_the_newest_that_keeps_one_is_its_keeper_and_a_kept_file_is_never_rewritten(self):
+        old = self.checkout("0.9.0", {"1/hexkit.json": '{"name": "hexkit"}', "1/zig.json": "{}"})
+        new = self.checkout("0.9.1", {"1/hexkit.json": '{"name": "hexkit"}', "1/zig.json": '{"moved": 1}', "2/heron.json": "{}"})
+        kept, keeper, bad = cc.kept_by([old, new])
+        self.assertEqual(sorted(kept), ["1/hexkit.json", "1/zig.json", "2/heron.json"])
+        self.assertEqual(keeper, {"1/hexkit.json": "0.9.1", "1/zig.json": "0.9.1", "2/heron.json": "0.9.1"})
+        self.assertEqual(len(bad), 1)
+        self.assertIn("the kept manifest 1/zig.json is not the file in AerieOS 0.9.1 that it is in AerieOS 0.9.0", bad[0])
+        self.assertEqual(cc.kept_by([old])[2], [])
+
+    def test_each_release_reads_what_its_format_reaches(self):
+        kept = {"1/hexkit.json": '{"name": "hexkit"}', "2/heron.json": '{"name": "heron", "launch": {}}', "2/broken.json": "{not json",
+                "1/whoami.bbapp.json": "{}", "1/whoami.compose.yml": "services: {}", "1/bare.bbapp.json": "{}",
+                "1/shipped.json": '{"tier": "official", "launch": 1}'}
+        got = cc.kept_read(kept, self.reader(1, refuses=("launch",)))
+        self.assertEqual(got, {"1/hexkit.json": [], "1/whoami.bbapp.json": [], "1/bare.bbapp.json": ["compose.yml names no service"],
+                               "1/shipped.json": ["launch is no key of an official manifest"]})
+        got = cc.kept_read(kept, self.reader(2, refuses=("launch",)))
+        self.assertEqual((got["2/heron.json"], got["2/broken.json"]), (["launch is no key of a manifest"], ["it is not JSON"]))
+
+    def test_a_manifest_its_keeper_reads_is_read_by_every_release_that_reads_its_format(self):
+        keeper = {"1/hexkit.json": "0.9.1", "1/grok.json": "0.9.1", "2/heron.json": "0.9.1", "1/old.json": "0.9.0"}
+        read_by = {"0.9.0": {"1/hexkit.json": [], "1/grok.json": ["script is no recipe"], "1/old.json": []},
+                   "0.9.1": {"1/hexkit.json": [], "1/grok.json": ["script is no recipe"], "2/heron.json": [], "1/old.json": []}}
+        self.assertEqual(cc.kept_said(read_by, keeper), ([], 3, 1), "one its keeper refuses is set aside")
+        # A newer AerieOS writes into a format an older one reads what that one refuses.
+        read_by["0.9.0"]["1/hexkit.json"] = ["launch is no key of a manifest"]
+        lines, read, aside = cc.kept_said(read_by, keeper)
+        self.assertEqual((len(lines), read, aside), (1, 3, 1))
+        self.assertIn("AerieOS 0.9.0 refuses the kept manifest 1/hexkit.json, which AerieOS 0.9.1 keeps and reads: launch is no key of a manifest", lines[0])
+        self.assertIn("pack format 1 is read by every AerieOS that reads that format", lines[0])
+        # ...and a newer one that no longer reads what an older one kept.
+        read_by["0.9.0"]["1/hexkit.json"] = []
+        read_by["0.9.1"]["1/old.json"] = ["verbs names at least one command"]
+        lines = cc.kept_said(read_by, keeper)[0]
+        self.assertEqual(len(lines), 1)
+        self.assertIn("AerieOS 0.9.1 refuses the kept manifest 1/old.json, which AerieOS 0.9.0 keeps and reads", lines[0])
+
+    @unittest.skipUnless(CHECKOUT, "AERIEOS_CHECKOUT names no AerieOS")
+    def test_the_checkout_reads_every_manifest_it_keeps_or_its_own_tests_name_the_refusal(self):
+        label, where = "the checkout", CHECKOUT
+        kept, keeper, bad = cc.kept_by([(label, where)])
+        self.assertEqual(bad, [])
+        if not kept:
+            self.skipTest("this AerieOS keeps no manifests")
+        r = subprocess.run(["python3", "-I", "-c", (
+            "import json, sys, importlib.util\n"
+            "spec = importlib.util.spec_from_file_location('cc', sys.argv[1]); cc = importlib.util.module_from_spec(spec); spec.loader.exec_module(cc)\n"
+            "print(json.dumps(cc.kept_read(cc.kept_in(sys.argv[2]), cc.Aerieos(sys.argv[2]))))"),
+            os.path.join(HERE, "catalog-check.py"), where], capture_output=True, text=True, check=False)
+        self.assertEqual(r.returncode, 0, r.stderr[-400:])
+        got = json.loads(r.stdout)
+        lines, read, aside = cc.kept_said({label: got}, keeper)
+        self.assertEqual(lines, [])
+        self.assertGreater(read, 10)
+        self.assertLessEqual(aside, 1, [k for k, v in got.items() if v])
+
+
 class Pins(unittest.TestCase):
     """Every pin of an entry a release reads is checked by it, the one it
     takes first."""
