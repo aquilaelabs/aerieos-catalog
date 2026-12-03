@@ -18,8 +18,7 @@
 #
 # The job is given no secret and a token that can read and nothing else. It
 # binds once main requires it: a ruleset or a branch protection rule on main
-# that names this job, whose, as a required status check (README, For the
-# maintainers). No file in the repository can say that.
+# that names this job, whose, as a required status check (docs/maintainers.md). No file in the repository can say that.
 name: whose
 on:
   pull_request_target:

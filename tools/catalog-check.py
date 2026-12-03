@@ -88,6 +88,27 @@ nothing of what is said of its entry. So work on Aerie's own packs, by a
 person, a session or tools/packs-export.py, can never carry a third party's
 entry along, and a submission can never reach past its own.
 
+Every key is read by somebody. A key at the top of a pack's manifest that
+an AerieOS does not read is passed over by it, never refused: that is how
+the framework's second number grows. So the releases named here are asked
+which keys of an entry's newest manifest each left unread (AerieOS's
+packformat.unread, from the first release that says). One that every
+release asked leaves unread was checked by nobody, a slip of the hand or a
+key of a release not named yet, and fails; one that only some pass over is
+said once, as a note. A maker's own key (x-...) is nobody's to read. A key
+an AerieOS marks as going (packformat.deprecated) is said beside what
+replaces it, as a note: an entry in the catalog is never touched for it,
+and moves when its maker writes the newer form.
+
+A manifest written in a pack format is read by every release that reads
+that format. Each AerieOS keeps manifests of every format it has read
+(scripts/dashboard/unit/packformat/N/), and each release named here reads
+the ones every other keeps, as far as its own format goes: one that an
+AerieOS keeps and reads, and another that reads the same format refuses,
+fails, since what it says is that format's no longer. So does a kept file
+that two of them carry and that is not the same file in both: a manifest
+kept is never rewritten.
+
 aerieos-releases lists the releases the catalog serves. While it lists
 none, nothing here passes for want of one: a run that names no checkout
 says so and fails, and what only a release's version can say (the index's
@@ -576,11 +597,52 @@ def folder_of(p, url, aerieos):
     return (got["held"]["word"], got["held"]["why"]), got["manifest"], ""
 
 
-def check_entry(p, aerieos):
+def history_said(p, url, aerieos, before=None, before_url=""):
+    """What is wrong with the history an entry keeps beside its manifest
+    (history.json, AerieOS's packformat.HISTORY), read at its pin as an
+    install reads it: a list, empty for an entry that keeps none. One that
+    does is a history this AerieOS reads, and it is only ever added to:
+    every entry the pin before it had (`before`, the entry as the index it
+    is compared with has it) is still there unchanged, under the new ones.
+    An AerieOS from before an entry kept one passes it over."""
+    pf, toolpacks = aerieos.packformat, aerieos.toolpacks
+    if not hasattr(pf, "history_checked"):
+        return []
+
+    def read(e, at):
+        got = toolpacks.fetch_folder(at, e["commit"], e["sha256"], str(e.get("path") or ""), (), cap=pf.HISTORY_BYTES, maybe=(pf.HISTORY,), top=True)
+        if got.get("error"):
+            return None, got["error"]
+        if pf.HISTORY not in got["files"]:
+            return [], ""
+        try:
+            doc = json.loads(got["files"][pf.HISTORY].decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            return None, f"its {pf.HISTORY} is not JSON"
+        rows, errors = pf.history_checked(doc)
+        return (None, f"its {pf.HISTORY}: {errors[0]}") if errors else (rows, "")
+
+    rows, why = read(p, url)
+    if why:
+        return [f"{p['name']}: {why}"]
+    if before and before.get("commit") != p.get("commit"):
+        was, _ = read(before, before_url or url)
+        grown = pf.history_grows(was or [], rows)
+        if grown:
+            return [f"{p['name']}: {grown}"]
+    return []
+
+
+def check_entry(p, aerieos, before=None, seen=None):
     """What is wrong with one entry at the pin a release takes, fetched at
     that pin: a list, empty when an install would take it. `p` is the entry
     as that AerieOS takes it (packformat.pin_for); `aerieos` its modules:
-    toolpacks, nasapps, packformat and catalogentry."""
+    toolpacks, nasapps, packformat and catalogentry; `before` the entry as
+    the index it is compared with pins it, where there is one, for what
+    only ever grows (its history). `seen`, a dict, is handed the manifest
+    it was read from (doc) for what the run says of its keys, and whether
+    that is the validator's answer (checked: a third party's pack, read by
+    the fetch an install makes) or the file as it is written."""
     pf = aerieos.packformat
     name, path = p["name"], str(p.get("path") or "")
     url = p["url"]
@@ -619,6 +681,8 @@ def check_entry(p, aerieos):
     held, doc, why = folder_of(p, url, aerieos)
     if why:
         return bad or [f"{name}: {why}"]
+    if seen is not None:
+        seen.update(doc=doc, checked=p.get("kind") != "app" and p.get("tier") != "official")
     # No entry is open: what it fetches is held to something it carries.
     word, sentence = held
     if word not in ("pinned", "installer"):
@@ -638,7 +702,129 @@ def check_entry(p, aerieos):
             bad.append(f"{name}: bbapp.json names no license")
     elif (doc.get("tier") == "official") != (p["tier"] == "official"):
         bad.append(f"{name}: the entry is {p['tier']} and its manifest {doc.get('tier') or 'url'}")
+    # What each version it has served changed, kept beside its manifest: a
+    # history an install reads, and one that is only ever added to.
+    was_url = "file://" + ROOT if before and str(before.get("url") or "").rstrip("/") in SELF else (before or {}).get("url") or ""
+    bad += history_said(p, url, aerieos, before, was_url)
     return bad
+
+
+# ---- the keys nobody reads, and the ones that are going ----------------------
+def keys_said(doc, aerieos, checked=False):
+    """What this AerieOS says of the keys of a pack's manifest: {unread:
+    the keys at its top it passes over, deprecated: [[key, what to write
+    in its place]]}, either None for a release from before it could say.
+    `doc` is the manifest as it is written, or with `checked` as that
+    AerieOS's validator answered it, which carries both (unread, going)."""
+    pf = aerieos.packformat
+    unread, going = hasattr(pf, "unread"), hasattr(pf, "deprecated")
+    if checked:
+        return {"unread": [str(k) for k in doc.get("unread") or []] if unread else None,
+                "deprecated": [[str(g.get("key")), str(g.get("instead"))] for g in doc.get("going") or [] if isinstance(g, dict)] if going else None}
+    return {"unread": list(pf.unread(doc)) if unread else None,
+            "deprecated": [list(d) for d in pf.deprecated(doc)] if going else None}
+
+
+def nobody_reads(by):
+    """(unread by all, {key: the releases that pass it over}) for one
+    entry: `by` is {release: its unread keys, or None where it cannot say},
+    over the releases that read the entry's newest pin. A key every release
+    that can say leaves unread is read by nobody; one only some pass over
+    is the framework's second number at work."""
+    said = {label: keys for label, keys in by.items() if keys is not None}
+    if not said:
+        return [], {}
+    every = [k for k in next(iter(said.values())) if all(k in keys for keys in said.values())]
+    some = {}
+    for label, keys in said.items():
+        for k in keys:
+            if k not in every:
+                some.setdefault(k, []).append(label)
+    return every, some
+
+
+# ---- the manifests each AerieOS keeps ---------------------------------------
+# Where an AerieOS keeps the manifests it has read, a folder a pack format.
+KEPT = os.path.join("scripts", "dashboard", "unit", "packformat")
+APP, COMPOSE = ".bbapp.json", ".compose.yml"
+
+
+def kept_in(checkout):
+    """The manifests an AerieOS keeps of every pack format it has read, as
+    {"N/NAME": its text}: a pack's NAME.json, and a Docker app's
+    NAME.bbapp.json with the compose beside it. {} for one that keeps none."""
+    out, top = {}, os.path.join(checkout, KEPT)
+    for n in sorted(os.listdir(top)) if os.path.isdir(top) else []:
+        if not n.isdigit() or not os.path.isdir(os.path.join(top, n)):
+            continue
+        for name in sorted(os.listdir(os.path.join(top, n))):
+            if name.endswith((".json", COMPOSE)):
+                with open(os.path.join(top, n, name), encoding="utf-8") as f:
+                    out[f"{n}/{name}"] = f.read()
+    return out
+
+
+def kept_by(checkouts):
+    """(kept, keeper, bad) over the AerieOS named, oldest first:
+    {"N/NAME": text} of every manifest any of them keeps, {"N/NAME": the
+    newest release that keeps it}, and a line for each file two of them
+    carry that is not the same file in both."""
+    kept, keeper, bad = {}, {}, []
+    for label, where in checkouts:
+        for key, text in kept_in(where).items():
+            if key in kept and kept[key] != text:
+                bad.append(f"the kept manifest {key} is not the file in AerieOS {label} that it is in AerieOS {keeper[key]}: a manifest an AerieOS "
+                           "keeps is never rewritten, since it is what a release of that pack format read")
+            kept[key], keeper[key] = text, label
+    return kept, keeper, bad
+
+
+def kept_read(kept, aerieos):
+    """{"N/NAME": what this AerieOS refuses it for, [] where it takes it}
+    for every kept manifest in a pack format it reads, through the
+    validators an install uses: a pack's by toolpacks.validate (as one of
+    AerieOS's own where it says so, which the kept copies of shipped packs
+    do), a Docker app's with its compose by nasapps.check_app."""
+    out = {}
+    for key, text in kept.items():
+        n, name = key.split("/", 1)
+        if int(n) > aerieos.reads or name.endswith(COMPOSE):
+            continue
+        try:
+            doc = json.loads(text)
+        except ValueError:
+            out[key] = ["it is not JSON"]
+            continue
+        if name.endswith(APP):
+            seen = aerieos.nasapps.check_app(doc, kept.get(f"{n}/{name[:-len(APP)]}{COMPOSE}", ""))
+            out[key] = [str(seen["error"])] if seen.get("error") else []
+        else:
+            out[key] = [str(e) for e in aerieos.toolpacks.validate(doc, (), official=isinstance(doc, dict) and doc.get("tier") == "official")[1]]
+    return out
+
+
+def kept_said(read_by, keeper):
+    """(lines, read, set aside): what is wrong with the kept manifests as
+    each release read them. `read_by` is {release: kept_read's answer}. The
+    newest AerieOS that keeps a manifest is the one whose word it is held
+    to: where that one takes it, every release that reads its pack format
+    takes it; where that one refuses it (a kept manifest no build takes any
+    more, which its own tests name), it is set aside."""
+    lines, read, aside = [], 0, 0
+    for key in sorted(keeper, key=lambda k: (int(k.split("/")[0]), k)):
+        mine = read_by.get(keeper[key], {}).get(key)
+        if mine is None:
+            continue
+        if mine:
+            aside += 1
+            continue
+        read += 1
+        for label, got in read_by.items():
+            if got.get(key):
+                lines.append(f"AerieOS {label} refuses the kept manifest {key}, which AerieOS {keeper[key]} keeps and reads: {'; '.join(got[key])[:400]}. "
+                             f"A manifest written in pack format {key.split('/')[0]} is read by every AerieOS that reads that format: what it says "
+                             "that one of them refuses belongs to a new format number")
+    return lines, read, aside
 
 
 class Aerieos:
@@ -677,11 +863,13 @@ def pins_read(p, aerieos):
     return [pf.pin_for(p, f) for f in formats if f <= aerieos.reads]
 
 
-def one(checkout, changed_from, since, report):
+def one(checkout, changed_from, since, report, kept_file=""):
     """Every entry held to one checkout of AerieOS: lines said as they go,
     and what was read, what was passed over and what was taken away written
-    to `report`. `changed_from` names the index whose changed entries alone
-    are fetched; `since` the one nothing is to be taken away from."""
+    to `report`, with what it says of each newest manifest's keys and how
+    it read the kept manifests (`kept_file`, kept_by's first answer as
+    JSON). `changed_from` names the index whose changed entries alone are
+    fetched; `since` the one nothing is to be taken away from."""
     aerieos = Aerieos(checkout)
     pf, reads = aerieos.packformat, aerieos.reads
     with open(INDEX, encoding="utf-8") as f:
@@ -689,7 +877,10 @@ def one(checkout, changed_from, since, report):
     packs = [p for p in d["packs"] if not p.get("withdrawn")]
     if changed_from:
         packs = changed(packs, changed_from)
-    bad, read, past, newest = [], [], [], []
+    # Each entry as the index it is compared with had it, for what of an
+    # entry only ever grows.
+    base = {p.get("name"): p for p in index_at(changed_from or since).get("packs", []) if isinstance(p, dict)} if changed_from or since else {}
+    bad, read, past, newest, keys = [], [], [], [], {}
     for p in packs:
         why = pf.older_refused(p)
         if why:
@@ -702,7 +893,13 @@ def one(checkout, changed_from, since, report):
             past.append(p["name"])
             continue
         for n, pin in enumerate(pins):
-            said = check_entry(pin, aerieos)
+            had = base.get(p["name"])
+            seen = {}
+            said = check_entry(pin, aerieos, pf.pin_for(had, pf.of(pin) or 1) if had and not pf.older_refused(had) else None, seen)
+            # What it says of the keys of the entry's newest manifest, a
+            # pack's: an app's is read whole by its own reader.
+            if not n and pf.of(pin) == pf.of(p) and p.get("kind") != "app" and isinstance(seen.get("doc"), dict):
+                keys[p["name"]] = keys_said(seen["doc"], aerieos, seen["checked"])
             what = f"{p['name']} at {pin['commit'][:12]}" + ("" if not n and pf.of(pin) == pf.of(p) else f" (its pack format {pf.of(pin)} pin)")
             print(("FAIL  " + "; ".join(said)) if said else f"ok    {what}, {pin.get('held')}")
             bad += said
@@ -713,8 +910,12 @@ def one(checkout, changed_from, since, report):
     # Nothing is taken away from this release: what it could take at the
     # index it is compared with, it can still take.
     gone = away(index_at(since), d, reads, pf.pin_for) if since else []
+    kept = {}
+    if kept_file:
+        with open(kept_file, encoding="utf-8") as f:
+            kept = kept_read(json.load(f), aerieos)
     with open(report, "w", encoding="utf-8") as f:
-        json.dump({"reads": reads, "read": read, "newest": newest, "past": past, "bad": bad, "away": gone}, f)
+        json.dump({"reads": reads, "read": read, "newest": newest, "past": past, "bad": bad, "away": gone, "keys": keys, "kept": kept}, f)
     return 1 if bad or gone else 0
 
 
@@ -736,6 +937,7 @@ def main(argv):
     ap.add_argument("--signed", action="store_true")
     ap.add_argument("--one", default="", help=argparse.SUPPRESS)
     ap.add_argument("--since", default="", help=argparse.SUPPRESS)
+    ap.add_argument("--kept", default="", help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
     releases = listed()
     if not a.builderbot and not a.whose_from:
@@ -744,7 +946,7 @@ def main(argv):
             sys.exit(NO_RELEASE)
         ap.error("name a checkout of AerieOS with --builderbot, or --whose-from REF for whose each changed entry is alone")
     if a.one:
-        return one(a.builderbot[0], a.changed_from, a.since, a.one)
+        return one(a.builderbot[0], a.changed_from, a.since, a.one, a.kept)
     if a.changed_from:
         a.changed_from = fork_of(a.changed_from)
     if a.whose_from:
@@ -786,15 +988,21 @@ def main(argv):
     # name cannot be loaded side by side.
     import tempfile
     read_by, newest_by = {p["name"]: [] for p in packs}, set()
+    # The manifests every AerieOS named here keeps, which each of them reads.
+    kept, keeper, rewritten = kept_by([named(spec) for spec in a.builderbot])
+    keys_by, kept_by_release = {}, {}
     for spec in a.builderbot:
         label, where = named(spec)
-        with tempfile.NamedTemporaryFile("r", suffix=".json") as rep:
+        with tempfile.NamedTemporaryFile("r", suffix=".json") as rep, tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8") as kf:
+            json.dump(kept, kf)
+            kf.flush()
             print(f"== AerieOS {label}", flush=True)
             # What a change started from, for what it may not take away:
             # the index --changed-from or --whose-from names.
             since = a.whose_from or a.changed_from
             r = subprocess.run([sys.executable, os.path.abspath(__file__), "--builderbot", where, "--one", rep.name,
-                                *(["--changed-from", a.changed_from] if a.changed_from else []), *(["--since", since] if since else [])], check=False)
+                                *(["--changed-from", a.changed_from] if a.changed_from else []), *(["--since", since] if since else []),
+                                "--kept", kf.name], check=False)
             try:
                 got = json.load(rep)
             except ValueError:
@@ -803,6 +1011,9 @@ def main(argv):
         for name in got["read"]:
             read_by.setdefault(name, []).append(label)
         newest_by.update(got["newest"])
+        kept_by_release[label] = got.get("kept") or {}
+        for name, said in (got.get("keys") or {}).items():
+            keys_by.setdefault(name, {})[label] = said
         for ln in got["away"]:
             print(f"FAIL  taken away from AerieOS {label}: {ln}")
         print(f"   AerieOS {label} reads pack format {got['reads']}: {len(got['read'])} read, {len(got['past'])} past it, "
@@ -817,6 +1028,36 @@ def main(argv):
             print(f"FAIL  {p['name']}'s newest pin is pack format {p.get('format', 1)}, which no AerieOS named here reads, so nothing here "
                   f"checked it (its older pin was read by {', '.join(read_by[p['name']])}): name the release that reads it")
             problems += 1
+    # Every key is read by somebody: one that each release asked left
+    # unread was checked by nobody. What only some pass over, and what an
+    # AerieOS marks as going, is said once and fails nothing.
+    passed, going = {}, {}
+    for name in sorted(keys_by):
+        every, some = nobody_reads({label: said.get("unread") for label, said in keys_by[name].items()})
+        if every:
+            print(f"FAIL  {name}'s manifest says {', '.join(every)} at its top, which no AerieOS named here reads: a slip of the hand is put right, "
+                  "a key of an AerieOS not named yet waits for it (tools/aerieos-checkouts.sh REF names a branch), and a maker's own starts with x-")
+            problems += 1
+        for k, labels in some.items():
+            passed.setdefault((k, tuple(labels)), []).append(name)
+        for said in keys_by[name].values():
+            for k, instead in said.get("deprecated") or []:
+                going.setdefault((k, instead), set()).add(name)
+    for (k, labels), names in sorted(passed.items()):
+        print(f"note  {k} is passed over by AerieOS {', '.join(labels)}, which {'reads' if len(labels) == 1 else 'read'} the rest of "
+              f"{len(names)} entr{'y' if len(names) == 1 else 'ies'} that say it ({', '.join(names[:6])}{', ...' if len(names) > 6 else ''})")
+    for (k, instead), names in sorted(going.items()):
+        print(f"note  {k} is going: {instead}. Said by {', '.join(sorted(names)[:6])}{', ...' if len(names) > 6 else ''}, "
+              "whose pin stays as it is until its maker writes the newer form")
+    # A manifest written in a pack format is read by every release that
+    # reads that format: each AerieOS named reads what every other keeps.
+    if kept:
+        lines, n_read, aside = kept_said(kept_by_release, keeper)
+        print(f"== {n_read} kept manifest(s) of {len(a.builderbot)} AerieOS release(s), each read by every one that reads its pack format"
+              + (f" ({aside} no build takes any more, set aside)" if aside else ""), flush=True)
+        for ln in rewritten + lines:
+            print("FAIL  " + ln)
+        problems += len(rewritten) + len(lines)
     # Whose each changed entry is, and a change that crosses owners refused.
     since = a.whose_from or a.changed_from
     if since:

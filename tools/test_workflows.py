@@ -117,7 +117,7 @@ class Every(unittest.TestCase):
                 self.assertNotIn("${{", script, f"{name}: {script[:200]}")
         self.assertGreaterEqual(sum(len(scripts(n)) for n in NAMES), 12)
 
-    def test_a_token_that_can_write_is_given_to_five_jobs_and_no_other(self):
+    def test_a_token_that_can_write_is_given_to_four_jobs_and_no_other(self):
         writers = {}
         for name in NAMES:
             # Every workflow starts from read alone.
@@ -125,7 +125,7 @@ class Every(unittest.TestCase):
             for job, body in jobs(name).items():
                 if re.search(r":\s*write\b", body):
                     writers[f"{name}:{job}"] = body
-        self.assertEqual(sorted(writers), ["fresh.yml:fresh", "moves.yml:remember", "moves.yml:sign", "pins.yml:propose", "sign.yml:sign"])
+        self.assertEqual(sorted(writers), ["fresh.yml:fresh", "moves.yml:remember", "pins.yml:propose", "sign.yml:sign"])
         # Neither runs a program from a pull request, a branch or the
         # network: pins' proposer runs git and gh alone...
         self.assertNotRegex(writers["pins.yml:propose"], r"\b(python3?|pip|npm|uv|bash|sh) ")
@@ -170,9 +170,12 @@ class MovedPins(unittest.TestCase):
         with_key = [job for job, body in j.items() if "secrets." in body or "environment:" in body]
         self.assertEqual(with_key, ["sign"])
         self.assertIn("environment: sign-pins", j["sign"])
-        self.assertEqual(re.findall(r"secrets\.([A-Z_]+)", code("moves.yml")), ["CATALOG_SIGNING_KEY"])
+        self.assertEqual(re.findall(r"secrets\.([A-Z_]+)", code("moves.yml")), ["CATALOG_SIGNING_KEY", "CATALOG_PUSH_KEY"])
         self.assertIn('if [ "${RAN_FROM}" != refs/heads/main ]; then', j["sign"])
         self.assertIn('rm -f "${key}"', j["sign"])
+        # The job's own token writes nothing and is left in no checkout.
+        self.assertNotRegex(j["sign"], r":\s*write\b")
+        self.assertEqual(j["sign"].count("persist-credentials: false"), j["sign"].count("actions/checkout@"))
         for job in ("look", "hold", "installs"):
             self.assertNotRegex(j[job], r":\s*write\b", job)
             self.assertIn("persist-credentials: false", j[job])
@@ -199,11 +202,30 @@ class MovedPins(unittest.TestCase):
         self.assertIn('if [ "${now}" != "${HELD}" ]; then', j["sign"])
         self.assertIn("HELD: ${{ needs.hold.outputs.commit }}", j["sign"])
         # ...and what is pushed is held again, signature and all, by main's copy.
-        push = j["sign"].index('git push origin "HEAD:refs/heads/main"')
+        push = j["sign"].index('git push "git@github.com:${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/main"')
         again = j["sign"].index("python3 -I ../held/tools/moved-pins.py only --from origin/main")
         self.assertLess(j["sign"].index("catalog-sign.py verify held/catalog.pub"), again)
         self.assertLess(again, push)
         self.assertNotRegex(j["sign"], r"push[^\n]*(--force|-f\b|\+HEAD)")
+
+    def test_the_signed_index_lands_by_a_deploy_key_written_for_the_push_alone(self):
+        """A ruleset's bypass list names deploy keys and never the token a
+        workflow is handed."""
+        s = jobs("moves.yml")["sign"]
+        self.assertEqual(re.findall(r"git push[^\n]*", s), ['git push "git@github.com:${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/main" || landed=$?'],
+                         "main and no other branch, to this repository")
+        # No key, nothing landed, and said.
+        self.assertIn('if [ -z "${CATALOG_PUSH_KEY}" ]; then', s)
+        # Written after the last program that reads the branch has run, and removed whatever the push answered.
+        wrote = s.index('> "${push}"')
+        self.assertLess(s.index("moved-pins.py only --from origin/main"), wrote)
+        self.assertLess(wrote, s.index("git push "))
+        self.assertLess(s.index("git push "), s.index('rm -f "${push}"'))
+        self.assertIn('exit "${landed}"', s)
+        # To GitHub's own host key and no other.
+        self.assertIn("-o StrictHostKeyChecking=yes", s)
+        self.assertIn("-o IdentitiesOnly=yes", s)
+        self.assertRegex(s, r'"github\.com ssh-ed25519 AAAA[A-Za-z0-9+/]{60,}" > "\$\{hosts\}"')
 
     def test_the_job_with_the_key_runs_mains_tools_and_git_alone(self):
         ran = [m.groups() for m in (re.match(r'^\s*(?:[A-Z_]+="[^"]*" )?("?[^\s"]*(?:python3?|pip)"?|"\$\{python\}") (.*)$', ln)
@@ -221,7 +243,13 @@ class MovedPins(unittest.TestCase):
 
     def test_the_look_keeps_aeries_own_packs_and_what_passed_each_check(self):
         look = jobs("moves.yml")["look"]
-        self.assertIn("grep -Ev '^packs/((official|agents|services|aerie)/[a-z0-9][a-z0-9-]*/bbtool\\.json|apps/[a-z0-9][a-z0-9-]*/compose\\.yml)$'", look)
+        # A pack's manifest, an app's compose file, and the history beside either: nothing else of the tree.
+        self.assertIn("grep -Ev '^packs/((official|agents|services|aerie)/[a-z0-9][a-z0-9-]*/(bbtool|history)\\.json|"
+                      "apps/[a-z0-9][a-z0-9-]*/(compose\\.yml|history\\.json))$'", look)
+        # A history goes back with a move that waits, and again with one held.
+        self.assertEqual(look.count("python3 tools/moved-pins.py histories"), 2)
+        self.assertLess(look.index("tools/pin-wait.py weigh"), look.index("tools/moved-pins.py histories"))
+        self.assertLess(look.rindex("tools/moved-pins.py histories"), look.index("git add -- packs"))
         order = [look.index(x) for x in ('tools/pins.py" --catalog . move', "tools/pin-wait.py weigh", "tools/moved-pins.py one",
                                          "tools/image-scan.py worse", "gh attestation verify", "git bundle create")]
         self.assertEqual(order, sorted(order), "moved, waited, held to its shape, scanned, attested, and only then bundled")
