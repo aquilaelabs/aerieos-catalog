@@ -20,6 +20,7 @@ anything is fetched:
 | `format`, `framework`, `platforms`, `label`, `works_with` | The pinned manifest's: the pack format it needs, the framework's version, where it runs. |
 | `held`, `online` | What its downloads are held to: `pinned`, or `installer` with the manifest's sentence ([What an entry's downloads are held to](downloads.md#what-an-entrys-downloads-are-held-to)). |
 | `install_rev`, `shipped_rev` | A shipped recipe's rev, so an install fetches the pack only for a newer one. |
+| `adapter_rev` | The rev of a shipped coding agent's adapter (how it is launched, hooked and signed in), from pack format 6: an install takes the catalog's adapter in its own row's place only for a higher one that holds the agent to no less. It moves by a pull request a maintainer reads, never with a moved pin. |
 | `older` | The pins it keeps for releases that read only an earlier pack format ([An entry's older pins](format.md#an-entrys-older-pins)). |
 
 ## Its history

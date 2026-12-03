@@ -48,7 +48,12 @@
   change), and its index entry repeats that `rev` as `install_rev`: an
   install uses the recipe pinned here when that is higher than the one its
   release shipped, so a vendor's changed installer is answered by a commit
-  and a signature here, with no new release.
+  and a signature here, with no new release. From pack format 6 the pack
+  carries the agent's whole adapter the same way (`agent.launch`, its
+  hooks, its sign-in and what stands beside them, under `agent.rev`), and
+  its entry repeats that rev as `adapter_rev`: an option a vendor renamed,
+  or a model it added, is answered here too. An adapter is taken only
+  where it holds the agent to no less than the release's own does.
 - `packs/apps/NAME`: a Docker app, `bbapp.json` (name, label, about, port,
   maker, platforms, license) with its `compose.yml` beside it, every image
   named by its digest ([Images by digest](downloads.md#images-by-digest)). From pack

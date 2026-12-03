@@ -85,7 +85,7 @@ class Format:
         if fmt <= reads:
             return own
         pin = next((p for p in entry.get("older") or [] if p["format"] <= reads), None) if not cls.older_refused(entry) else None
-        keys = ("format", "framework", "commit", "sha256", "platforms", "label", "works_with", "held", "online", "install_rev", "shipped_rev")
+        keys = ("format", "framework", "commit", "sha256", "platforms", "label", "works_with", "held", "online", "install_rev", "adapter_rev", "shipped_rev")
         return {**{k: v for k, v in own.items() if k not in keys}, **pin} if pin else None
 
 

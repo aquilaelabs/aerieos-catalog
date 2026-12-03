@@ -80,6 +80,10 @@ HISTORY_KEYS = {"on", "version", "was", "moved", "notes", "url", "after"}
 DAY = re.compile(r"20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])")
 ALSO = ("index.json", "index.sig")
 SELF = ("https://github.com/aquilaelabs/aerieos-catalog", "https://github.com/aquilaelabs/builderbot-catalog")
+# What of an entry a moved pin moves: where it is pinned, and the rev of
+# the recipe whose pin moved. Never the rev of a coding agent's adapter
+# (adapter_rev): how an agent is launched and hooked is written by a person
+# and comes as a pull request a maintainer reads.
 ENTRY_MOVES = ("commit", "sha256", "install_rev", "shipped_rev")
 # What of one download is its pin, and not which download it is.
 PINNED = ("url", "to", "sha256", "version")

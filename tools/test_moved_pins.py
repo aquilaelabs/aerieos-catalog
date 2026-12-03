@@ -201,6 +201,12 @@ class TheIndex(unittest.TestCase):
     def test_the_moved_packs_entry_pins_a_new_commit_and_nothing_else_moves(self):
         self.assertEqual(mp.index_moves(index(CLAUDE, JDK), index(self.moved(), JDK, generated="2026-12-02T05:47:00Z"), self.PATHS), [])
 
+    def test_an_agents_adapter_is_never_a_moved_pin(self):
+        was = dict(CLAUDE, adapter_rev=2)
+        self.assertEqual(mp.index_moves(index(was, JDK), index(self.moved(adapter_rev=2), JDK), self.PATHS), [], "carried as it was")
+        said = " ".join(mp.index_moves(index(was, JDK), index(self.moved(adapter_rev=3), JDK), self.PATHS))
+        self.assertIn("the entry claude changed more than its commit, its sha256 and its rev", said)
+
     def test_a_third_partys_entry_moves_its_pin_and_nothing_else_of_itself(self):
         theirs = entry("tool", "pack", url="https://github.com/somebody/tool", tier="vetted")
         theirs["url"], theirs["tier"] = "https://github.com/somebody/tool", "vetted"
