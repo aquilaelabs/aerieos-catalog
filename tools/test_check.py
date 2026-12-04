@@ -492,7 +492,7 @@ class Installs(unittest.TestCase):
 
     def test_the_installs_alone_need_an_index_to_start_from_and_a_release(self):
         with contextlib.redirect_stderr(io.StringIO()) as err:
-            for argv in (["--installs-only", "--whose-from", "HEAD"], ["--installs-only", "--builderbot", "/nowhere"]):
+            for argv in (["--installs-only", "--whose-from", "HEAD"], ["--installs-only", "--release", "/nowhere"]):
                 with self.assertRaises(SystemExit):
                     cc.main(argv)
         self.assertIn("--installs-only installs the packs that differ from an index", err.getvalue())

@@ -2,7 +2,7 @@
 """The vetting check: what CI runs on every pull request and every push,
 before a maintainer reviews an entry and signs the index.
 
-    tools/catalog-check.py --builderbot [NAME=]DIR ... [--changed-from REF] [--whose-from REF] [--outside OWNER] [--every-pin] [--run-installs | --installs-only] [--signed]
+    tools/catalog-check.py --release [NAME=]DIR ... [--changed-from REF] [--whose-from REF] [--outside OWNER] [--every-pin] [--run-installs | --installs-only] [--signed]
 
 DIR is a checkout of AerieOS, whose own readers are the ones used, so an
 entry passes here exactly when an install would take it. Named more than
@@ -134,7 +134,7 @@ SELF = ("https://github.com/aquilaelabs/aerieos-catalog", "https://github.com/aq
 OWN = ("packs/official/", "packs/agents/", "packs/services/")
 RELEASES = os.path.join(ROOT, "aerieos-releases")
 NO_RELEASE = ("no AerieOS release is listed yet (aerieos-releases): name the first with tools/aerieos-release.py TAG once it is out, "
-              "or a checkout of the AerieOS to hold the entries to with --builderbot NAME=DIR")
+              "or a checkout of the AerieOS to hold the entries to with --release NAME=DIR")
 
 
 def listed():
@@ -470,7 +470,7 @@ def installs_offline(p, checkout):
 
 
 def named(spec):
-    """(label, directory) of a --builderbot word: NAME=DIR, or DIR alone."""
+    """(label, directory) of a --release word: NAME=DIR, or DIR alone."""
     label, _, where = spec.rpartition("=")
     return label or os.path.basename(os.path.normpath(where)), where
 
@@ -921,7 +921,7 @@ def one(checkout, changed_from, since, report, kept_file=""):
 
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--builderbot", action="append", default=[], metavar="[NAME=]DIR",
+    ap.add_argument("--release", action="append", default=[], metavar="[NAME=]DIR",
                     help="a checkout of AerieOS; name one for each release still supported (none, with --whose-from: whose alone)")
     ap.add_argument("--changed-from", default="", metavar="REF")
     ap.add_argument("--whose-from", default="", metavar="REF",
@@ -940,13 +940,13 @@ def main(argv):
     ap.add_argument("--kept", default="", help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
     releases = listed()
-    if not a.builderbot and not a.whose_from:
+    if not a.release and not a.whose_from:
         if not releases:
             # Nothing to hold an entry to: said, and a failure, never a pass.
             sys.exit(NO_RELEASE)
-        ap.error("name a checkout of AerieOS with --builderbot, or --whose-from REF for whose each changed entry is alone")
+        ap.error("name a checkout of AerieOS with --release, or --whose-from REF for whose each changed entry is alone")
     if a.one:
-        return one(a.builderbot[0], a.changed_from, a.since, a.one, a.kept)
+        return one(a.release[0], a.changed_from, a.since, a.one, a.kept)
     if a.changed_from:
         a.changed_from = fork_of(a.changed_from)
     if a.whose_from:
@@ -966,10 +966,10 @@ def main(argv):
         # says nothing of an entry but that, and the run that reads the
         # entries (every other word of this file) runs none of them.
         since = a.whose_from or a.changed_from
-        if not since or not a.builderbot:
+        if not since or not a.release:
             ap.error("--installs-only installs the packs that differ from an index: name it with --whose-from or --changed-from, and a checkout of AerieOS")
-        ran, problems = installs(index_at(since), d, a.builderbot)
-        print(f"{ran} install(s) by {len(a.builderbot)} AerieOS release(s), {problems} problem(s)")
+        ran, problems = installs(index_at(since), d, a.release)
+        print(f"{ran} install(s) by {len(a.release)} AerieOS release(s), {problems} problem(s)")
         return 1 if problems else 0
     problems = 0
     if not releases:
@@ -982,16 +982,16 @@ def main(argv):
     packs = [p for p in d["packs"] if not p.get("withdrawn")]
     if a.changed_from:
         packs = changed(packs, a.changed_from)
-    if not a.builderbot:
+    if not a.release:
         packs = []
     # Each checkout in a process of its own: two releases' modules of one
     # name cannot be loaded side by side.
     import tempfile
     read_by, newest_by = {p["name"]: [] for p in packs}, set()
     # The manifests every AerieOS named here keeps, which each of them reads.
-    kept, keeper, rewritten = kept_by([named(spec) for spec in a.builderbot])
+    kept, keeper, rewritten = kept_by([named(spec) for spec in a.release])
     keys_by, kept_by_release = {}, {}
-    for spec in a.builderbot:
+    for spec in a.release:
         label, where = named(spec)
         with tempfile.NamedTemporaryFile("r", suffix=".json") as rep, tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8") as kf:
             json.dump(kept, kf)
@@ -1000,7 +1000,7 @@ def main(argv):
             # What a change started from, for what it may not take away:
             # the index --changed-from or --whose-from names.
             since = a.whose_from or a.changed_from
-            r = subprocess.run([sys.executable, os.path.abspath(__file__), "--builderbot", where, "--one", rep.name,
+            r = subprocess.run([sys.executable, os.path.abspath(__file__), "--release", where, "--one", rep.name,
                                 *(["--changed-from", a.changed_from] if a.changed_from else []), *(["--since", since] if since else []),
                                 "--kept", kf.name], check=False)
             try:
@@ -1053,7 +1053,7 @@ def main(argv):
     # reads that format: each AerieOS named reads what every other keeps.
     if kept:
         lines, n_read, aside = kept_said(kept_by_release, keeper)
-        print(f"== {n_read} kept manifest(s) of {len(a.builderbot)} AerieOS release(s), each read by every one that reads its pack format"
+        print(f"== {n_read} kept manifest(s) of {len(a.release)} AerieOS release(s), each read by every one that reads its pack format"
               + (f" ({aside} no build takes any more, set aside)" if aside else ""), flush=True)
         for ln in rewritten + lines:
             print("FAIL  " + ln)
@@ -1083,13 +1083,13 @@ def main(argv):
     # declares: one that fetches anything else fails before a maintainer
     # reads it.
     if since and a.run_installs:
-        problems += installs(index_at(since), d, a.builderbot)[1]
+        problems += installs(index_at(since), d, a.release)[1]
     if a.signed:
         signer.verify(os.path.join(ROOT, "catalog.pub"))
-    if not a.builderbot:
+    if not a.release:
         print(f"whose alone, no entry read: {problems} problem(s)")
         return 1 if problems else 0
-    print(f"{len(packs)} entr{'y' if len(packs) == 1 else 'ies'} held to {len(a.builderbot)} AerieOS release(s), {problems} problem(s)")
+    print(f"{len(packs)} entr{'y' if len(packs) == 1 else 'ies'} held to {len(a.release)} AerieOS release(s), {problems} problem(s)")
     return 1 if problems else 0
 
 
