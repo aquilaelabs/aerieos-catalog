@@ -3,17 +3,18 @@
   "2": "0.9.0-dev.6645",
   "3": "0.9.0-dev.6645",
   "4": "0.9.0-dev.6645",
-  "5": "0.9.0-dev.6645"
+  "5": "0.9.0-dev.6645",
+  "6": "0.9.0-dev.6940"
  },
  "version": 1,
- "generated": "2026-12-01T22:19:12Z",
+ "generated": "2026-12-05T00:42:41Z",
  "packs": [
   {
    "name": "jdk",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
    "path": "packs/official/jdk",
-   "sha256": "95f6b80610103692cb2b99fcba76e29881bb8114e14550accb22472276f7dac9",
+   "sha256": "82ffc93d1dcc28b341d7ce034901084fbc789f4745abfb001732d3f3c7c19695",
    "tier": "official",
    "withdrawn": false,
    "about": "Java 21, which Gradle, sdkmanager and the emulator tools need. The first thing a node needs for Android work.",
@@ -26,7 +27,7 @@
    "format": 5,
    "label": "JDK 21 (Temurin)",
    "maker": "Eclipse Adoptium",
-   "framework": "5.1",
+   "framework": "5.5",
    "held": "pinned",
    "shipped_rev": 3,
    "topics": [
@@ -206,9 +207,9 @@
   {
    "name": "flutter",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "f0b5009e8fa17657daf45f62503e96ed3c6d26c0",
+   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
    "path": "packs/official/flutter",
-   "sha256": "36fee16c41c330bb9c01dac7f7ca4bc7a0bcc8480fdfa088b614a5fb4a431395",
+   "sha256": "6931ae405aca1da3ec5fd72f3f0a6e04001a3ffaf8d3e66136237e05f779693d",
    "tier": "official",
    "withdrawn": false,
    "about": "Flutter with its Dart SDK. Builds Android apps on Linux, and iOS too on a Mac with Xcode.",
@@ -219,10 +220,10 @@
    "format": 5,
    "label": "Flutter",
    "maker": "Google",
-   "framework": "5.1",
+   "framework": "5.5",
    "held": "installer",
    "online": "its first run downloads the Dart SDK and its engine from storage.googleapis.com, and its packages from pub.dev",
-   "shipped_rev": 2,
+   "shipped_rev": 3,
    "topics": [
     "mobile",
     "languages"
@@ -232,9 +233,9 @@
   {
    "name": "go",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
    "path": "packs/official/go",
-   "sha256": "cf2b3b1287975ca9cb5a70e80289abbf3cb4d3a1556c30c2e2a864b3fd8f4048",
+   "sha256": "610a41b76c1be46c70e391120a82be0861d195d0311fc786987dbba592e2e27c",
    "tier": "official",
    "withdrawn": false,
    "about": "Go, which cross-compiles to Windows, macOS, Linux and ARM with nothing else to install.",
@@ -247,7 +248,7 @@
    "format": 5,
    "label": "Go",
    "maker": "Google",
-   "framework": "5.1",
+   "framework": "5.5",
    "held": "pinned",
    "shipped_rev": 2,
    "topics": [
@@ -283,9 +284,9 @@
   {
    "name": "node",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "f0b5009e8fa17657daf45f62503e96ed3c6d26c0",
+   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
    "path": "packs/official/node",
-   "sha256": "52736a266942ed0b40a7a74f091a360482d47929238cdf43ff9aa2b57f54a55c",
+   "sha256": "2593f062acc99d3cd4fa5c29630d387c9771fdd1f327ce44aaa1fdfd3bc43f3d",
    "tier": "official",
    "withdrawn": false,
    "about": "Node.js and npm, for a project built with npm and for anything that drives a browser with Playwright.",
@@ -297,7 +298,7 @@
    ],
    "label": "Node.js",
    "maker": "OpenJS Foundation",
-   "framework": "2.1",
+   "framework": "5.5",
    "held": "pinned",
    "shipped_rev": 2,
    "topics": [
@@ -309,9 +310,9 @@
   {
    "name": "python",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
    "path": "packs/official/python",
-   "sha256": "6cfefa5886d583be20a01eb99925dfcbe5dff821d2eb7eef0a674a95d8f36951",
+   "sha256": "680989f12ad4036c7daef7bef6b6388effc0fd4bd38b1b7fabf601ec29055b35",
    "tier": "official",
    "withdrawn": false,
    "about": "uv and a Python 3.12 with pip and venv, for a project's own dependencies: uv venv, then uv pip install -r requirements.txt. The node's own python3 has neither.",
@@ -321,7 +322,7 @@
    "format": 5,
    "label": "Python (uv)",
    "maker": "AerieOS",
-   "framework": "5.1",
+   "framework": "5.5",
    "held": "installer",
    "online": "uv downloads the Python 3.12 interpreter from GitHub and checks it against the sha256 uv carries for it",
    "shipped_rev": 3,
@@ -379,6 +380,29 @@
    "added": "2026-10-28"
   },
   {
+   "name": "kubernetes",
+   "url": "https://github.com/aquilaelabs/aerieos-catalog",
+   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
+   "path": "packs/official/kubernetes",
+   "sha256": "b03d44454ef0fd65d75fe3127631d7a8f394385f2aebdae8d945ad545ea479fc",
+   "tier": "official",
+   "withdrawn": false,
+   "about": "kubectl and Helm, to reach a Kubernetes cluster and install a chart on it, and kind, a throwaway cluster in Docker where the node's Docker is yours.",
+   "platforms": [
+    "linux/amd64",
+    "linux/arm64"
+   ],
+   "format": 5,
+   "label": "Kubernetes tools (kubectl, Helm, kind)",
+   "maker": "AerieOS",
+   "framework": "5.1",
+   "held": "pinned",
+   "topics": [
+    "devtools"
+   ],
+   "added": "2026-12-05"
+  },
+  {
    "name": "ffmpeg",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
    "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
@@ -405,9 +429,9 @@
   {
    "name": "audio",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
    "path": "packs/official/audio",
-   "sha256": "50a87277ba6138c563cc852b6fb681bebebefc8beab2dcb287842013a51651d5",
+   "sha256": "fee37926064907ce134a221e94160d24dd326707de7725218d2eb83e662e29b8",
    "tier": "official",
    "withdrawn": false,
    "about": "What aerie tool sound say and hear run: piper turns text into speech, and whisper turns a recording back into text with its times. About 800 MB.",
@@ -429,9 +453,9 @@
   {
    "name": "pytorch",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
    "path": "packs/official/pytorch",
-   "sha256": "613d2bef8f36076b0cbaff0c825017b31db4c7b4fa7afc032d1e70a718c9666e",
+   "sha256": "6633e6bbea9732741af757323cba2661c8f6f82e37c74af1ff7d8d8a96807ad9",
    "tier": "official",
    "withdrawn": false,
    "about": "PyTorch with CUDA, numpy and ONNX, run as python-ml, for training or running a model on the node's NVIDIA card (driver 580 or newer); without a card it runs on the CPU. About 6 GB.",
@@ -475,9 +499,9 @@
   {
    "name": "diagrams",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
    "path": "packs/official/diagrams",
-   "sha256": "e4a9d33f09f20301908ffc11f99c7b636f57ca4e946429d15deb7d38e4148876",
+   "sha256": "20da8ae1649d04298fdbb89a315b429cacdd4e230dcaf776df1b340ff85e4f94",
    "tier": "official",
    "withdrawn": false,
    "about": "What aerie tool diagrams runs: PlantUML and Mermaid, diagrams drawn from text. Needs jdk and playwright beside it.",
@@ -487,7 +511,7 @@
    "format": 5,
    "label": "Diagram renderers (PlantUML, Mermaid)",
    "maker": "AerieOS",
-   "framework": "5.1",
+   "framework": "5.5",
    "held": "pinned",
    "shipped_rev": 3,
    "topics": [
@@ -498,9 +522,9 @@
   {
    "name": "documents",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
    "path": "packs/official/documents",
-   "sha256": "041f9f35105efd25060cb557cdd645daca9945afe7c6f3361a2766d1bee44e3a",
+   "sha256": "8f547f2f3654d42014080905e2935047a2f35983ff28812ff8cf14e7bb94971d",
    "tier": "official",
    "withdrawn": false,
    "about": "What aerie tool docs runs: reads a PDF, Word document, slide deck or spreadsheet as Markdown, draws a PDF's pages as pictures, and converts with pandoc. Also lets Claude Code read PDFs. About 650 MB.",
@@ -544,9 +568,9 @@
   {
    "name": "ftp",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
    "path": "packs/official/ftp",
-   "sha256": "849f64a5a52a0327fdf95bd3893238cac95f281484b8b896f6bb73e3c8350b4c",
+   "sha256": "ba8be93d5fd7c515cef89e47f8163ca78c14f2e27a5fdc659efe22f517794477",
    "tier": "official",
    "withdrawn": false,
    "about": "The server behind a project's File access setting: FTPS on the project's node, where people sign in with their own AerieOS name and password. About 60 MB.",
@@ -616,12 +640,12 @@
   {
    "name": "rust",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
    "path": "packs/official/rust",
-   "sha256": "4c33d58881a6b5fd02885f3b23bd12a3098999e1ea9659db45cc7f83166c2ff1",
+   "sha256": "fa2d6932c07e79ddb454ab863e108edf8da03231ab45e9c98be90acd6a140483",
    "tier": "official",
    "withdrawn": false,
-   "about": "rustup, cargo and the stable toolchain. Building for Windows also needs a linker: mingw, or zig with cargo-zigbuild.",
+   "about": "rustup, cargo and one pinned stable toolchain. Building for Windows also needs a linker: mingw, or zig with cargo-zigbuild.",
    "platforms": [
     "linux/amd64"
    ],
@@ -630,8 +654,8 @@
    "maker": "The Rust Project",
    "framework": "5.1",
    "held": "installer",
-   "online": "rustup downloads the stable toolchain from static.rust-lang.org and checks each file against its channel's list",
-   "shipped_rev": 2,
+   "online": "rustup downloads the pinned Rust toolchain (the version this row's channel list names) from static.rust-lang.org and checks each file against that version's list",
+   "shipped_rev": 3,
    "topics": [
     "languages"
    ],
@@ -640,9 +664,9 @@
   {
    "name": "swift",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "f0b5009e8fa17657daf45f62503e96ed3c6d26c0",
+   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
    "path": "packs/official/swift",
-   "sha256": "525524b6fb3b78302fd5d15e7592d1ae3d2a8a9545da3b4828983fb336d88368",
+   "sha256": "fc2846c7953029af76b7a9f01909c1c81fd8bfd01e7dd89fa7e2747553623aee",
    "tier": "official",
    "withdrawn": false,
    "about": "The Swift toolchain for Linux: shared logic, server-side Swift, and compiling packages. Not an iOS SDK.",
@@ -651,7 +675,7 @@
    ],
    "label": "Swift",
    "maker": "Apple",
-   "framework": "2.1",
+   "framework": "5.5",
    "held": "pinned",
    "shipped_rev": 2,
    "topics": [
@@ -686,9 +710,9 @@
   {
    "name": "xcodes",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
    "path": "packs/official/xcodes",
-   "sha256": "06cf0ae2a48f83f0f5a2cd204739d1c2a2552034af4913a6bbc1a47d1848a169",
+   "sha256": "aecd9cd9e8c03326f1a753d162f33540705236cbebd23f7442f2e27581b3ffa4",
    "tier": "official",
    "withdrawn": false,
    "about": "Installs and switches Xcode versions on a Mac: run xcodes install --latest on the node, with an Apple ID the first time.",
@@ -698,7 +722,7 @@
    "format": 5,
    "label": "xcodes (Xcode installer)",
    "maker": "XcodesOrg",
-   "framework": "5.1",
+   "framework": "5.5",
    "held": "pinned",
    "shipped_rev": 3,
    "topics": [
@@ -710,128 +734,206 @@
   {
    "name": "claude",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
    "path": "packs/agents/claude",
-   "sha256": "50ab4445a0b89614382e663a439dba3c29ac022f553c7b9c59fb8bbe7c7e3e45",
+   "sha256": "98651e5b0c2c60bf4a854d49e9b0c7fbd6fa56cf9bdd2273ffdc19433e0d2241",
    "tier": "official",
    "withdrawn": false,
    "about": "Claude Code, run by sessions as claude",
    "platforms": [
     "linux/*"
    ],
-   "format": 5,
+   "format": 6,
    "label": "Claude",
    "maker": "Anthropic",
-   "framework": "5.2",
+   "framework": "6.5",
    "held": "installer",
-   "online": "Its installer downloads the Claude Code program for this machine from downloads.claude.ai and checks it against the sha256 that release's manifest states; the program then sets up its own launcher.",
-   "install_rev": 2,
+   "online": "The pinned Claude Code program installs itself and sets up its own launcher; where it fetches anything more, it is from downloads.claude.ai, held to that release's manifest.",
+   "install_rev": 3,
+   "adapter_rev": 1,
    "topics": [
     "ai"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "older": [
+    {
+     "format": 5,
+     "framework": "5.2",
+     "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+     "sha256": "50ab4445a0b89614382e663a439dba3c29ac022f553c7b9c59fb8bbe7c7e3e45",
+     "platforms": [
+      "linux/*"
+     ],
+     "label": "Claude",
+     "held": "installer",
+     "online": "Its installer downloads the Claude Code program for this machine from downloads.claude.ai and checks it against the sha256 that release's manifest states; the program then sets up its own launcher.",
+     "install_rev": 2
+    }
+   ]
   },
   {
    "name": "codex",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
    "path": "packs/agents/codex",
-   "sha256": "8dd69a5e52aa6591af3f19fabdea2986244971bd07ce84f5c10c1c400e585b53",
+   "sha256": "54bb84ba05bada385d70f54370a9b01b1fbb4d9112c13e20a935bef4deaf5c8a",
    "tier": "official",
    "withdrawn": false,
    "about": "Codex CLI, run by sessions as codex",
    "platforms": [
     "linux/*"
    ],
-   "format": 5,
+   "format": 6,
    "label": "ChatGPT",
    "maker": "OpenAI",
-   "framework": "5.2",
+   "framework": "6.5",
    "held": "installer",
    "online": "Its installer downloads the Codex CLI package for this machine from releases.openai.com or github.com/openai/codex's releases, and checks it against the sha256 GitHub states for that release.",
    "install_rev": 3,
+   "adapter_rev": 1,
    "topics": [
     "ai"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "older": [
+    {
+     "format": 5,
+     "framework": "5.2",
+     "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+     "sha256": "8dd69a5e52aa6591af3f19fabdea2986244971bd07ce84f5c10c1c400e585b53",
+     "platforms": [
+      "linux/*"
+     ],
+     "label": "ChatGPT",
+     "held": "installer",
+     "online": "Its installer downloads the Codex CLI package for this machine from releases.openai.com or github.com/openai/codex's releases, and checks it against the sha256 GitHub states for that release.",
+     "install_rev": 3
+    }
+   ]
   },
   {
    "name": "copilot",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
    "path": "packs/agents/copilot",
-   "sha256": "a0c497b2b55891cc56222cd95ca6aafe4fb54db176130875eef22c93d8148942",
+   "sha256": "187100d4a83e32a6dc0764087a5f219728f9b9d3ca9d1ea96957bf912343342f",
    "tier": "official",
    "withdrawn": false,
    "about": "Copilot CLI, run by sessions as copilot",
    "platforms": [
     "linux/*"
    ],
-   "format": 5,
+   "format": 6,
    "label": "Copilot",
    "maker": "GitHub",
-   "framework": "5.2",
+   "framework": "6.5",
    "held": "pinned",
    "install_rev": 3,
+   "adapter_rev": 1,
    "topics": [
     "ai"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "older": [
+    {
+     "format": 5,
+     "framework": "5.2",
+     "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+     "sha256": "a0c497b2b55891cc56222cd95ca6aafe4fb54db176130875eef22c93d8148942",
+     "platforms": [
+      "linux/*"
+     ],
+     "label": "Copilot",
+     "held": "pinned",
+     "install_rev": 3
+    }
+   ]
   },
   {
    "name": "grok",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
    "path": "packs/agents/grok",
-   "sha256": "8244fd5937ca0d7cedb1463fae51a0b04c04ad1dcfc68d2f0f1e9b5ea0dcd470",
+   "sha256": "468f5476322852edc2568f71c7efba26c27f08e85cbe4f99db85963151f3b4c1",
    "tier": "official",
    "withdrawn": false,
    "about": "Grok Build, run by sessions as grok",
    "platforms": [
     "linux/*"
    ],
-   "format": 5,
+   "format": 6,
    "label": "Grok",
    "maker": "xAI",
-   "framework": "5.2",
+   "framework": "6.2",
    "held": "pinned",
    "install_rev": 3,
+   "adapter_rev": 1,
    "topics": [
     "ai"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "older": [
+    {
+     "format": 5,
+     "framework": "5.2",
+     "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+     "sha256": "8244fd5937ca0d7cedb1463fae51a0b04c04ad1dcfc68d2f0f1e9b5ea0dcd470",
+     "platforms": [
+      "linux/*"
+     ],
+     "label": "Grok",
+     "held": "pinned",
+     "install_rev": 3
+    }
+   ]
   },
   {
    "name": "open",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
    "path": "packs/agents/open",
-   "sha256": "68e14eb8c1e89e6646259f33f7168ce49b39fcc847613f2c91ec9335cd2ca031",
+   "sha256": "b30a83015d4c25972895651c86a0e52628dd829162efdf50b3ee2dbfa24e735e",
    "tier": "official",
    "withdrawn": false,
    "about": "OpenCode, run by sessions as opencode",
    "platforms": [
     "linux/*"
    ],
-   "format": 5,
+   "format": 6,
    "label": "Any model",
    "maker": "Anomaly",
-   "framework": "5.1",
+   "framework": "6.5",
    "held": "installer",
    "online": "Its installer downloads the OpenCode build for this machine from github.com/anomalyco/opencode's releases, and checks it against nothing.",
    "install_rev": 2,
+   "adapter_rev": 1,
    "topics": [
     "ai"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "older": [
+    {
+     "format": 5,
+     "framework": "5.1",
+     "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+     "sha256": "68e14eb8c1e89e6646259f33f7168ce49b39fcc847613f2c91ec9335cd2ca031",
+     "platforms": [
+      "linux/*"
+     ],
+     "label": "Any model",
+     "held": "installer",
+     "online": "Its installer downloads the OpenCode build for this machine from github.com/anomalyco/opencode's releases, and checks it against nothing.",
+     "install_rev": 2
+    }
+   ]
   },
   {
    "name": "model-router",
    "kind": "service",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
    "path": "packs/services/model-router",
-   "sha256": "ecb8ecf0b776cd5b69a6c9b8e214c77b193a7df01d063a477ec71ae628863996",
+   "sha256": "e9fa3e782fcdd7e2d7de610a51f8478687bd4189016ccab41bf3b203081b7666",
    "tier": "official",
    "withdrawn": false,
    "about": "LiteLLM on this node holding your provider keys, Ollama beside it where you turn it on, offered to the spaces you allow: each is handed its address and a key of its own at a session's start, so its spend is its own. What Start's Any model runs through.",
@@ -898,6 +1000,30 @@
     "devtools"
    ],
    "added": "2026-11-20"
+  },
+  {
+   "name": "k3s",
+   "kind": "service",
+   "url": "https://github.com/aquilaelabs/aerieos-catalog",
+   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
+   "path": "packs/services/k3s",
+   "sha256": "19087086d31be34bf43e2af7b4c5c7e61683893fd4251a30c95c3ef35de80ac9",
+   "tier": "official",
+   "withdrawn": false,
+   "about": "A one-node Kubernetes cluster on this node for your spaces to deploy to. Once it is up, the Clusters page under Machines adds it with one press. Where this node runs AerieOS's nginx, the cluster's own Traefik is left off so nginx stays the front door.",
+   "platforms": [
+    "linux/amd64",
+    "linux/arm64"
+   ],
+   "format": 5,
+   "maker": "SUSE",
+   "framework": "5.1",
+   "held": "pinned",
+   "topics": [
+    "devtools",
+    "network"
+   ],
+   "added": "2026-12-05"
   },
   {
    "name": "whoami",

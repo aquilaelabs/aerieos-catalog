@@ -11,7 +11,7 @@
   }
  ],
  "format": 5,
- "framework": "5.1",
+ "framework": "5.5",
  "label": "Python (uv)",
  "layout": {
   "bin": [
@@ -22,6 +22,10 @@
  },
  "maker": "AerieOS",
  "name": "python",
+ "notes": {
+  "from": "github-release",
+  "url": "https://github.com/astral-sh/uv/releases/tag/{version}"
+ },
  "platforms": [
   "linux/amd64"
  ],
@@ -35,8 +39,8 @@
      "from": "github-asset"
     },
     "from": "pin",
-    "sha256": "bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c",
-    "version": "0.13.10"
+    "sha256": "f5721ccf97321af0b405ca7d615a830a332848e3dfb293bcd93e95c829ab37a9",
+    "version": "0.13.13"
    },
    "download": {
     "bytes": 90000000,

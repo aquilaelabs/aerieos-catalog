@@ -135,7 +135,10 @@ jobs:
             done
             echo "pins the moved pins workflow signs by itself are left to it" | tee -a "${said}"
           fi
-          mapfile -t folders < <(git status --porcelain -- packs | cut -c4- | cut -d/ -f1-3 | sort -u)
+          # A history moves with its pack's pins: one whose move was put
+          # back above goes back with it.
+          python3 tools/moved-pins.py histories
+          mapfile -t folders < <(git status --porcelain --untracked-files=all -- packs | cut -c4- | cut -d/ -f1-3 | sort -u)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -q -b "${branch}"
