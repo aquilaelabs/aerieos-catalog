@@ -12,7 +12,7 @@
    "env": {},
    "fetch": [
     {
-     "sha256": "a2dd59522b9a091b6cdb2e4870c0f2135f7da09807cd5a7e04222d4316925b72",
+     "sha256": "b60226508704fc97d7b9d12ae6d4a6f819dfe02b22c190a0425c14ef632b056b",
      "to": "dl/install",
      "track": {
       "repo": "anomalyco/opencode",
@@ -20,7 +20,7 @@
       "trim_prefix": "v"
      },
      "url": "https://raw.githubusercontent.com/anomalyco/opencode/v{version}/install",
-     "version": "1.19.6"
+     "version": "2.4.5"
     }
    ],
    "fresh": "",
@@ -29,7 +29,7 @@
     "VERSION",
     "{v}"
    ],
-   "rev": 2,
+   "rev": 3,
    "steps": [
     [
      "bash",
