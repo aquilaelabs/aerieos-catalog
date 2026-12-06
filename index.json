@@ -6,7 +6,7 @@
   "5": "0.9.0-dev.6645"
  },
  "version": 1,
- "generated": "2026-12-01T22:19:12Z",
+ "generated": "2026-12-06T14:30:13Z",
  "packs": [
   {
    "name": "jdk",
@@ -206,9 +206,9 @@
   {
    "name": "flutter",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "f0b5009e8fa17657daf45f62503e96ed3c6d26c0",
+   "commit": "8db6ce232e6484f6e7634b3dac479a35b1ae9580",
    "path": "packs/official/flutter",
-   "sha256": "36fee16c41c330bb9c01dac7f7ca4bc7a0bcc8480fdfa088b614a5fb4a431395",
+   "sha256": "adeb37baf888fe404260f344303f532bfa80c3337c0431e6bb05c4bf6dc5ba77",
    "tier": "official",
    "withdrawn": false,
    "about": "Flutter with its Dart SDK. Builds Android apps on Linux, and iOS too on a Mac with Xcode.",
@@ -222,7 +222,7 @@
    "framework": "5.1",
    "held": "installer",
    "online": "its first run downloads the Dart SDK and its engine from storage.googleapis.com, and its packages from pub.dev",
-   "shipped_rev": 2,
+   "shipped_rev": 3,
    "topics": [
     "mobile",
     "languages"
@@ -283,9 +283,9 @@
   {
    "name": "node",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "f0b5009e8fa17657daf45f62503e96ed3c6d26c0",
+   "commit": "8db6ce232e6484f6e7634b3dac479a35b1ae9580",
    "path": "packs/official/node",
-   "sha256": "52736a266942ed0b40a7a74f091a360482d47929238cdf43ff9aa2b57f54a55c",
+   "sha256": "dd8fd595b91a14c8f5b0b2cf8753a0a5114db270b432bc4b01768d6ac549baeb",
    "tier": "official",
    "withdrawn": false,
    "about": "Node.js and npm, for a project built with npm and for anything that drives a browser with Playwright.",
@@ -299,7 +299,7 @@
    "maker": "OpenJS Foundation",
    "framework": "2.1",
    "held": "pinned",
-   "shipped_rev": 2,
+   "shipped_rev": 3,
    "topics": [
     "languages",
     "web"
@@ -333,9 +333,9 @@
   {
    "name": "playwright",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+   "commit": "8db6ce232e6484f6e7634b3dac479a35b1ae9580",
    "path": "packs/official/playwright",
-   "sha256": "38d66399d075d69b33ad7b635c76cbda03ece8ae898c06dbacbeb79a159463e5",
+   "sha256": "342735b19975ba1510c62d42aaef45d888a7a7f39d93c03d19f0683ca63c06cd",
    "tier": "official",
    "withdrawn": false,
    "about": "Chromium, Firefox and WebKit with the module that drives them, for aerie capture shot and browser tests. Needs node.",
@@ -348,7 +348,7 @@
    "framework": "5.1",
    "held": "installer",
    "online": "Playwright downloads its Chromium, Firefox and WebKit builds from cdn.playwright.dev, and nothing here checks them",
-   "shipped_rev": 2,
+   "shipped_rev": 3,
    "topics": [
     "web",
     "devtools"
@@ -475,9 +475,9 @@
   {
    "name": "diagrams",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+   "commit": "8db6ce232e6484f6e7634b3dac479a35b1ae9580",
    "path": "packs/official/diagrams",
-   "sha256": "e4a9d33f09f20301908ffc11f99c7b636f57ca4e946429d15deb7d38e4148876",
+   "sha256": "691ab78bb598ed28c8f9f0c2fc49ff1eaa54706cbd3670088088872aaa8d82b7",
    "tier": "official",
    "withdrawn": false,
    "about": "What aerie tool diagrams runs: PlantUML and Mermaid, diagrams drawn from text. Needs jdk and playwright beside it.",
@@ -489,7 +489,7 @@
    "maker": "AerieOS",
    "framework": "5.1",
    "held": "pinned",
-   "shipped_rev": 3,
+   "shipped_rev": 4,
    "topics": [
     "documents"
    ],
@@ -781,9 +781,9 @@
   {
    "name": "grok",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+   "commit": "8db6ce232e6484f6e7634b3dac479a35b1ae9580",
    "path": "packs/agents/grok",
-   "sha256": "8244fd5937ca0d7cedb1463fae51a0b04c04ad1dcfc68d2f0f1e9b5ea0dcd470",
+   "sha256": "7b014b5623622b984201f735b6b360a3f6b9546384b05f228615957a8c70fe5e",
    "tier": "official",
    "withdrawn": false,
    "about": "Grok Build, run by sessions as grok",
@@ -795,7 +795,7 @@
    "maker": "xAI",
    "framework": "5.2",
    "held": "pinned",
-   "install_rev": 3,
+   "install_rev": 4,
    "topics": [
     "ai"
    ],
@@ -804,9 +804,9 @@
   {
    "name": "open",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+   "commit": "8db6ce232e6484f6e7634b3dac479a35b1ae9580",
    "path": "packs/agents/open",
-   "sha256": "68e14eb8c1e89e6646259f33f7168ce49b39fcc847613f2c91ec9335cd2ca031",
+   "sha256": "62f70a554939e9f2bfa7ab7504e1be478a212cd6c8f633cccd27777f3ee433ed",
    "tier": "official",
    "withdrawn": false,
    "about": "OpenCode, run by sessions as opencode",
@@ -819,7 +819,7 @@
    "framework": "5.1",
    "held": "installer",
    "online": "Its installer downloads the OpenCode build for this machine from github.com/anomalyco/opencode's releases, and checks it against nothing.",
-   "install_rev": 2,
+   "install_rev": 3,
    "topics": [
     "ai"
    ],
@@ -829,9 +829,9 @@
    "name": "model-router",
    "kind": "service",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+   "commit": "8db6ce232e6484f6e7634b3dac479a35b1ae9580",
    "path": "packs/services/model-router",
-   "sha256": "ecb8ecf0b776cd5b69a6c9b8e214c77b193a7df01d063a477ec71ae628863996",
+   "sha256": "c5b38cbba02334b9ebafe84d140c84bd4dbca6b9a446c8c2ebd0a73bf5083850",
    "tier": "official",
    "withdrawn": false,
    "about": "LiteLLM on this node holding your provider keys, Ollama beside it where you turn it on, offered to the spaces you allow: each is handed its address and a key of its own at a session's start, so its spend is its own. What Start's Any model runs through.",
@@ -927,9 +927,9 @@
    "name": "gemini",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+   "commit": "8db6ce232e6484f6e7634b3dac479a35b1ae9580",
    "path": "packs/aerie/gemini",
-   "sha256": "9b809c0de1ecd98e28df4bfdff62eb88c7d4c53b44b4f6fef0fede4037035f69",
+   "sha256": "d5eb8e547032620e8289669a2e028bcf8b39363b3e74fa54933b23265ad7b3bd",
    "tier": "aerie",
    "withdrawn": false,
    "about": "Google's coding agent, Antigravity CLI (agy), as a session's agent beside the ones AerieOS ships: handed the briefing and held by the same guards through its own hooks. It signs in with a Google account, from its page or in its own terminal, or runs on a Gemini API key.",
@@ -1147,9 +1147,9 @@
    "name": "nextcloud",
    "kind": "app",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+   "commit": "8db6ce232e6484f6e7634b3dac479a35b1ae9580",
    "path": "packs/apps/nextcloud",
-   "sha256": "18d02b77314781cb5d1e7aa7a90493ccabf249b332f67e0b70772ef77892deec",
+   "sha256": "e1bdaa6fac94659388960a326906cc0f01f54bd3138cf978e96113dbbb1f02a6",
    "tier": "aerie",
    "withdrawn": false,
    "about": "Files, calendars and contacts with its apps, on a database of its own. Its admin account is made as it first starts.",
