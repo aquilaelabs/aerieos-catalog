@@ -2,7 +2,7 @@
 
 ## What the repository's settings hold
 
-Five things no file here can say. Each is set once, in the repository's
+Six things no file here can say. Each is set once, in the repository's
 settings:
 
 - **A ruleset on `main`** (or a branch protection rule) that takes changes
@@ -15,6 +15,14 @@ settings:
   the pull request's own copy of the workflow and the tools: on a pull
   request that changes either they say what that copy says, and such a
   pull request is a maintainer's to review under CODEOWNERS.
+- **An Actions policy that allows `pull_request_target`** for
+  `.github/workflows/whose.yml` (Settings, Actions, Policies: target the
+  workflow by its path, restrict events, and allow `pull_request_target`),
+  with no restriction on who triggers it. GitHub blocks that event on a
+  public repository unless a policy allows it, and `whose` then ends in a
+  startup failure with no jobs, so the ruleset waits on a check that never
+  reports. It must run for a fork's pull request: that is the change it
+  holds to its owner. It runs nothing the pull request brings.
 - **The environment `sign`**: limited to the branch `main`, a maintainer
   as its required reviewer, and the secret `CATALOG_SIGNING_KEY` in it and
   nowhere else.
