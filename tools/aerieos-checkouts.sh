@@ -5,7 +5,7 @@
 # A shallow checkout of AerieOS at every release aerieos-releases lists, and
 # at each REF named beside them (a branch that reads a pack format no
 # release does yet). Prints the words catalog-check.py takes for them, one
-# a line: --builderbot, then NAME=DIR. The releases come oldest first, as
+# a line: --release, then NAME=DIR. The releases come oldest first, as
 # the file lists them, so the last pair printed for a release is the newest.
 #
 # --only leaves the listed releases out: the REFs named, alone.
@@ -55,5 +55,5 @@ for ref in "${refs[@]}"; do
         echo "AerieOS at $ref could not be checked out from $repo: if that release was deleted, aerieos-releases still lists it, and tools/aerieos-release.py TAG --only (TAG the oldest release still served) takes the ones before it off" >&2
         exit 1
     }
-    printf -- '--builderbot\n%s=%s\n' "$ref" "$dir"
+    printf -- '--release\n%s=%s\n' "$ref" "$dir"
 done

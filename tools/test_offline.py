@@ -396,7 +396,7 @@ class Checked(Entry):
     def test_a_pack_that_installs_and_one_that_does_not(self):
         self.stand_in()
         base = self.indexed(fetch=self.declared(), steps=self.steps(), verify=["test", "-s", "{dir}/bin/hexkit"])
-        code, out = self.check("--builderbot", f"next={CHECKOUT}", "--whose-from", base, "--installs-only")
+        code, out = self.check("--release", f"next={CHECKOUT}", "--whose-from", base, "--installs-only")
         self.assertEqual(code, 0, out)
         self.assertIn("== hexkit installed by AerieOS next's own installer", out)
         self.assertIn("1 install(s) by 1 AerieOS release(s), 0 problem(s)", out)
@@ -407,7 +407,7 @@ class Checked(Entry):
     def test_one_that_does_not_is_the_runs_failure(self):
         self.stand_in()
         base = self.indexed(fetch=self.declared(), steps=[["false"]])
-        code, out = self.check("--builderbot", f"next={CHECKOUT}", "--whose-from", base, "--installs-only")
+        code, out = self.check("--release", f"next={CHECKOUT}", "--whose-from", base, "--installs-only")
         self.assertEqual(code, 1, out)
         self.assertIn("FAIL  hexkit: its install was not proved by this AerieOS's installer", out)
         self.assertIn("1 install(s) by 1 AerieOS release(s), 1 problem(s)", out)

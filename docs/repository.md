@@ -1,0 +1,73 @@
+# What is in this repository
+
+- `index.json`: the entries. `{version: 1, generated, formats, packs:
+  [{name, url, commit, path, sha256, tier, withdrawn, about, platforms,
+  format, framework, maker, held, online, topics, added, older}]}`. The
+  entry of a folder kept here is never typed: AerieOS's
+  `tools/packs-export.py --catalog` writes it from the folder it pins
+  ([An entry](entries.md)).
+- `index.sig`: an Ed25519 signature over `index.json`'s bytes by the
+  maintainers' key. The public half (`catalog.pub`) ships with AerieOS
+  (its `config/catalog.pub`), so an index tampered with on the way is
+  refused by every install.
+- `tools/catalog-sign.py`: `keygen`, `sign` and `verify`. Signing stamps
+  the index's `generated` with the moment first, forward only: a signature
+  says who made an index and never that it is the newest, so an install
+  refuses one made before the one it holds, and two signed indexes never
+  carry one date. The private half is a maintainer's own and is never in
+  this repository's files: it is kept in the secret `CATALOG_SIGNING_KEY`
+  of this repository's environment `sign`, and the `sign` workflow, run by
+  hand from `main` with the branch that holds a changed index named,
+  checks every entry, stamps and signs the index and commits `index.json`
+  and `index.sig` to that branch; until it has, the check's job `signed`
+  is red on that branch's pull request, which holds the index as the merge
+  would leave it to its signature. What is handed the key is `main`'s: the
+  workflow, the tools it runs and the library it installs
+  (`tools/sign-requirements.txt`, each file held to its sha256) are the
+  copies `main` has, the branch is read as data, and the job that holds
+  the key runs nothing of a third party's. A `main` that lacks one of them
+  signs nothing: the run says what is missing and ends, and never uses the
+  branch's copy in its place ([For the maintainers](maintainers.md)).
+  The environment `sign` is limited to `main` and needs a maintainer's
+  approval, in the repository's settings, so a run started from any other
+  branch is given no key.
+  `catalog.pub` may name a spare key on a second line: its private half is
+  kept apart from that secret, an install reads an index signed by either,
+  and so the first key can be lost or replaced with no install cut off.
+- `packs/official/NAME`, `packs/agents/NAME` and `packs/services/NAME`:
+  every toolchain, coding agent and service AerieOS ships, as a pack in
+  bbtool.json's format, written
+  by AerieOS's `tools/packs-export.py --catalog` from its own tables so
+  the two cannot drift; each has an entry in the index at tier `official`,
+  pinned to this repository's commit with its folder as `path` and the
+  sha256 of `git archive --format=tar COMMIT PATH`. An install lists them
+  on its Library as the shipped rows they are, and the index says which
+  commit of the catalog vetted them. A coding agent's pack also says how
+  it is installed (`agent.install`: the vendor's installer, how a version
+  is pinned, where the program lands, and a `rev` that moves with each
+  change), and its index entry repeats that `rev` as `install_rev`: an
+  install uses the recipe pinned here when that is higher than the one its
+  release shipped, so a vendor's changed installer is answered by a commit
+  and a signature here, with no new release. From pack format 6 the pack
+  carries the agent's whole adapter the same way (`agent.launch`, its
+  hooks, its sign-in and what stands beside them, under `agent.rev`), and
+  its entry repeats that rev as `adapter_rev`: an option a vendor renamed,
+  or a model it added, is answered here too. An adapter is taken only
+  where it holds the agent to no less than the release's own does.
+- `packs/apps/NAME`: a Docker app, `bbapp.json` (name, label, about, port,
+  maker, platforms, license) with its `compose.yml` beside it, every image
+  named by its digest ([Images by digest](downloads.md#images-by-digest)). From pack
+  format 4 an app declares its own `fields`, each
+  the variable it fills, its label, its kind (a folder, a port, a line of
+  text, a secret made for it, a choice, a switch), a default and a line of
+  help, which New container draws as the app's panel; `${PUID}`, `${PGID}`,
+  `${TZ}` and `${PORT}` stay AerieOS's own, asked for in the same words for
+  every app. One on the machine's own network says `"network": "host"`. One
+  written before format 4 has `${PORT}`, `${DATA}`, `${MEDIA}`, `${PUID}`,
+  `${PGID}` and `${TZ}` as its only blanks. Its index entry carries `"kind":
+  "app"`. Aerie's own are tier `aerie`: Jellyfin, Plex, Sonarr, Radarr,
+  Prowlarr, Seerr, qBittorrent, Immich, Nextcloud, Home Assistant,
+  Syncthing and Paperclip, and `packs/apps/whoami` (traefik/whoami, MIT),
+  the one to prove a deploy with.
+- `packs/`: community manifests under review too, one folder per
+  submission, before an entry pins them in the index.
