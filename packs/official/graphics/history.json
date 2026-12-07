@@ -1,0 +1,20 @@
+{
+ "history": [
+  {
+   "on": "2026-12-07",
+   "moved": [
+    {
+     "what": "its download",
+     "from": "v0.50.0",
+     "to": "v0.51.0"
+    },
+    {
+     "what": "dl/magick.AppImage for linux/amd64",
+     "from": "7.1.2-36 68cca0053a8f",
+     "to": "7.1.2-37 361e5ebf6a6f"
+    }
+   ],
+   "after": "4e46cea3ab37355f5b0746c201a800ee94fb0345"
+  }
+ ]
+}

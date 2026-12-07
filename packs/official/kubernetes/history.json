@@ -1,0 +1,20 @@
+{
+ "history": [
+  {
+   "on": "2026-12-07",
+   "moved": [
+    {
+     "what": "dl/helm.tar.gz for linux/amd64",
+     "from": "v4.3.2 d1c0278d46be",
+     "to": "v4.3.3 6cdf79e68da3"
+    },
+    {
+     "what": "dl/helm.tar.gz for linux/arm64",
+     "from": "v4.3.2 df31cb61680e",
+     "to": "v4.3.3 4df87b2eb636"
+    }
+   ],
+   "after": "5df8a02324454ac68f8bed00bb8273febc069d30"
+  }
+ ]
+}

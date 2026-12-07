@@ -1,0 +1,15 @@
+{
+ "history": [
+  {
+   "on": "2026-12-07",
+   "moved": [
+    {
+     "what": "mariadb",
+     "from": "11.4 3142de550b6c",
+     "to": "11.4 221c31c85c22"
+    }
+   ],
+   "after": "241c2acec31e60fda5f317c4dde3b8721d69ae7d"
+  }
+ ]
+}
