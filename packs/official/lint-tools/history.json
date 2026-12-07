@@ -1,0 +1,20 @@
+{
+ "history": [
+  {
+   "on": "2026-12-07",
+   "moved": [
+    {
+     "what": "its download",
+     "from": "v2.15.1",
+     "to": "v2.16.1"
+    },
+    {
+     "what": "dl/shellcheck.tar.xz for linux/amd64",
+     "from": "v0.11.0 8c3be12b05d5",
+     "to": "v0.12.0 28827970d416"
+    }
+   ],
+   "after": "4e46cea3ab37355f5b0746c201a800ee94fb0345"
+  }
+ ]
+}

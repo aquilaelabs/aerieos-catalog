@@ -1,5 +1,10 @@
 {
+ "name": "graphics",
+ "label": "Graphics tools (ImageMagick, resvg, oxipng, pngquant, cwebp)",
  "about": "What aerie tool graphics runs: ImageMagick for resizing, cropping and comparing images, resvg for SVG to PNG, and oxipng, pngquant and cwebp for shrinking what an app ships.",
+ "tier": "official",
+ "format": 5,
+ "maker": "AerieOS",
  "credits": [
   {
    "maker": "ImageMagick Studio",
@@ -14,7 +19,7 @@
    "name": "oxipng"
   },
   {
-   "maker": "Kornel Lesi\u0144ski",
+   "maker": "Kornel Lesiński",
    "name": "pngquant"
   },
   {
@@ -22,9 +27,32 @@
    "name": "libwebp"
   }
  ],
- "format": 5,
  "framework": "5.1",
- "label": "Graphics tools (ImageMagick, resvg, oxipng, pngquant, cwebp)",
+ "platforms": [
+  "linux/amd64"
+ ],
+ "terms": [
+  {
+   "label": "ImageMagick's license",
+   "url": "https://imagemagick.org/script/license.php"
+  },
+  {
+   "label": "resvg (MIT)",
+   "url": "https://github.com/linebender/resvg/blob/main/LICENSE-MIT"
+  },
+  {
+   "label": "oxipng (MIT)",
+   "url": "https://github.com/oxipng/oxipng/blob/master/LICENSE"
+  },
+  {
+   "label": "pngquant (GPLv3)",
+   "url": "https://github.com/kornelski/pngquant/blob/main/COPYRIGHT"
+  },
+  {
+   "label": "libwebp (BSD)",
+   "url": "https://github.com/webmproject/libwebp/blob/main/COPYING"
+  }
+ ],
  "layout": {
   "bin": [
    "bin"
@@ -32,23 +60,16 @@
   "env": {},
   "tool": "bin/magick"
  },
- "maker": "AerieOS",
- "name": "graphics",
- "platforms": [
-  "linux/amd64"
- ],
  "shipped": {
   "probe": "graphics",
-  "reports": "magick",
-  "rev": 2,
   "source": {
    "checksum": {
+    "from": "pin",
+    "version": "v0.51.0",
+    "sha256": "e2a3e1fd663fe4d1bb9569b8080dd86115194a47cdf3462c98bdcb2f1c453bb8",
     "found": {
      "from": "github-asset"
-    },
-    "from": "pin",
-    "sha256": "5d1c9ffd43c82fb802d92cef8100055c612cd3e248d5a787c20079293a456e21",
-    "version": "v0.50.0"
+    }
    },
    "download": {
     "bytes": 120000000,
@@ -56,18 +77,18 @@
    },
    "fetch": [
     {
-     "found": {
-      "from": "github-asset"
-     },
-     "platform": "linux/amd64",
-     "sha256": "68cca0053a8f82206e72400014f32f4b654e9807f45928a2325a1d14d695fb3a",
+     "sha256": "361e5ebf6a6fa38d69d5ae8ce4f7b0b9f13a0ad5714ca058b9fda4ae8aabbf72",
+     "url": "https://github.com/ImageMagick/ImageMagick/releases/download/{version}/ImageMagick-{version}-x86_64.AppImage",
+     "version": "7.1.2-37",
      "to": "dl/magick.AppImage",
+     "platform": "linux/amd64",
      "track": {
       "repo": "ImageMagick/ImageMagick",
       "resolver": "github-release"
      },
-     "url": "https://github.com/ImageMagick/ImageMagick/releases/download/{version}/ImageMagick-{version}-x86_64.AppImage",
-     "version": "7.1.2-36"
+     "found": {
+      "from": "github-asset"
+     }
     },
     {
      "found": {
@@ -147,30 +168,9 @@
     "dejavu-fonts"
    ]
   },
+  "updatable": true,
   "tool": "graphics",
-  "updatable": true
- },
- "terms": [
-  {
-   "label": "ImageMagick's license",
-   "url": "https://imagemagick.org/script/license.php"
-  },
-  {
-   "label": "resvg (MIT)",
-   "url": "https://github.com/linebender/resvg/blob/main/LICENSE-MIT"
-  },
-  {
-   "label": "oxipng (MIT)",
-   "url": "https://github.com/oxipng/oxipng/blob/master/LICENSE"
-  },
-  {
-   "label": "pngquant (GPLv3)",
-   "url": "https://github.com/kornelski/pngquant/blob/main/COPYRIGHT"
-  },
-  {
-   "label": "libwebp (BSD)",
-   "url": "https://github.com/webmproject/libwebp/blob/main/COPYING"
-  }
- ],
- "tier": "official"
+  "reports": "magick",
+  "rev": 3
+ }
 }
