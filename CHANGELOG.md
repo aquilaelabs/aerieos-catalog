@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Aerie's coding agents are at pack format 7: each is a whole pack with its install and verify scripts, what it fetches declared and held to its digest, and OpenCode moves to 2.4.6. The catalog serves AerieOS 0.9.0-dev.6975 alone from here: the four dev builds before it are off the list, and an install of one takes these agents again once it has updated.
 - A release says for itself which pins it takes: the check asks each AerieOS it is handed whether it passes over a pin in a pack format it reads (its packformat.reads_pin, where it has one), and holds that pin to the releases that take it. A release with no such word takes every pin in a format it reads, as before
 - Aerie's own packs are at pack format 6: each official coding agent carries its whole adapter and its adapter_rev, their format 5 pins are kept as older for the releases that read only that format, and the Kubernetes tools and k3s are new entries
 - Which releases the catalog serves is a rule the release tool applies: the stable releases of the two newest minor lines and the newest dev build. tools/aerieos-release.py TAG takes off what the rule no longer serves, names each one, re-dates a pack format that was first read by a release taken off to the next one still served, and refuses a tag the rule would not serve; while no stable release is listed nothing is taken off. docs/format.md says the rule and what a patch, a minor and a major release of AerieOS may do to the pack format
