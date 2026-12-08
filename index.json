@@ -8,7 +8,7 @@
   "7": "0.9.0-dev.6975"
  },
  "version": 1,
- "generated": "2026-12-08T15:36:59Z",
+ "generated": "2026-12-08T16:50:48Z",
  "packs": [
   {
    "name": "jdk",
@@ -431,9 +431,9 @@
   {
    "name": "audio",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "11c8c7625eef66587ae682a368849aa80ff59cdf",
+   "commit": "da95f9afdd9e1a5a5a623b0ee2128a15196f7fd2",
    "path": "packs/official/audio",
-   "sha256": "fd2f55b372f17473d30b8d529987229fe88498362e3c2a219140601013f3bc22",
+   "sha256": "ed4a9fe28aa95d8174b02f4404a9bb36a421189bee6d7ad374df490597f4e077",
    "tier": "official",
    "withdrawn": false,
    "about": "What aerie tool sound say and hear run: piper turns text into speech, and whisper turns a recording back into text with its times. About 800 MB.",
@@ -445,7 +445,7 @@
    "maker": "AerieOS",
    "framework": "5.1",
    "held": "pinned",
-   "shipped_rev": 4,
+   "shipped_rev": 5,
    "topics": [
     "media",
     "ai"
@@ -455,9 +455,9 @@
   {
    "name": "pytorch",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "11c8c7625eef66587ae682a368849aa80ff59cdf",
+   "commit": "da95f9afdd9e1a5a5a623b0ee2128a15196f7fd2",
    "path": "packs/official/pytorch",
-   "sha256": "02d84942f67bff891b825995ff6a58ff1fc505de61034a3abc72dac63aaf264f",
+   "sha256": "f07326b5b2132c76af1b8da54cb59d0af29ddf93ea2aa239cc23dbb2b1f2d721",
    "tier": "official",
    "withdrawn": false,
    "about": "PyTorch with CUDA, numpy and ONNX, run as python-ml, for training or running a model on the node's NVIDIA card (driver 580 or newer); without a card it runs on the CPU. About 6 GB.",
@@ -469,7 +469,7 @@
    "maker": "AerieOS",
    "framework": "5.1",
    "held": "pinned",
-   "shipped_rev": 4,
+   "shipped_rev": 5,
    "topics": [
     "ai"
    ],
@@ -501,9 +501,9 @@
   {
    "name": "diagrams",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "11c8c7625eef66587ae682a368849aa80ff59cdf",
+   "commit": "da95f9afdd9e1a5a5a623b0ee2128a15196f7fd2",
    "path": "packs/official/diagrams",
-   "sha256": "f2461e893c66c0010de72300a9d75e552f89610f84b1e21dc57606921622b954",
+   "sha256": "e61a09e4a9d84cfc3156428e2e81ac5e8483037323ee854fdad5a9a6b9afb71c",
    "tier": "official",
    "withdrawn": false,
    "about": "What aerie tool diagrams runs: PlantUML and Mermaid, diagrams drawn from text. Needs jdk and playwright beside it.",
@@ -515,7 +515,7 @@
    "maker": "AerieOS",
    "framework": "5.5",
    "held": "pinned",
-   "shipped_rev": 4,
+   "shipped_rev": 5,
    "topics": [
     "documents"
    ],
@@ -998,9 +998,9 @@
    "name": "model-router",
    "kind": "service",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
+   "commit": "da95f9afdd9e1a5a5a623b0ee2128a15196f7fd2",
    "path": "packs/services/model-router",
-   "sha256": "e9fa3e782fcdd7e2d7de610a51f8478687bd4189016ccab41bf3b203081b7666",
+   "sha256": "d406fdb098ece360da46572622301e2fa2ea93945ebf20431cfe7d463f43c512",
    "tier": "official",
    "withdrawn": false,
    "about": "LiteLLM on this node holding your provider keys, Ollama beside it where you turn it on, offered to the spaces you allow: each is handed its address and a key of its own at a session's start, so its spend is its own. What Start's Any model runs through.",
@@ -1120,9 +1120,9 @@
    "name": "gemini",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "11c8c7625eef66587ae682a368849aa80ff59cdf",
+   "commit": "da95f9afdd9e1a5a5a623b0ee2128a15196f7fd2",
    "path": "packs/aerie/gemini",
-   "sha256": "268e3adb317a1a57e8c3fa6eebb3d13054ea06d578644a177c5f7656d80b8477",
+   "sha256": "862f7864afbc9873e6aef00e79d30b0005d672165245e41d6d1afb82d9cfe1de",
    "tier": "aerie",
    "withdrawn": false,
    "about": "Google's coding agent, Antigravity CLI (agy), as a session's agent beside the ones AerieOS ships: handed the briefing and held by the same guards through its own hooks. It signs in with a Google account, from its page or in its own terminal, or runs on a Gemini API key.",
