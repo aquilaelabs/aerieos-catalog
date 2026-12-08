@@ -857,10 +857,15 @@ class Aerieos:
 def pins_read(p, aerieos):
     """Every pin of an entry that this AerieOS reads, as it would take each:
     the one it takes first (its newest readable), then each older pin in a
-    format it reads, so a pin is checked by every release that reads it."""
+    format it reads, so a pin is checked by every release that reads it.
+    A release says for itself where it passes over a pin in a format it
+    reads (its packformat.reads_pin, where it has one): such a pin is none
+    of that release's, and is held to the releases that take it."""
     pf = aerieos.packformat
     formats = [pf.of(p) or 1, *(o["format"] for o in p.get("older") or [])]
-    return [pf.pin_for(p, f) for f in formats if f <= aerieos.reads]
+    pins = [pf.pin_for(p, f) for f in formats if f <= aerieos.reads]
+    takes = getattr(pf, "reads_pin", None)
+    return [pin for pin in pins if pin is not None and (takes is None or takes(pin, aerieos.reads))]
 
 
 def one(checkout, changed_from, since, report, kept_file=""):
@@ -889,7 +894,8 @@ def one(checkout, changed_from, since, report, kept_file=""):
             continue
         pins = pins_read(p, aerieos)
         if not pins:
-            print(f"past  {p['name']} has no pin in a pack format this AerieOS reads (up to {reads}): it lists nothing of it")
+            # None in a format it reads, or none it takes of the ones it reads.
+            print(f"past  {p['name']} has no pin this AerieOS takes (it reads up to pack format {reads}): it lists nothing of it")
             past.append(p["name"])
             continue
         for n, pin in enumerate(pins):

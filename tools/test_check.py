@@ -461,6 +461,24 @@ class Pins(unittest.TestCase):
             pin = cc.pins_read(e, types.SimpleNamespace(packformat=pf, reads=5))[0]
             self.assertEqual((pin["held"], pin["online"], pin["name"], pin.get("older")), ("installer", OLD["online"], "hexkit", None), what)
 
+    def test_a_release_says_for_itself_which_pins_it_takes(self):
+        # A release may pass over a pin in a format it reads, by its own
+        # reader's word (packformat.reads_pin): that pin is none of its, and
+        # is held to the releases that take it. One with no such word takes
+        # every pin in a format it reads, as ever.
+        e = entry("hexkit", format=6, commit="c" * 40, older=[OLD])
+
+        class Takes(Format):
+            @staticmethod
+            def reads_pin(pin, reads):
+                return not (reads >= 6 and pin["format"] < 6)
+        took = lambda pf, n: [p["format"] for p in cc.pins_read(e, types.SimpleNamespace(packformat=pf, reads=n))]  # noqa: E731
+        self.assertEqual(took(Format, 6), [6, 5])
+        self.assertEqual(took(Takes, 6), [6], "the earlier pin is passed over by a release that says so")
+        self.assertEqual(took(Takes, 5), [5], "and taken by one that reads no later format")
+        only = entry("hexkit", format=5, commit="b" * 40)
+        self.assertEqual([p["format"] for p in cc.pins_read(only, types.SimpleNamespace(packformat=Takes, reads=6))], [], "an entry with no pin it takes is passed over whole")
+
 
 class Installs(unittest.TestCase):
     """Which packs the check installs, and by whose installer (installs)."""
