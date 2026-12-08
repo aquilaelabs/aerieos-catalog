@@ -1,0 +1,20 @@
+{
+ "history": [
+  {
+   "on": "2026-12-08",
+   "moved": [
+    {
+     "what": "its image db",
+     "from": "16-alpine f2f98726820d",
+     "to": "16-alpine a0aa83bb6b60"
+    },
+    {
+     "what": "its image litellm",
+     "from": "main-stable 3c608333c550",
+     "to": "main-stable 316c6ca078b5"
+    }
+   ],
+   "after": "5df8a02324454ac68f8bed00bb8273febc069d30"
+  }
+ ]
+}
