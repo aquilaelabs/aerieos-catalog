@@ -4,10 +4,11 @@
   "3": "0.9.0-dev.6645",
   "4": "0.9.0-dev.6645",
   "5": "0.9.0-dev.6645",
-  "6": "0.9.0-dev.6940"
+  "6": "0.9.0-dev.6940",
+  "7": "0.9.0-dev.6975"
  },
  "version": 1,
- "generated": "2026-12-07T20:22:11Z",
+ "generated": "2026-12-08T14:42:24Z",
  "packs": [
   {
    "name": "jdk",
@@ -734,29 +735,42 @@
   },
   {
    "name": "claude",
+   "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "11c8c7625eef66587ae682a368849aa80ff59cdf",
+   "commit": "48eb7e2cec1f9c095bdd57964f9dbf778310089a",
    "path": "packs/agents/claude",
-   "sha256": "6011d83d6dd82950d5424d971d4d9ee3aa7c420659aea6ada1d3344f1cd3cc6d",
+   "sha256": "fc64d1efa18e2b52c183f916d3b334417e25b80473fac1ecee7a9e1f56bab03b",
    "tier": "official",
    "withdrawn": false,
-   "about": "Claude Code, run by sessions as claude",
+   "about": "Anthropic's coding agent, Claude Code, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with a Claude account, from its page or in its own terminal.",
    "platforms": [
-    "linux/*"
+    "linux/amd64",
+    "linux/arm64"
    ],
-   "format": 6,
+   "format": 7,
    "label": "Claude",
    "maker": "Anthropic",
-   "framework": "6.5",
-   "held": "installer",
-   "online": "The pinned Claude Code program installs itself and sets up its own launcher; where it fetches anything more, it is from downloads.claude.ai, held to that release's manifest.",
-   "install_rev": 4,
-   "adapter_rev": 1,
+   "framework": "7.5",
+   "held": "pinned",
    "topics": [
     "ai"
    ],
    "added": "2026-10-28",
    "older": [
+    {
+     "format": 6,
+     "framework": "6.5",
+     "commit": "11c8c7625eef66587ae682a368849aa80ff59cdf",
+     "sha256": "6011d83d6dd82950d5424d971d4d9ee3aa7c420659aea6ada1d3344f1cd3cc6d",
+     "platforms": [
+      "linux/*"
+     ],
+     "label": "Claude",
+     "held": "installer",
+     "online": "The pinned Claude Code program installs itself and sets up its own launcher; where it fetches anything more, it is from downloads.claude.ai, held to that release's manifest.",
+     "install_rev": 4,
+     "adapter_rev": 1
+    },
     {
      "format": 5,
      "framework": "5.2",
@@ -774,29 +788,42 @@
   },
   {
    "name": "codex",
+   "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
+   "commit": "48eb7e2cec1f9c095bdd57964f9dbf778310089a",
    "path": "packs/agents/codex",
-   "sha256": "54bb84ba05bada385d70f54370a9b01b1fbb4d9112c13e20a935bef4deaf5c8a",
+   "sha256": "a664aee5081a057c459813b0ca0e16ab7f565911178481e8608b394c9140b7d3",
    "tier": "official",
    "withdrawn": false,
-   "about": "Codex CLI, run by sessions as codex",
+   "about": "OpenAI's coding agent, Codex CLI, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with a ChatGPT account, from its page or in its own terminal, or runs on an OpenAI API key.",
    "platforms": [
-    "linux/*"
+    "linux/amd64",
+    "linux/arm64"
    ],
-   "format": 6,
+   "format": 7,
    "label": "ChatGPT",
    "maker": "OpenAI",
-   "framework": "6.5",
-   "held": "installer",
-   "online": "Its installer downloads the Codex CLI package for this machine from releases.openai.com or github.com/openai/codex's releases, and checks it against the sha256 GitHub states for that release.",
-   "install_rev": 3,
-   "adapter_rev": 1,
+   "framework": "7.5",
+   "held": "pinned",
    "topics": [
     "ai"
    ],
    "added": "2026-10-28",
    "older": [
+    {
+     "format": 6,
+     "framework": "6.5",
+     "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
+     "sha256": "54bb84ba05bada385d70f54370a9b01b1fbb4d9112c13e20a935bef4deaf5c8a",
+     "platforms": [
+      "linux/*"
+     ],
+     "label": "ChatGPT",
+     "held": "installer",
+     "online": "Its installer downloads the Codex CLI package for this machine from releases.openai.com or github.com/openai/codex's releases, and checks it against the sha256 GitHub states for that release.",
+     "install_rev": 3,
+     "adapter_rev": 1
+    },
     {
      "format": 5,
      "framework": "5.2",
@@ -814,28 +841,41 @@
   },
   {
    "name": "copilot",
+   "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "11c8c7625eef66587ae682a368849aa80ff59cdf",
+   "commit": "48eb7e2cec1f9c095bdd57964f9dbf778310089a",
    "path": "packs/agents/copilot",
-   "sha256": "c8d60fb7a1c3a743f87f679ae2ce5a652b50f2e07d2acb9ae4f7c6a143d34146",
+   "sha256": "749e4c4da21b42bd6c1bba3e72133f770625474977e8fe82d735d71238978eae",
    "tier": "official",
    "withdrawn": false,
-   "about": "Copilot CLI, run by sessions as copilot",
+   "about": "GitHub's coding agent, Copilot CLI, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with a GitHub account, from its page or in its own terminal.",
    "platforms": [
-    "linux/*"
+    "linux/amd64",
+    "linux/arm64"
    ],
-   "format": 6,
+   "format": 7,
    "label": "Copilot",
    "maker": "GitHub",
-   "framework": "6.5",
+   "framework": "7.5",
    "held": "pinned",
-   "install_rev": 4,
-   "adapter_rev": 1,
    "topics": [
     "ai"
    ],
    "added": "2026-10-28",
    "older": [
+    {
+     "format": 6,
+     "framework": "6.5",
+     "commit": "11c8c7625eef66587ae682a368849aa80ff59cdf",
+     "sha256": "c8d60fb7a1c3a743f87f679ae2ce5a652b50f2e07d2acb9ae4f7c6a143d34146",
+     "platforms": [
+      "linux/*"
+     ],
+     "label": "Copilot",
+     "held": "pinned",
+     "install_rev": 4,
+     "adapter_rev": 1
+    },
     {
      "format": 5,
      "framework": "5.2",
@@ -852,28 +892,41 @@
   },
   {
    "name": "grok",
+   "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "11c8c7625eef66587ae682a368849aa80ff59cdf",
+   "commit": "48eb7e2cec1f9c095bdd57964f9dbf778310089a",
    "path": "packs/agents/grok",
-   "sha256": "c43c620b1623a4f5473adc66935f97a7a2355643b646cba4a9743f6786b21772",
+   "sha256": "bbfdb8977d0ab6d74055db58c12ba5ac1bb2bd85e250877dd3b57fb9960bcf47",
    "tier": "official",
    "withdrawn": false,
-   "about": "Grok Build, run by sessions as grok",
+   "about": "xAI's coding agent, Grok Build, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with an xAI account, from its page or in its own terminal, or runs on an xAI API key.",
    "platforms": [
-    "linux/*"
+    "linux/amd64",
+    "linux/arm64"
    ],
-   "format": 6,
+   "format": 7,
    "label": "Grok",
    "maker": "xAI",
-   "framework": "6.2",
+   "framework": "7.5",
    "held": "pinned",
-   "install_rev": 4,
-   "adapter_rev": 1,
    "topics": [
     "ai"
    ],
    "added": "2026-10-28",
    "older": [
+    {
+     "format": 6,
+     "framework": "6.2",
+     "commit": "11c8c7625eef66587ae682a368849aa80ff59cdf",
+     "sha256": "c43c620b1623a4f5473adc66935f97a7a2355643b646cba4a9743f6786b21772",
+     "platforms": [
+      "linux/*"
+     ],
+     "label": "Grok",
+     "held": "pinned",
+     "install_rev": 4,
+     "adapter_rev": 1
+    },
     {
      "format": 5,
      "framework": "5.2",
@@ -890,29 +943,42 @@
   },
   {
    "name": "open",
+   "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "11c8c7625eef66587ae682a368849aa80ff59cdf",
+   "commit": "48eb7e2cec1f9c095bdd57964f9dbf778310089a",
    "path": "packs/agents/open",
-   "sha256": "5d1f16c6465c01b8096c860498950945b2fdcfb964fa41b4900ff61a8f699608",
+   "sha256": "58635ade8bbd2e36b1d55c60be670ad21e041e3e836bd02f0b1b9aff7f6aada5",
    "tier": "official",
    "withdrawn": false,
-   "about": "OpenCode, run by sessions as opencode",
+   "about": "OpenCode, as a session's agent on the models of the space's own model router: handed the briefing and held by AerieOS's guards through a plugin of AerieOS's.",
    "platforms": [
-    "linux/*"
+    "linux/amd64",
+    "linux/arm64"
    ],
-   "format": 6,
+   "format": 7,
    "label": "Any model",
    "maker": "Anomaly",
-   "framework": "6.5",
-   "held": "installer",
-   "online": "Its installer downloads the OpenCode build for this machine from github.com/anomalyco/opencode's releases, and checks it against nothing.",
-   "install_rev": 3,
-   "adapter_rev": 1,
+   "framework": "7.5",
+   "held": "pinned",
    "topics": [
     "ai"
    ],
    "added": "2026-10-28",
    "older": [
+    {
+     "format": 6,
+     "framework": "6.5",
+     "commit": "11c8c7625eef66587ae682a368849aa80ff59cdf",
+     "sha256": "5d1f16c6465c01b8096c860498950945b2fdcfb964fa41b4900ff61a8f699608",
+     "platforms": [
+      "linux/*"
+     ],
+     "label": "Any model",
+     "held": "installer",
+     "online": "Its installer downloads the OpenCode build for this machine from github.com/anomalyco/opencode's releases, and checks it against nothing.",
+     "install_rev": 3,
+     "adapter_rev": 1
+    },
     {
      "format": 5,
      "framework": "5.1",
