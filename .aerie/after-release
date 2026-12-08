@@ -2,7 +2,7 @@
 # The catalog's part of what an AerieOS release owes once it is out (aerie
 # version follow, run in AerieOS's own space): the release listed as one the
 # catalog serves (tools/aerieos-release.py, read from the release's own tree,
-# AERIEOS_TREE), committed on this branch with main merged into it, and
+# AERIE_RELEASE_TREE), committed on this branch with main merged into it, and
 # pushed for the maintainers' signing run and the merge. --check says
 # whether it is still owed: done once main lists it.
 #   .aerie/after-release TAG [--check]
@@ -23,10 +23,10 @@ if [ "$check" = --check ]; then
     fi
     exit 1
 fi
-[ -n "${AERIEOS_TREE:-}" ] || { echo "no AerieOS tree at $tag was handed over (AERIEOS_TREE)"; exit 1; }
+[ -n "${AERIE_RELEASE_TREE:-}" ] || { echo "no AerieOS tree at $tag was handed over (AERIE_RELEASE_TREE)"; exit 1; }
 if ! grep -qx "$tag" aerieos-releases; then
     git merge -q --no-edit origin/main || { git merge --abort; echo "main does not merge into $branch cleanly: merge it by hand, then follow again"; exit 1; }
-    python3 -I tools/aerieos-release.py "$tag" --aerieos "$AERIEOS_TREE"
+    python3 -I tools/aerieos-release.py "$tag" --aerieos "$AERIE_RELEASE_TREE"
     git add aerieos-releases index.json
     git commit -q -m "AerieOS $tag is listed beside the releases the catalog serves"
     aerie git push >/dev/null
