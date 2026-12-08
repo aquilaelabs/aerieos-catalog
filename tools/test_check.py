@@ -442,7 +442,10 @@ class Kept(unittest.TestCase):
         lines, read, aside = cc.kept_said({label: got}, keeper)
         self.assertEqual(lines, [])
         self.assertGreater(read, 10)
-        self.assertLessEqual(aside, 1, [k for k, v in got.items() if v])
+        # Set aside are the ones its own reader refuses on purpose: an early
+        # recipe, and a coding agent's manifest from before every agent was
+        # a whole pack (pack format 7), one in each format that had them.
+        self.assertLessEqual(aside, 3, [k for k, v in got.items() if v])
 
 
 class Pins(unittest.TestCase):
