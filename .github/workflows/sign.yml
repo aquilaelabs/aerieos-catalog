@@ -6,6 +6,9 @@
 # half main carries (catalog.pub), and index.json and index.sig are
 # committed to the branch that was signed. main is never written here: a
 # maintainer merges the branch once it is signed.
+# The signed commit is then
+# answered for as main's required check whose, by the run's last job, since
+# a commit a workflow's token pushed starts no run of whose.yml.
 #
 # What is handed the key is main's, never the branch's. Run from main, with
 # `branch` naming the branch to sign, the workflow itself and every program
@@ -163,6 +166,8 @@ jobs:
     environment: sign
     permissions:
       contents: write
+    outputs:
+      signed: ${{ steps.commit.outputs.signed }}
     steps:
       # main's copy of the programs that sign, and the library they need,
       # before anything of the branch is here and before this job holds
@@ -222,6 +227,7 @@ jobs:
           # The secret is the key main names, or nothing is kept.
           CATALOG_ROOT="${PWD}/branch" "${python}" -I held/tools/catalog-sign.py verify held/catalog.pub
       - name: Commit the stamped index and its signature to the branch
+        id: commit
         env:
           BRANCH: ${{ needs.check.outputs.branch }}
         working-directory: branch
@@ -229,6 +235,7 @@ jobs:
           set -euo pipefail
           if git diff --quiet -- index.json index.sig; then
             echo "index.sig is already this index's signature"
+            echo "signed=$(git rev-parse HEAD)" >> "${GITHUB_OUTPUT}"
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -236,3 +243,56 @@ jobs:
           git add index.json index.sig
           git commit -m "The index stamped and signed by the maintainers' key (the sign workflow, run ${GITHUB_RUN_ID})"
           git push origin "HEAD:${BRANCH}"
+          echo "signed=$(git rev-parse HEAD)" >> "${GITHUB_OUTPUT}"
+  # The commit this run pushed starts no run of the whose workflow: a push
+  # made with a workflow's own token starts none, so main's required check
+  # whose would wait on the signed commit for good. This job answers for
+  # that commit instead, the way whose.yml does: main's copy of the tools,
+  # the signed commit read as data, what it changed read against main, in a
+  # job that holds no secret and may write a commit's status and nothing
+  # else. The status it sets is named whose, on the signed commit alone,
+  # and only once the check has passed.
+  whose:
+    needs: sign
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, pinned by commit
+        with:
+          ref: main
+          path: held
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, pinned by commit
+        with:
+          ref: ${{ needs.sign.outputs.signed }}
+          path: branch
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Whose each changed entry is on the signed commit, by the rules main holds
+        env:
+          SIGNED: ${{ needs.sign.outputs.signed }}
+        run: |
+          set -euo pipefail
+          got="$(git -C branch rev-parse HEAD)"
+          if [ "${got}" != "${SIGNED}" ]; then
+            echo "the checkout holds ${got}, not the signed commit ${SIGNED}: nothing is passed"
+            exit 1
+          fi
+          base="$(git -C held rev-parse HEAD)"
+          if ! git -C branch cat-file -e "${base}^{commit}" 2>/dev/null; then
+            echo "the branch's checkout does not hold main at ${base}: nothing says what it changed, so nothing is passed"
+            exit 1
+          fi
+          CATALOG_ROOT="${PWD}/branch" python3 -I held/tools/catalog-check.py --whose-from "${base}"
+      - name: Say so on the signed commit, as the required check whose
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIGNED: ${{ needs.sign.outputs.signed }}
+        run: |
+          set -euo pipefail
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/statuses/${SIGNED}" \
+            -f state=success -f context=whose \
+            -f description="whose each entry is, checked by the sign workflow" \
+            -f target_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"

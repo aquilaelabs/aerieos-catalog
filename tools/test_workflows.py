@@ -117,7 +117,7 @@ class Every(unittest.TestCase):
                 self.assertNotIn("${{", script, f"{name}: {script[:200]}")
         self.assertGreaterEqual(sum(len(scripts(n)) for n in NAMES), 12)
 
-    def test_a_token_that_can_write_is_given_to_four_jobs_and_no_other(self):
+    def test_a_token_that_can_write_is_given_to_five_jobs_and_no_other(self):
         writers = {}
         for name in NAMES:
             # Every workflow starts from read alone.
@@ -125,7 +125,14 @@ class Every(unittest.TestCase):
             for job, body in jobs(name).items():
                 if re.search(r":\s*write\b", body):
                     writers[f"{name}:{job}"] = body
-        self.assertEqual(sorted(writers), ["fresh.yml:fresh", "moves.yml:remember", "pins.yml:propose", "sign.yml:sign"])
+        self.assertEqual(sorted(writers), ["fresh.yml:fresh", "moves.yml:remember", "pins.yml:propose", "sign.yml:sign", "sign.yml:whose"])
+        # The fifth writes a commit's status and nothing else: no contents,
+        # no secret, no environment, and it keeps no token in a checkout.
+        w = writers["sign.yml:whose"]
+        self.assertRegex(w, r"permissions:\n\s+contents: read\n\s+statuses: write\n")
+        self.assertEqual(len(re.findall(r":\s*write\b", w)), 1)
+        self.assertNotRegex(w, r"secrets\.|environment:")
+        self.assertEqual(w.count("persist-credentials: false"), w.count("actions/checkout@"))
         # Neither runs a program from a pull request, a branch or the
         # network: pins' proposer runs git and gh alone...
         self.assertNotRegex(writers["pins.yml:propose"], r"\b(python3?|pip|npm|uv|bash|sh) ")
@@ -273,6 +280,20 @@ class MovedPins(unittest.TestCase):
 
 
 class Sign(unittest.TestCase):
+    def test_the_signed_commit_is_answered_for_as_whose(self):
+        # The push of the signed index starts no whose run, so the run
+        # answers for that commit itself: after the signer, by main's tools
+        # against main, and the status is set only on the commit it read.
+        j = jobs("sign.yml")["whose"]
+        self.assertRegex(j, r"needs: sign\n")
+        self.assertIn('python3 -I held/tools/catalog-check.py --whose-from "${base}"', j)
+        self.assertIn("ref: ${{ needs.sign.outputs.signed }}", j)
+        self.assertIn('if [ "${got}" != "${SIGNED}" ]; then', j)
+        self.assertIn('"repos/${GITHUB_REPOSITORY}/statuses/${SIGNED}"', j)
+        self.assertIn("-f state=success -f context=whose", j)
+        self.assertLess(j.index("catalog-check.py --whose-from"), j.index("statuses/${SIGNED}"))
+        self.assertEqual(code("sign.yml").count('echo "signed=$(git rev-parse HEAD)"'), 2)
+
     def test_the_signing_run_holds_every_pin(self):
         ran = [ln for ln in code("sign.yml").splitlines() if "catalog-check.py" in ln and "grep" not in ln]
         self.assertTrue(ran, "the sign workflow runs the check")
@@ -297,7 +318,7 @@ class Sign(unittest.TestCase):
 
     def test_the_job_that_signs_runs_no_third_partys_code(self):
         j = jobs("sign.yml")
-        self.assertEqual(sorted(j), ["check", "installs", "sign"])
+        self.assertEqual(sorted(j), ["check", "installs", "sign", "whose"])
         # The installs are a job of their own, which the signer waits for
         # and takes nothing from but that it ended well.
         self.assertIn("--installs-only", j["installs"])

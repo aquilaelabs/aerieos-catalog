@@ -99,9 +99,13 @@ pull request of its own to `main`, before an index is signed with it.
    or a tag, and install what a third party moved; approve the environment
    `sign` when it asks; it commits the stamped `index.json` and `index.sig`
    to the branch.
-8. That commit starts no workflow, since the workflow's own token pushed
-   it. Close the pull request and reopen it, and the three checks run on
-   the signed commit.
+8. That commit starts no run of `whose`, since the workflow's own token
+   pushed it, so the sign workflow answers for it: its last job reads the
+   signed commit with `main`'s tools, as `whose` does, and sets the status
+   `whose` on that commit when it passes. `index` and `installs` run on it
+   by themselves. Where the ruleset names the app a required check must
+   come from, `whose` is left to any source or to GitHub Actions, which
+   both the workflow's run and this status are.
 9. Merge it, with a merge commit.
 10. The check on `main` reads every entry and the signature. Green, the
     catalog serves the release.
