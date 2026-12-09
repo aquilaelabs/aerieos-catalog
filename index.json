@@ -8,7 +8,7 @@
   "7": "0.9.0-dev.6975"
  },
  "version": 1,
- "generated": "2026-12-09T04:17:50Z",
+ "generated": "2026-12-09T19:05:15Z",
  "packs": [
   {
    "name": "jdk",
@@ -234,9 +234,9 @@
   {
    "name": "go",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
+   "commit": "432a0205233aba0fa950645c6b963501de88b4ec",
    "path": "packs/official/go",
-   "sha256": "610a41b76c1be46c70e391120a82be0861d195d0311fc786987dbba592e2e27c",
+   "sha256": "9e44ffd2635a64174792514d7b9864f8432d1221f47a38842b6be0ee83a94662",
    "tier": "official",
    "withdrawn": false,
    "about": "Go, which cross-compiles to Windows, macOS, Linux and ARM with nothing else to install.",
@@ -251,7 +251,7 @@
    "maker": "Google",
    "framework": "5.5",
    "held": "pinned",
-   "shipped_rev": 2,
+   "shipped_rev": 3,
    "topics": [
     "languages"
    ],
@@ -260,9 +260,9 @@
   {
    "name": "dotnet",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "f0b5009e8fa17657daf45f62503e96ed3c6d26c0",
+   "commit": "432a0205233aba0fa950645c6b963501de88b4ec",
    "path": "packs/official/dotnet",
-   "sha256": "3630e76f5057b6a4af9a38e9b80ab81bed79391cbc19500c3bed0647334cd0b0",
+   "sha256": "8ce112c47905bcec47f7abf98ce1c5fd23239be9b9c8663d16f2815ca5d04b56",
    "tier": "official",
    "withdrawn": false,
    "about": "The .NET SDK plus the maui-android workload: Android apps from C#.",
@@ -275,7 +275,7 @@
    "framework": "5.1",
    "held": "installer",
    "online": "dotnet downloads the maui-android workload from api.nuget.org",
-   "shipped_rev": 3,
+   "shipped_rev": 4,
    "topics": [
     "languages",
     "mobile"
@@ -285,9 +285,9 @@
   {
    "name": "node",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "11c8c7625eef66587ae682a368849aa80ff59cdf",
+   "commit": "432a0205233aba0fa950645c6b963501de88b4ec",
    "path": "packs/official/node",
-   "sha256": "ff9cdb0f43537d943e57eab679199c91744aeb0d73fe525803362cc977546bb6",
+   "sha256": "57ab91f46dda25c6bf3d44c90b2b0916ab650cda8fda2c05ffcd02923df5d3a9",
    "tier": "official",
    "withdrawn": false,
    "about": "Node.js and npm, for a project built with npm and for anything that drives a browser with Playwright.",
@@ -301,7 +301,7 @@
    "maker": "OpenJS Foundation",
    "framework": "5.5",
    "held": "pinned",
-   "shipped_rev": 3,
+   "shipped_rev": 4,
    "topics": [
     "languages",
     "web"
@@ -383,9 +383,9 @@
   {
    "name": "kubernetes",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "11c8c7625eef66587ae682a368849aa80ff59cdf",
+   "commit": "432a0205233aba0fa950645c6b963501de88b4ec",
    "path": "packs/official/kubernetes",
-   "sha256": "b25e05bcbae4795e0a504bf527888a2b7465f3939f9cfc016d69313011d24387",
+   "sha256": "5cb6e757f385a6d57bcc607be55f83be91fb77aa90d5d0fc9005c35a08b3e964",
    "tier": "official",
    "withdrawn": false,
    "about": "kubectl and Helm, to reach a Kubernetes cluster and install a chart on it, and kind, a throwaway cluster in Docker where the node's Docker is yours.",
@@ -398,7 +398,7 @@
    "maker": "AerieOS",
    "framework": "5.1",
    "held": "pinned",
-   "shipped_rev": 2,
+   "shipped_rev": 3,
    "topics": [
     "devtools"
    ],
@@ -431,9 +431,9 @@
   {
    "name": "audio",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "11c8c7625eef66587ae682a368849aa80ff59cdf",
+   "commit": "432a0205233aba0fa950645c6b963501de88b4ec",
    "path": "packs/official/audio",
-   "sha256": "fd2f55b372f17473d30b8d529987229fe88498362e3c2a219140601013f3bc22",
+   "sha256": "2597172646c9338d335be8d7d00a6152dec1b41db12493ae6325e5572ba5077c",
    "tier": "official",
    "withdrawn": false,
    "about": "What aerie tool sound say and hear run: piper turns text into speech, and whisper turns a recording back into text with its times. About 800 MB.",
@@ -445,7 +445,7 @@
    "maker": "AerieOS",
    "framework": "5.1",
    "held": "pinned",
-   "shipped_rev": 4,
+   "shipped_rev": 5,
    "topics": [
     "media",
     "ai"
@@ -455,9 +455,9 @@
   {
    "name": "pytorch",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "11c8c7625eef66587ae682a368849aa80ff59cdf",
+   "commit": "432a0205233aba0fa950645c6b963501de88b4ec",
    "path": "packs/official/pytorch",
-   "sha256": "02d84942f67bff891b825995ff6a58ff1fc505de61034a3abc72dac63aaf264f",
+   "sha256": "03d80bf5d619bf5a6f9fbd0e129d3d53c5d5d4ddd8ccc96ace4ed16c87a6f2f9",
    "tier": "official",
    "withdrawn": false,
    "about": "PyTorch with CUDA, numpy and ONNX, run as python-ml, for training or running a model on the node's NVIDIA card (driver 580 or newer); without a card it runs on the CPU. About 6 GB.",
@@ -469,7 +469,7 @@
    "maker": "AerieOS",
    "framework": "5.1",
    "held": "pinned",
-   "shipped_rev": 4,
+   "shipped_rev": 5,
    "topics": [
     "ai"
    ],
@@ -501,9 +501,9 @@
   {
    "name": "diagrams",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "11c8c7625eef66587ae682a368849aa80ff59cdf",
+   "commit": "432a0205233aba0fa950645c6b963501de88b4ec",
    "path": "packs/official/diagrams",
-   "sha256": "f2461e893c66c0010de72300a9d75e552f89610f84b1e21dc57606921622b954",
+   "sha256": "fef770d199ffacf881b7637b8a5e27db319c4400bf8d72868042d399ed53a664",
    "tier": "official",
    "withdrawn": false,
    "about": "What aerie tool diagrams runs: PlantUML and Mermaid, diagrams drawn from text. Needs jdk and playwright beside it.",
@@ -515,7 +515,7 @@
    "maker": "AerieOS",
    "framework": "5.5",
    "held": "pinned",
-   "shipped_rev": 4,
+   "shipped_rev": 5,
    "topics": [
     "documents"
    ],
@@ -524,9 +524,9 @@
   {
    "name": "documents",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "11c8c7625eef66587ae682a368849aa80ff59cdf",
+   "commit": "432a0205233aba0fa950645c6b963501de88b4ec",
    "path": "packs/official/documents",
-   "sha256": "c7dba29a311ab146943a7654f8b1a5e02829cdb620c4088a1eabe741b1ad74ac",
+   "sha256": "37e50b26ec5c7a015cad645e2a27ca99ecb20a5defc13b5d4a40d14081711098",
    "tier": "official",
    "withdrawn": false,
    "about": "What aerie tool docs runs: reads a PDF, Word document, slide deck or spreadsheet as Markdown, draws a PDF's pages as pictures, and converts with pandoc. Also lets Claude Code read PDFs. About 650 MB.",
@@ -538,7 +538,7 @@
    "maker": "AerieOS",
    "framework": "5.1",
    "held": "pinned",
-   "shipped_rev": 4,
+   "shipped_rev": 5,
    "topics": [
     "documents"
    ],
@@ -570,9 +570,9 @@
   {
    "name": "ftp",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
+   "commit": "432a0205233aba0fa950645c6b963501de88b4ec",
    "path": "packs/official/ftp",
-   "sha256": "ba8be93d5fd7c515cef89e47f8163ca78c14f2e27a5fdc659efe22f517794477",
+   "sha256": "5f3107ed3442b16daeb68fbefe35318e4a74eedb1fc5395f974518fe9c830db6",
    "tier": "official",
    "withdrawn": false,
    "about": "The server behind a project's File access setting: FTPS on the project's node, where people sign in with their own AerieOS name and password. About 60 MB.",
@@ -584,7 +584,7 @@
    "maker": "AerieOS",
    "framework": "5.1",
    "held": "pinned",
-   "shipped_rev": 3,
+   "shipped_rev": 4,
    "topics": [
     "files",
     "network"
@@ -790,9 +790,9 @@
    "name": "codex",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "48eb7e2cec1f9c095bdd57964f9dbf778310089a",
+   "commit": "432a0205233aba0fa950645c6b963501de88b4ec",
    "path": "packs/agents/codex",
-   "sha256": "a664aee5081a057c459813b0ca0e16ab7f565911178481e8608b394c9140b7d3",
+   "sha256": "5535b8b1405c2c78d6bb865c7bdff5e262e42d6a905e0f5f1a5a1989e0912087",
    "tier": "official",
    "withdrawn": false,
    "about": "OpenAI's coding agent, Codex CLI, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with a ChatGPT account, from its page or in its own terminal, or runs on an OpenAI API key.",
@@ -843,9 +843,9 @@
    "name": "copilot",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "48eb7e2cec1f9c095bdd57964f9dbf778310089a",
+   "commit": "432a0205233aba0fa950645c6b963501de88b4ec",
    "path": "packs/agents/copilot",
-   "sha256": "749e4c4da21b42bd6c1bba3e72133f770625474977e8fe82d735d71238978eae",
+   "sha256": "3616062ca57d8d3bbbdecb9f88c6733e55fcb9561650aba0744f779ac762aca6",
    "tier": "official",
    "withdrawn": false,
    "about": "GitHub's coding agent, Copilot CLI, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with a GitHub account, from its page or in its own terminal.",
@@ -945,9 +945,9 @@
    "name": "open",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "48eb7e2cec1f9c095bdd57964f9dbf778310089a",
+   "commit": "432a0205233aba0fa950645c6b963501de88b4ec",
    "path": "packs/agents/open",
-   "sha256": "58635ade8bbd2e36b1d55c60be670ad21e041e3e836bd02f0b1b9aff7f6aada5",
+   "sha256": "92dd35cfa2913b2598d597527476df6643c43d7868e0a8dfb159d795f8897fb4",
    "tier": "official",
    "withdrawn": false,
    "about": "OpenCode, as a session's agent on the models of the space's own model router: handed the briefing and held by AerieOS's guards through a plugin of AerieOS's.",
@@ -998,9 +998,9 @@
    "name": "model-router",
    "kind": "service",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
+   "commit": "432a0205233aba0fa950645c6b963501de88b4ec",
    "path": "packs/services/model-router",
-   "sha256": "e9fa3e782fcdd7e2d7de610a51f8478687bd4189016ccab41bf3b203081b7666",
+   "sha256": "8bc570f175d4069ad1cee597b46cbc7d8b98d67157641f41f0b538c43ae3f397",
    "tier": "official",
    "withdrawn": false,
    "about": "LiteLLM on this node holding your provider keys, Ollama beside it where you turn it on, offered to the spaces you allow: each is handed its address and a key of its own at a session's start, so its spend is its own. What Start's Any model runs through.",
@@ -1120,9 +1120,9 @@
    "name": "gemini",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "11c8c7625eef66587ae682a368849aa80ff59cdf",
+   "commit": "432a0205233aba0fa950645c6b963501de88b4ec",
    "path": "packs/aerie/gemini",
-   "sha256": "268e3adb317a1a57e8c3fa6eebb3d13054ea06d578644a177c5f7656d80b8477",
+   "sha256": "57c75b36600e2cf7c4547694e837ae5adb955df052bf9ac85f01c81c53061669",
    "tier": "aerie",
    "withdrawn": false,
    "about": "Google's coding agent, Antigravity CLI (agy), as a session's agent beside the ones AerieOS ships: handed the briefing and held by the same guards through its own hooks. It signs in with a Google account, from its page or in its own terminal, or runs on a Gemini API key.",
