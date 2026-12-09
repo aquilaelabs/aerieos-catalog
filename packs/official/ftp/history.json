@@ -1,0 +1,15 @@
+{
+ "history": [
+  {
+   "on": "2026-12-09",
+   "moved": [
+    {
+     "what": "dl/python.tar.gz for linux/amd64",
+     "from": "20261201 9c494efad422",
+     "to": "20261208 540c68952688"
+    }
+   ],
+   "after": "5df8a02324454ac68f8bed00bb8273febc069d30"
+  }
+ ]
+}
