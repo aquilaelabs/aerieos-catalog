@@ -1,6 +1,17 @@
 {
  "history": [
   {
+   "on": "2026-12-10",
+   "moved": [
+    {
+     "what": "dl/ruff.tar.gz for linux/amd64",
+     "from": "0.17.6 94b33791f48c",
+     "to": "0.17.7 1dedddb9cf7c"
+    }
+   ],
+   "after": "11c8c7625eef66587ae682a368849aa80ff59cdf"
+  },
+  {
    "on": "2026-12-07",
    "moved": [
     {

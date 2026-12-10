@@ -1,6 +1,18 @@
 {
  "history": [
   {
+   "on": "2026-12-10",
+   "version": "v1.2026.10",
+   "moved": [
+    {
+     "what": "its npm lock (dl/npm)",
+     "from": "192 file(s)",
+     "to": "192 file(s)"
+    }
+   ],
+   "after": "432a0205233aba0fa950645c6b963501de88b4ec"
+  },
+  {
    "on": "2026-12-09",
    "version": "v1.2026.10",
    "moved": [

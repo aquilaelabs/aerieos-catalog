@@ -1,6 +1,17 @@
 {
  "history": [
   {
+   "on": "2026-12-10",
+   "moved": [
+    {
+     "what": "its image litellm",
+     "from": "main-stable fa0193a7d76e",
+     "to": "main-stable e66ca4822ce3"
+    }
+   ],
+   "after": "432a0205233aba0fa950645c6b963501de88b4ec"
+  },
+  {
    "on": "2026-12-09",
    "moved": [
     {

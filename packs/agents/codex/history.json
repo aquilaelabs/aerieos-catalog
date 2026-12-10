@@ -1,6 +1,26 @@
 {
  "history": [
   {
+   "on": "2026-12-10",
+   "version": "0.176.0",
+   "was": "0.175.0",
+   "moved": [
+    {
+     "what": "dl/codex.tar.gz for linux/amd64",
+     "from": "0.175.0 b9ee41b79c26",
+     "to": "0.176.0 e8f305734e43"
+    },
+    {
+     "what": "dl/codex.tar.gz for linux/arm64",
+     "from": "0.175.0 6eae104bf6fe",
+     "to": "0.176.0 82936ea0fba9"
+    }
+   ],
+   "notes": "## New Features\n\n- Approval requests now go directly to you by default. Automatic review remains available through `approvals_reviewer`. (#66480)\n- Search archived chats from the Agents overview, browse their history, and press `R` to restore them. (#65659, #66184, #66360)\n- Paste multiple image files at once and view images in the transcript pager. (#66122, #66189)\n- With `config_tools` enabled, edit and approve proposed reasoning effort and subagent limits for the current session or save them as defaults. (#65897, #65907, #65909, #66127)\n- Compatible terminals can reopen saved local Codex conversations when restoring a pane. (#66383)\n- `codex exec --json` now reports message phases and subagent creation events. (#65606, #66223)\n\n## Bug Fixes\n\n- Switching between threads no longer drops parts of streaming replies or sends pending input to the wrong conversation. (#65646, #66239, #66510)\n- Cloud sessions recover completed replies and queued input after reconnecting. (#66115)\n- Legacy MCP servers can connect again when they reject discovery requests over HTTP or stdio. (#65734, #65753, #65754, #65755)\n- `codex exec review` exits with an error instead of hanging when Git cannot resolve the review target. (#66137)\n- Windows plugin installations now handle deeply nested repository paths. (#65786)\n- TypeScript SDK consumers no longer need to install the MCP SDK separately to resolve type declarations. (#66263)\n\n## Documentation\n\n- Updated the TypeScript SDK guide with build and watch workflows and instructions for running samples on Node.js 24. (#66071)\n\n## Chores\n\n- Reduced unnecessary terminal redraws and syntax highlighting when previewing large patches. (#66060, #66061)\n- Improved startup performance by loading configured plugins concurrently and skipping redundant skill discovery. (#66256, #66483)\n\n## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.175.0...rust-v0.176.0\n\n- #65592 Extract model lookup and reasoning effort validation into protocol @jc-oai\n- #65596 Parse each app-server stdio message only once @dkovalenko-oai\n- #65597 Preserve JSON Schema constraints in Code Mode signatures @joeyp-openai\n- #65599 Refresh skill lists when effective plugins change @etraut-openai\n- #65600 Preserve integer precision in MCP elicitation forms @etraut-openai\n- #65601 Reduce oversized legacy notify payloads on Windows @etraut-openai\n- #65604 Fail early when codex exec needs OpenAI credentials @etraut-openai\n- #65606 Preserve agent message phases in `codex exec --json` @etraut-openai\n- #65607 Honor workspace permissions for TUI pull request lookups @etraut-openai\n- #65608 Add outbound MCP request hooks for extension servers @zeno-oai\n- #65609 Enforce `allow_local` when initializing Codex sessions @willwang-openai\n- #65610 Recover from route count mismatches in Guardian v3 housekeeping @felixxia-oai\n- #65630 Retain Guardian housekeeper history as complete batches @felixxia-oai\n- #65644 Match Guardian v3 evidence routes by source ID @felixxia-oai\n- #65646 Keep live replies streaming when switching threads in the TUI @bc-openai\n- #65650 Reject `--output-schema` in `codex exec review` @etraut-openai\n- #65651 Hide plugin and connector install tools in `codex exec` @etraut-openai\n- #65659 Find and restore archived tasks in Agent Center @bc-openai\n- #65662 Use a single query for thread history search candidates @jimmyl-oai\n- #65665 Release unused startup sessions after switching tasks @bc-openai\n- #65667 Preview the first typed character during TUI paste detection @bc-openai\n- #65679 Report remote environment outages to the model @richardopenai\n- #65680 Add names-only hints for deferred tool namespaces @aibrahim-oai\n- #65686 Remove the fixed delay after terminal stdin writes @richardopenai\n- #65688 Reuse authenticated connections for busy exec-server resumes @richardopenai\n- #65695 Add terminal retirement for remote environment connections @usmanm-oai",
+   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0",
+   "after": "432a0205233aba0fa950645c6b963501de88b4ec"
+  },
+  {
    "on": "2026-12-09",
    "version": "0.175.0",
    "was": "0.174.0",
