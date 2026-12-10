@@ -1,6 +1,46 @@
 {
  "history": [
   {
+   "on": "2026-12-09",
+   "version": "2.5.0",
+   "was": "2.4.6",
+   "moved": [
+    {
+     "what": "dl/opencode.tar.gz for linux/amd64",
+     "from": "2.4.6 fea03236fe82",
+     "to": "2.5.0 2f98ccdfaeb2"
+    },
+    {
+     "what": "dl/opencode-baseline.tar.gz for linux/amd64",
+     "from": "2.4.6 fea03236fe82",
+     "to": "2.5.0 2f98ccdfaeb2"
+    },
+    {
+     "what": "dl/opencode.tar.gz for linux/arm64",
+     "from": "2.4.6 80cc40d5e38b",
+     "to": "2.5.0 23ca0076a63c"
+    },
+    {
+     "what": "dl/opencode-musl.tar.gz for linux-musl/amd64",
+     "from": "2.4.6 3261f89b9e0a",
+     "to": "2.5.0 0040672eb894"
+    },
+    {
+     "what": "dl/opencode-baseline-musl.tar.gz for linux-musl/amd64",
+     "from": "2.4.6 3261f89b9e0a",
+     "to": "2.5.0 0040672eb894"
+    },
+    {
+     "what": "dl/opencode-musl.tar.gz for linux-musl/arm64",
+     "from": "2.4.6 24f69fdbc9ec",
+     "to": "2.5.0 9c45bca60def"
+    }
+   ],
+   "notes": "### Highlights\n\n- **One connection per remote MCP server**: Remote MCP servers now share one connection across all your open directories instead of opening one per directory, which with many directories open added up to hundreds of connections. Set `pool: false` on a server to opt out. ([#68977](https://github.com/anomalyco/opencode/pull/68977))\n- **Copilot Auto tiers**: Copilot Auto adds Efficiency, Balance and Intelligence variants, and models load for `COPILOT_GITHUB_TOKEN` connections. ([#63093](https://github.com/anomalyco/opencode/pull/63093), [#69152](https://github.com/anomalyco/opencode/pull/69152))\n- **Home search across the server**: Desktop Home search finds sessions by title across the whole server, not only the recent ones. ([#68892](https://github.com/anomalyco/opencode/pull/68892), [#69099](https://github.com/anomalyco/opencode/pull/69099))\n\n### Upgrade notes\n\n- **`plugin.use` policy is stricter.** It now checks what npm actually installs, so a Git or URL plugin needs an allow rule for its exact source (`github:acme/plugin`, `git+https://…`): wildcards such as `allow acme-*` no longer match Git or URL sources, and under `deny *` they're blocked. Aliases are checked as the real package (`x@npm:pkg` as `pkg`), and a spec npm can't parse is blocked whenever any `plugin.use` deny exists. ([#69172](https://github.com/anomalyco/opencode/pull/69172))\n\n### Core\n\n#### Improvements\n\n- Add Copilot Auto tier variants and stop advertising PDF input for Gemini on Copilot chat completions. ([#63093](https://github.com/anomalyco/opencode/pull/63093), [#69148](https://github.com/anomalyco/opencode/pull/69148))\n- Pool remote MCP servers that use the 2026-07-28 protocol across directories with the same config. Set `pool: false` on a server to keep one connection per directory. ([#68977](https://github.com/anomalyco/opencode/pull/68977))\n- Match non-ASCII words in Code Mode tool search, honor `redirect: \"manual\"` and `\"error\"` in Code Mode `fetch`, and shorten the `execute` description to fit under 2048 characters. ([#69020](https://github.com/anomalyco/opencode/pull/69020), [#69042](https://github.com/anomalyco/opencode/pull/69042), [#69169](https://github.com/anomalyco/opencode/pull/69169))\n\n#### Bug fixes\n\n- Load the Copilot model list for `COPILOT_GITHUB_TOKEN` connections. ([#69152](https://github.com/anomalyco/opencode/pull/69152))\n- Resolve managed config from the machine instead of the launch environment: Windows `ProgramData` on the system drive, and the macOS account name from the OS. ([#69132](https://github.com/anomalyco/opencode/pull/69132), [#69173](https://github.com/anomalyco/opencode/pull/69173))\n- Check `plugin.use` policy against what npm actually installs, including aliases, `..` paths and Git sources. ([#69172](https://github.com/anomalyco/opencode/pull/69172))\n- Start forks and reverts from the instruction state at their boundary, so a revert keeps its prompt cache. ([#69000](https://github.com/anomalyco/opencode/pull/69000))\n- Drop `temperature`, `top_p` and `top_k` for models that reject them, sign Bedrock requests with the provider's region, and send empty assistant content on Workers AI tool calls. ([#69016](https://github.com/anomalyco/opencode/pull/69016), [#69242](https://github.com/anomalyco/opencode/pull/69242), [#69017](https://github.com/anomalyco/opencode/pull/69017))\n- Treat Copilot's `user_request_timeout` as a request that is too large, so compaction shrinks it instead of retrying. ([#69149](https://github.com/anomalyco/opencode/pull/69149))\n- Report failed, cancelled and expired video jobs as clear failures, and read Google's `queued`, `idle`, `requires_action` and `budget_exceeded` video statuses. ([#69276](https://github.com/anomalyco/opencode/pull/69276), [#69300](https://github.com/anomalyco/opencode/pull/69300))\n\n### TUI\n\n#### Improvements",
+   "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.0",
+   "after": "48eb7e2cec1f9c095bdd57964f9dbf778310089a"
+  },
+  {
    "on": "2026-12-07",
    "version": "2.4.5",
    "was": "1.19.6",

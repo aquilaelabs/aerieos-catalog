@@ -1,6 +1,17 @@
 {
  "history": [
   {
+   "on": "2026-12-09",
+   "moved": [
+    {
+     "what": "its download",
+     "from": "v1.37.3",
+     "to": "v1.37.4"
+    }
+   ],
+   "after": "11c8c7625eef66587ae682a368849aa80ff59cdf"
+  },
+  {
    "on": "2026-12-07",
    "moved": [
     {

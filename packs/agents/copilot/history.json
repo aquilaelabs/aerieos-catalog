@@ -1,6 +1,26 @@
 {
  "history": [
   {
+   "on": "2026-12-09",
+   "version": "1.0.124",
+   "was": "1.0.122",
+   "moved": [
+    {
+     "what": "dl/copilot.tar.gz for linux/amd64",
+     "from": "1.0.122 c9ec5266742f",
+     "to": "1.0.124 144d5c25764c"
+    },
+    {
+     "what": "dl/copilot.tar.gz for linux/arm64",
+     "from": "1.0.122 64cd036c115c",
+     "to": "1.0.124 907e281424fe"
+    }
+   ],
+   "notes": "2026-12-09\n\n- Use voice dictation to answer free-text prompts when Copilot asks a question or requests more information.\n- Set `voice.language` to tell voice dictation which language to expect instead of relying on automatic detection.\n- Set sandbox filesystem rules separately for Windows, Linux, and macOS using `sandbox.userPolicy.filesystem.platforms` in your CLI settings.\n- Set `oauthScopes` for remote MCP servers without specifying an `oauthClientId`.\n- Computer Use is available on Linux. It turns on the desktop's accessibility setting and leaves it on, starts apps on XWayland under Wayland, and as root starts Chromium browsers without their sandbox\n- Choose a Copilot Fusion tier when launching the CLI in ACP mode with `--fusion-tier` or `--auto-tier`.\n- Keep chat input available when an approved project extension recovers without changes, instead of asking for approval again.\n- Warn when the selected model does not support the reasoning effort in settings.json, and show what the CLI uses instead.\n- A long-running session with enterprise managed settings no longer rejects the next prompt with \"Managed settings could not be confirmed.\" after a routine hourly policy refresh.\n- On Windows, plugin marketplace updates fail faster when a locked cache can't be replaced, without downloading a replacement they can't install.\n- The `/model plan` picker shows the Enter shortcut when you can select Copilot Fusion, even if your saved Fusion tier is unavailable.\n- Fix search progress labels and /share exports that could name a folder Copilot did not search.\n- Show interleaved reasoning and commentary in the correct order in the live timeline, matching what you see after resuming the session.\n- The CLI transcript no longer shows finished background commands as still running once their exit status is reported, even after you resume a session.\n- `/chronicle reindex` no longer skips an entire session when a crash cut the last record of its transcript inside a multibyte character.\n- The collapsed Search summary counts only matching lines, not surrounding context or separators.\n- Copilot is less likely to guess what's in an image it couldn't read or process.\n- /resume no longer lists an unnamed session you closed without sending a message because it was started with --allow-url or --allow-all-urls, or logged a startup warning.\n- On Windows, Assisted Permissions avoids unnecessary approval prompts for eligible read-only commands when using Microsoft Store PowerShell or when PATH has an unused drive-relative entry.\n- Actions approved by Assisted Permissions run in background CLI sessions without waiting for you to switch back.\n- When you return to your session after previewing another in the Sessions sidebar, prompts no longer wait for the other session's MCP servers to reload.\n- Avoid repeating temporary warnings within a session, such as skill budget warnings when skills reload\n- When an agent is working, `/mcp auth` shows which server's sign-in is paused and when to retry instead of spinning indefinitely.\n- Resuming a session no longer shows a stale `/chronicle reindex` progress banner.\n- Copilot CLI starts in interactive and prompt modes even when it can't read your settings.json, leaving the file unchanged.\n- Preserve captured output such as grids and dot rows in pytest reports instead of mistaking it for test progress.\n- Preserve Yarn 4 workspace listings when Copilot chains `yarn workspaces list` and `yarn install` with `&&` in either order.\n- Subcommands such as `copilot version` and `copilot plugin list` no longer log a false \"Failed to inspect settings.json for unknown keys\" warning when settings.json has no unknown keys\n- Keep the selected /search match in view when navigating right after expanding a timeline row.\n- Preserve the next shell command you type when Copilot CLI exits because of an unknown option or argument, a missing option value, or a value that is not one of an option's choices.",
+   "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.124",
+   "after": "48eb7e2cec1f9c095bdd57964f9dbf778310089a"
+  },
+  {
    "on": "2026-12-07",
    "version": "1.0.122",
    "was": "1.0.121",

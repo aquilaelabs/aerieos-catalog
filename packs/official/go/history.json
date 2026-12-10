@@ -1,0 +1,18 @@
+{
+ "history": [
+  {
+   "on": "2026-12-09",
+   "version": "go1.27.5",
+   "was": "go1.27.4",
+   "moved": [
+    {
+     "what": "its download",
+     "from": "go1.27.4",
+     "to": "go1.27.5"
+    }
+   ],
+   "url": "https://go.dev/doc/devel/release#go1.27.5",
+   "after": "5df8a02324454ac68f8bed00bb8273febc069d30"
+  }
+ ]
+}
