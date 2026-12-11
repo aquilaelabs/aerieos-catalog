@@ -9,6 +9,7 @@ the reference, one subject each.
   [Submitting to the catalog](https://github.com/aquilaelabs/aerieos/blob/main/docs/submitting.md)
 - [An entry](entries.md): each field of an index entry
 - [Who stands behind an entry](makers.md): the tiers a card shows, and who a tool is by
+- [Makers' icons](maker-icons.md): which entries may wear their maker's icon, read from each maker's brand terms
 - [Whose an entry is](ownership.md): what a pull request may change of somebody else's entry
 
 **What it promises**
