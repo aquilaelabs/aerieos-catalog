@@ -1,6 +1,27 @@
 {
  "history": [
   {
+   "on": "2026-12-11",
+   "moved": [
+    {
+     "what": "its download",
+     "from": "0.13.13",
+     "to": "0.13.14"
+    },
+    {
+     "what": "dl/python.tar.gz for linux/amd64",
+     "from": "20261208 540c68952688",
+     "to": "20261211 cd332a11067f"
+    },
+    {
+     "what": "its pip lock (dl/pip)",
+     "from": "43 file(s)",
+     "to": "43 file(s)"
+    }
+   ],
+   "after": "432a0205233aba0fa950645c6b963501de88b4ec"
+  },
+  {
    "on": "2026-12-09",
    "moved": [
     {

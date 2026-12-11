@@ -1,6 +1,46 @@
 {
  "history": [
   {
+   "on": "2026-12-11",
+   "version": "2.5.1",
+   "was": "2.5.0",
+   "moved": [
+    {
+     "what": "dl/opencode.tar.gz for linux/amd64",
+     "from": "2.5.0 2f98ccdfaeb2",
+     "to": "2.5.1 44fb9fb3de61"
+    },
+    {
+     "what": "dl/opencode-baseline.tar.gz for linux/amd64",
+     "from": "2.5.0 2f98ccdfaeb2",
+     "to": "2.5.1 44fb9fb3de61"
+    },
+    {
+     "what": "dl/opencode.tar.gz for linux/arm64",
+     "from": "2.5.0 23ca0076a63c",
+     "to": "2.5.1 6afc1b953127"
+    },
+    {
+     "what": "dl/opencode-musl.tar.gz for linux-musl/amd64",
+     "from": "2.5.0 0040672eb894",
+     "to": "2.5.1 f63eb18f6298"
+    },
+    {
+     "what": "dl/opencode-baseline-musl.tar.gz for linux-musl/amd64",
+     "from": "2.5.0 0040672eb894",
+     "to": "2.5.1 f63eb18f6298"
+    },
+    {
+     "what": "dl/opencode-musl.tar.gz for linux-musl/arm64",
+     "from": "2.5.0 9c45bca60def",
+     "to": "2.5.1 befa94dd732d"
+    }
+   ],
+   "notes": "### Highlights\n\n- **Faster desktop tab strip**: The titlebar tab strip no longer does work per tab for every other tab, so windows with many open tabs stay responsive. ([#69411](https://github.com/anomalyco/opencode/pull/69411))\n- **Model picker follows other clients**: The composer's model and agent pickers update when another client changes the session's model or agent. ([#69482](https://github.com/anomalyco/opencode/pull/69482))\n\n### Core\n\n#### Improvements\n\n- Report Claude Agent plan limits as quota errors with their reset time instead of retrying them. ([#69369](https://github.com/anomalyco/opencode/pull/69369))\n- Keep MCP Apps `ui://` resources out of the model's resource list. ([#69443](https://github.com/anomalyco/opencode/pull/69443))\n\n#### Bug fixes\n\n- Finish OpenAI structured refusals as a content-filter result, so a refused step shows \"Provider blocked the response\" instead of ending as normal text. ([#69281](https://github.com/anomalyco/opencode/pull/69281))\n- Record interrupted Code Mode sub-calls separately from errors, and repair top-level calls against Code Mode's input schema. ([#68000](https://github.com/anomalyco/opencode/pull/68000), [#69414](https://github.com/anomalyco/opencode/pull/69414))\n- Retry the blob hash migration on the next start after a temporary file read error instead of dropping the file. ([#69195](https://github.com/anomalyco/opencode/pull/69195))\n- Only send a string `provider` setting to OpenAI-compatible hosts. ([#69248](https://github.com/anomalyco/opencode/pull/69248))\n- Fail cleanly on Windows when a `.cmd` or `.bat` command gets an argument with a line break (cross-spawn 7.1.2). ([#68515](https://github.com/anomalyco/opencode/pull/68515))\n\n### TUI\n\n#### Bug fixes\n\n- Cut reverts at the reverted message's place, so queued and steered prompts after it stay correct. ([#68219](https://github.com/anomalyco/opencode/pull/68219))\n\n### Desktop\n\n#### Bug fixes\n\n- Cut reverts at the reverted message's place, so queued and steered prompts after it stay correct. ([#68219](https://github.com/anomalyco/opencode/pull/68219))",
+   "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.1",
+   "after": "451810c06aa033d35a4ad0d865c2f1770afcf29b"
+  },
+  {
    "on": "2026-12-09",
    "version": "2.5.0",
    "was": "2.4.6",
