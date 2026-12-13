@@ -1,6 +1,22 @@
 {
  "history": [
   {
+   "on": "2026-12-13",
+   "moved": [
+    {
+     "what": "dl/yq for linux/amd64",
+     "from": "v4.54.3 129534601871",
+     "to": "v4.55.1 6e92be74575f"
+    },
+    {
+     "what": "dl/ruff.tar.gz for linux/amd64",
+     "from": "0.17.6 94b33791f48c",
+     "to": "0.17.7 1dedddb9cf7c"
+    }
+   ],
+   "after": "11c8c7625eef66587ae682a368849aa80ff59cdf"
+  },
+  {
    "on": "2026-12-07",
    "moved": [
     {

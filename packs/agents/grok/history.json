@@ -1,6 +1,24 @@
 {
  "history": [
   {
+   "on": "2026-12-13",
+   "version": "1.0.112",
+   "was": "1.0.106",
+   "moved": [
+    {
+     "what": "dl/grok for linux/amd64",
+     "from": "1.0.106 73e6e0dcb737",
+     "to": "1.0.112 ceafd11e39f9"
+    },
+    {
+     "what": "dl/grok for linux/arm64",
+     "from": "1.0.106 235612a56544",
+     "to": "1.0.112 9c6df4f65f27"
+    }
+   ],
+   "after": "48eb7e2cec1f9c095bdd57964f9dbf778310089a"
+  },
+  {
    "on": "2026-12-07",
    "version": "1.0.104",
    "was": "1.0.100",

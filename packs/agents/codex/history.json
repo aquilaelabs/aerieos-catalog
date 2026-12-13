@@ -1,6 +1,26 @@
 {
  "history": [
   {
+   "on": "2026-12-13",
+   "version": "0.177.4",
+   "was": "0.175.0",
+   "moved": [
+    {
+     "what": "dl/codex.tar.gz for linux/amd64",
+     "from": "0.175.0 b9ee41b79c26",
+     "to": "0.177.4 5723c51c7153"
+    },
+    {
+     "what": "dl/codex.tar.gz for linux/arm64",
+     "from": "0.175.0 6eae104bf6fe",
+     "to": "0.177.4 708fa553af00"
+    }
+   ],
+   "notes": "## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.177.3...rust-v0.177.4",
+   "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.4",
+   "after": "432a0205233aba0fa950645c6b963501de88b4ec"
+  },
+  {
    "on": "2026-12-09",
    "version": "0.175.0",
    "was": "0.174.0",
