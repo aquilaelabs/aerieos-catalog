@@ -104,25 +104,25 @@
   "fetch": [
    {
     "platform": "linux/amd64",
-    "sha256": "73e6e0dcb737e85ead1f463073fae12662262493e4bbc4df5368042ae0bfa1cd",
+    "sha256": "ceafd11e39f97a608b7ff467bc7830a4f2102ae5ca2465445f032c12e2233145",
     "to": "dl/grok",
     "track": {
      "resolver": "text",
      "url": "https://x.ai/cli/stable"
     },
     "url": "https://x.ai/cli/grok-{version}-linux-x86_64",
-    "version": "1.0.106"
+    "version": "1.0.112"
    },
    {
     "platform": "linux/arm64",
-    "sha256": "235612a56544557bef8cac1b4384a1c17e817df857e640f3f945a2d848fdec13",
+    "sha256": "9c6df4f65f27989298260b52bc206404472b2b878b803cf094115fbac07b9d27",
     "to": "dl/grok",
     "track": {
      "resolver": "text",
      "url": "https://x.ai/cli/stable"
     },
     "url": "https://x.ai/cli/grok-{version}-linux-aarch64",
-    "version": "1.0.106"
+    "version": "1.0.112"
    }
   ],
   "steps": [

@@ -164,7 +164,7 @@
      "from": "github-asset"
     },
     "platform": "linux/amd64",
-    "sha256": "b9ee41b79c26c8317001828fc6dd4ea30b38c8b191ec53ae8d56bf3148672281",
+    "sha256": "5723c51c71532ed4b14f842a1378b1662ec893164613f639aa61a6bdb13248e9",
     "to": "dl/codex.tar.gz",
     "track": {
      "repo": "openai/codex",
@@ -172,14 +172,14 @@
      "trim_prefix": "rust-v"
     },
     "url": "https://github.com/openai/codex/releases/download/rust-v{version}/codex-package-x86_64-unknown-linux-musl.tar.gz",
-    "version": "0.175.0"
+    "version": "0.177.4"
    },
    {
     "found": {
      "from": "github-asset"
     },
     "platform": "linux/arm64",
-    "sha256": "6eae104bf6fe9db0ab2549bd24153433e3cd85072a8f9a608de4071d49992c98",
+    "sha256": "708fa553af00bb0ced3695b4d461517a27274aa95bb0d4431061e71f962c0f94",
     "to": "dl/codex.tar.gz",
     "track": {
      "repo": "openai/codex",
@@ -187,7 +187,7 @@
      "trim_prefix": "rust-v"
     },
     "url": "https://github.com/openai/codex/releases/download/rust-v{version}/codex-package-aarch64-unknown-linux-musl.tar.gz",
-    "version": "0.175.0"
+    "version": "0.177.4"
    }
   ],
   "steps": [
