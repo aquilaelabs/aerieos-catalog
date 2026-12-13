@@ -712,7 +712,7 @@ def check_entry(p, aerieos, before=None, seen=None):
 # ---- the keys nobody reads, and the ones that are going ----------------------
 def keys_said(doc, aerieos, checked=False):
     """What this AerieOS says of the keys of a pack's manifest: {unread:
-    the keys at its top it passes over, deprecated: [[key, what to write
+    the keys it passes over, at any depth by full path, deprecated: [[key, what to write
     in its place]]}, either None for a release from before it could say.
     `doc` is the manifest as it is written, or with `checked` as that
     AerieOS's validator answered it, which carries both (unread, going)."""
@@ -1041,7 +1041,7 @@ def main(argv):
     for name in sorted(keys_by):
         every, some = nobody_reads({label: said.get("unread") for label, said in keys_by[name].items()})
         if every:
-            print(f"FAIL  {name}'s manifest says {', '.join(every)} at its top, which no AerieOS named here reads: a slip of the hand is put right, "
+            print(f"FAIL  {name}'s manifest says {', '.join(every)}, which no AerieOS named here reads: a slip of the hand is put right, "
                   "a key of an AerieOS not named yet waits for it (tools/aerieos-checkouts.sh REF names a branch), and a maker's own starts with x-")
             problems += 1
         for k, labels in some.items():

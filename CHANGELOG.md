@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The catalog serves AerieOS 0.9.0-dev.7305 alone: every release before it is off the list, and each pack format is first read by it. Any model's pack speaks OpenCode 2 (its guards plugin on OpenCode 2's events, its own server per session, the brief after --prompt and the picked model in its config), written from AerieOS's own. The check's failure for a key no release reads names the key by its full path, wherever it sits in the manifest, as AerieOS now reports it
 - Aerie's coding agents are at pack format 7: each is a whole pack with its install and verify scripts, what it fetches declared and held to its digest, and OpenCode moves to 2.4.6. The catalog serves AerieOS 0.9.0-dev.6975 alone from here: the four dev builds before it are off the list, and an install of one takes these agents again once it has updated.
 - A release says for itself which pins it takes: the check asks each AerieOS it is handed whether it passes over a pin in a pack format it reads (its packformat.reads_pin, where it has one), and holds that pin to the releases that take it. A release with no such word takes every pin in a format it reads, as before
 - Aerie's own packs are at pack format 6: each official coding agent carries its whole adapter and its adapter_rev, their format 5 pins are kept as older for the releases that read only that format, and the Kubernetes tools and k3s are new entries
