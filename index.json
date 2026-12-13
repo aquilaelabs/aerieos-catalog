@@ -1,14 +1,14 @@
 {
  "formats": {
-  "2": "0.9.0-dev.6975",
-  "3": "0.9.0-dev.6975",
-  "4": "0.9.0-dev.6975",
-  "5": "0.9.0-dev.6975",
-  "6": "0.9.0-dev.6975",
-  "7": "0.9.0-dev.6975"
+  "2": "0.9.0-dev.7305",
+  "3": "0.9.0-dev.7305",
+  "4": "0.9.0-dev.7305",
+  "5": "0.9.0-dev.7305",
+  "6": "0.9.0-dev.7305",
+  "7": "0.9.0-dev.7305"
  },
  "version": 1,
- "generated": "2026-12-11T19:08:20Z",
+ "generated": "2026-12-13T01:32:17Z",
  "packs": [
   {
    "name": "jdk",
@@ -945,9 +945,9 @@
    "name": "open",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "451810c06aa033d35a4ad0d865c2f1770afcf29b",
+   "commit": "56c5b95a1eb20896b68b3222e1f21529ae78b4f1",
    "path": "packs/agents/open",
-   "sha256": "c7cb1612475e92aeee32b11c7883c109f19ee5b0db8204d991e9143e5f0a7bc9",
+   "sha256": "0ce31a64bc0380345e2c8a78638dca8bbe2ae82bb42bd52d3b39e898d9df1510",
    "tier": "official",
    "withdrawn": false,
    "about": "OpenCode, as a session's agent on the models of the space's own model router: handed the briefing and held by AerieOS's guards through a plugin of AerieOS's.",
@@ -958,7 +958,7 @@
    "format": 7,
    "label": "Any model",
    "maker": "Anomaly",
-   "framework": "7.5",
+   "framework": "7.6",
    "held": "pinned",
    "topics": [
     "ai"
