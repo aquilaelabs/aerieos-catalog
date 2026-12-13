@@ -4,14 +4,7 @@
   "allow": {
    "how": "hook"
   },
-  "briefing": {
-   "how": "hook"
-  },
   "command": "agy",
-  "first_prompt": {
-   "flag": "-i",
-   "how": "flag"
-  },
   "hooks": {
    "answers": {
     "pre": {
@@ -143,9 +136,6 @@
   "name": "Gemini",
   "product": "Antigravity CLI",
   "provider": "Google",
-  "respawn": [
-   "--continue"
-  ],
   "signin": {
    "flow": {
     "answers": [
@@ -164,13 +154,41 @@
    ]
   },
   "transcripts": {
-   "dir": ".gemini/antigravity/brain",
+   "dir": ".gemini/antigravity-cli/brain",
    "file": "{session}/.system_generated/logs/transcript.jsonl",
    "session_key": "conversationId"
-  }
+  },
+  "launch": {
+   "briefing": {
+    "how": "hook"
+   },
+   "first_prompt": {
+    "flag": "-i",
+    "how": "flag"
+   },
+   "respawn": [
+    "--continue"
+   ],
+   "more_dirs": [
+    "--add-dir",
+    "{dir}"
+   ],
+   "resume": {
+    "args": [
+     "--conversation",
+     "{id}"
+    ],
+    "store": {
+     "find": ".gemini/antigravity-cli/conversations",
+     "name": "{id}.db",
+     "only_here": true
+    }
+   }
+  },
+  "log": "steps"
  },
- "format": 5,
- "framework": "5.2",
+ "format": 7,
+ "framework": "7.7",
  "install": {
   "fetch": [
    {
