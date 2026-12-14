@@ -84,6 +84,37 @@ with them:
 A later change to the tools or the workflows goes the same way round: by a
 pull request of its own to `main`, before an index is signed with it.
 
+## Proving a change before it merges
+
+A pin that moves is unproven until it is walked, and what `main` serves is
+what installs take, so a branch is walked before it merges and the pull
+request the sign workflow signs already carries its proofs
+([Its proof](entries.md#its-proof)). The walk needs the branch's pins on a
+running AerieOS, which reads only a signed index: a dev instance (a build
+from a branch, with dev features on) reads one more key, a test key named
+in its Controller settings, and no release ever does.
+
+1. Make a throwaway key outside the repository: `tools/catalog-sign.py
+   keygen KEYFILE` prints its public half.
+2. On a side branch of the one being proven (its name with `-proof`), sign
+   the index with it, `tools/catalog-sign.py sign KEYFILE`, commit
+   `index.json` and `index.sig`, and push that side branch. It is never
+   merged: its signature is one no install trusts.
+3. Point the dev instance at it, from a checkout of AerieOS:
+   `tools/proof/catalog-point.mjs` sets the catalog's address to the side
+   branch's raw files and the test key to the public half, and says what
+   the index then is (a test catalog, and each agent's pin).
+4. Put each moved pin on the dev node (`tools/proof/catalog-take.mjs`, the
+   Library's own Update) and walk it: `tools/proof/agent-walk.sh` for a
+   coding agent, `tools/proof/pack-walk.sh` for a toolchain or a tool pack.
+5. Stamp each result on the branch being proven, `tools/prove.py NAME
+   RESULT.json`, commit `proofs/` and `index.json`, and push.
+6. Point the dev instance back at the vetted catalog with the test key
+   cleared, delete the side branch, and throw the key away.
+
+Then the sign workflow is run for the branch as for any change to the
+index.
+
 ## On the day of an AerieOS release
 
 4. The release is out: its tag is on AerieOS's repository.
