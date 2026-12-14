@@ -14,6 +14,9 @@
    "max"
   ],
   "hooks": {
+   "background": {
+    "arg": "run_in_background"
+   },
    "events": {
     "asking": "Notification",
     "pre": "PreToolUse",
@@ -29,6 +32,9 @@
     "recall": "compact"
    },
    "payload": "snake",
+   "plan": [
+    "TodoWrite"
+   ],
    "shape": "settings"
   },
   "launch": {
@@ -104,6 +110,7 @@
    "guards": "every guard, through Claude Code's own hooks: the hold while AerieOS updates, the node's turn limit, the house rules' command guard and their recall after a summary, the work note, the prompt relay, the stop check and the asking mark",
    "plugins": true
   },
+  "pasted": "[Pasted text",
   "plugins": {
    "enabled": {
     "file": ".claude/settings.json",
@@ -126,6 +133,7 @@
     "refused": "Invalid code",
     "url": [
      "https://claude.com/",
+     "https://claude.ai/",
      "https://console.anthropic.com/",
      "https://platform.claude.com/"
     ],
@@ -144,12 +152,24 @@
    ]
   },
   "state_from": "title",
+  "title": {
+   "fresh": "Claude Code",
+   "waiting": [
+    "\u2733"
+   ],
+   "working": [
+    "\u25d0",
+    "\u25d3",
+    "\u25d1",
+    "\u25d2"
+   ]
+  },
   "transcripts": {
    "dir": ".claude/projects"
   }
  },
  "format": 7,
- "framework": "7.5",
+ "framework": "7.6",
  "install": {
   "fetch": [
    {
@@ -217,6 +237,19 @@
   "linux/amd64",
   "linux/arm64"
  ],
- "terms": [],
+ "terms": [
+  {
+   "label": "Anthropic's Consumer Terms of Service (Free, Pro, Max and Ultra plans)",
+   "url": "https://www.anthropic.com/legal/consumer-terms"
+  },
+  {
+   "label": "Anthropic's Commercial Terms of Service (Team, Enterprise and API use)",
+   "url": "https://www.anthropic.com/legal/commercial-terms"
+  },
+  {
+   "label": "Anthropic's Usage Policy",
+   "url": "https://www.anthropic.com/legal/aup"
+  }
+ ],
  "tier": "official"
 }
