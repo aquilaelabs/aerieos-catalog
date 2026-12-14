@@ -29,6 +29,9 @@
    "log": {
     "from": "payload"
    },
+   "plan": [
+    "update_plan"
+   ],
    "payload": "snake",
    "shape": "grouped"
   },
@@ -73,7 +76,9 @@
    "resume": {
     "args": [
      "resume",
-     "{id}"
+     "{id}",
+     "-C",
+     "{tree}"
     ],
     "store": {
      "find": "sessions",
@@ -156,7 +161,7 @@
   }
  },
  "format": 7,
- "framework": "7.5",
+ "framework": "7.8",
  "install": {
   "fetch": [
    {
