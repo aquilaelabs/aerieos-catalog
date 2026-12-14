@@ -1,0 +1,36 @@
+{
+ "walk": "pack-walk",
+ "rev": 1,
+ "agent": "android:platform-tools",
+ "at": "2026-12-14T23:21:55.997Z",
+ "aerieos": "0.9.0-dev.7414+8fd59c7",
+ "ok": true,
+ "steps": [
+  {
+   "name": "listed",
+   "ok": true
+  },
+  {
+   "name": "installed",
+   "ok": true
+  },
+  {
+   "name": "checked",
+   "ok": true
+  },
+  {
+   "name": "use",
+   "ok": true
+  }
+ ],
+ "pack": {
+  "kind": "toolchain",
+  "program": "37.0.1",
+  "installed": true,
+  "url": "",
+  "commit": "",
+  "path": "",
+  "bundled": "",
+  "tree": ""
+ }
+}

@@ -58,7 +58,30 @@
    "topics": [
     "mobile"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-14",
+    "result": "7767fbe8269c0978b77bf72e751af132dfbf76942c3c3a0d42c1e71c96d7a774"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "451810c06aa033d35a4ad0d865c2f1770afcf29b",
+    "sha256": "261080551e2186a3b57b3fc8940cadadb2e5479058451ecad60feb5ddf546284",
+    "platforms": [
+     "linux/*"
+    ],
+    "label": "Android command-line tools",
+    "held": "pinned",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-14",
+     "result": "7767fbe8269c0978b77bf72e751af132dfbf76942c3c3a0d42c1e71c96d7a774"
+    }
+   }
   },
   {
    "name": "android-cmake",
@@ -82,7 +105,31 @@
    "topics": [
     "mobile"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-14",
+    "result": "776672cdc5240aeb47c2fa83e82cd9328bb10363b40f97889b4e11e9cb82d157"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "451810c06aa033d35a4ad0d865c2f1770afcf29b",
+    "sha256": "2ede217457f82543cdcf67696888f980a6b47f76b19a82534d1b04678d0ce45a",
+    "platforms": [
+     "linux/*"
+    ],
+    "label": "Android CMake",
+    "held": "installer",
+    "online": "sdkmanager downloads this package from dl.google.com and checks it against Google's own listing",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-14",
+     "result": "776672cdc5240aeb47c2fa83e82cd9328bb10363b40f97889b4e11e9cb82d157"
+    }
+   }
   },
   {
    "name": "android-emulator",
@@ -106,7 +153,31 @@
    "topics": [
     "mobile"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-14",
+    "result": "cf34ee82cd86b1d302f39bfc2c74c20758718ae3708a00576ce4287750f24193"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "451810c06aa033d35a4ad0d865c2f1770afcf29b",
+    "sha256": "2f5d3c9942f0212e90e2f2b4beb435b1d60a2248323d3aa6ab924d809926a6c0",
+    "platforms": [
+     "linux/amd64"
+    ],
+    "label": "Android emulator",
+    "held": "installer",
+    "online": "sdkmanager downloads this package from dl.google.com and checks it against Google's own listing",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-14",
+     "result": "cf34ee82cd86b1d302f39bfc2c74c20758718ae3708a00576ce4287750f24193"
+    }
+   }
   },
   {
    "name": "android-platform-tools",
@@ -130,7 +201,31 @@
    "topics": [
     "mobile"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-14",
+    "result": "31a4525a6a1dc1f5bb4a1ed3842fabc9f30bcb4b76e55e26401bdccba302c194"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "451810c06aa033d35a4ad0d865c2f1770afcf29b",
+    "sha256": "7b7dc87b1ac0576a3039c46ea3564c75fa96c8d6087d62148bad5ca78d55ea57",
+    "platforms": [
+     "linux/amd64"
+    ],
+    "label": "Android platform tools",
+    "held": "installer",
+    "online": "sdkmanager downloads this package from dl.google.com and checks it against Google's own listing",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-14",
+     "result": "31a4525a6a1dc1f5bb4a1ed3842fabc9f30bcb4b76e55e26401bdccba302c194"
+    }
+   }
   },
   {
    "name": "android-platforms",
@@ -154,7 +249,31 @@
    "topics": [
     "mobile"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-14",
+    "result": "5525c81b80453096ca238e088ef9f326c70742588f9ea4952a39ba43824913aa"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "451810c06aa033d35a4ad0d865c2f1770afcf29b",
+    "sha256": "902afe1088b8868ce17787603cb5a5da5e8e17081e3dbaf604fd7918b5882e14",
+    "platforms": [
+     "linux/*"
+    ],
+    "label": "Android SDK Platform (newest level)",
+    "held": "installer",
+    "online": "sdkmanager downloads this package from dl.google.com and checks it against Google's own listing",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-14",
+     "result": "5525c81b80453096ca238e088ef9f326c70742588f9ea4952a39ba43824913aa"
+    }
+   }
   },
   {
    "name": "android-build-tools",
@@ -178,7 +297,31 @@
    "topics": [
     "mobile"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-14",
+    "result": "6f66783bd01b87b283f019ec6d19c14d2fe690787bbaee69c8ccb7bb680336e7"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "451810c06aa033d35a4ad0d865c2f1770afcf29b",
+    "sha256": "a5afea095354230032f6623ba2626228ddd085d95a4889820258f2822127a7cb",
+    "platforms": [
+     "linux/*"
+    ],
+    "label": "Android SDK Build-Tools (newest)",
+    "held": "installer",
+    "online": "sdkmanager downloads this package from dl.google.com and checks it against Google's own listing",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-14",
+     "result": "6f66783bd01b87b283f019ec6d19c14d2fe690787bbaee69c8ccb7bb680336e7"
+    }
+   }
   },
   {
    "name": "android-ndk",
@@ -203,7 +346,31 @@
     "mobile",
     "languages"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-14",
+    "result": "b443b94a6d547d20f4cb925ac5dd833e7de5f0e176f64e7bd73ea61c8fbb0203"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "451810c06aa033d35a4ad0d865c2f1770afcf29b",
+    "sha256": "1906a40113d76448ab9bce05043afe15955d3e80ba5b3b2351ec4347a6284a45",
+    "platforms": [
+     "linux/*"
+    ],
+    "label": "Android NDK",
+    "held": "installer",
+    "online": "sdkmanager downloads this package from dl.google.com and checks it against Google's own listing",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-14",
+     "result": "b443b94a6d547d20f4cb925ac5dd833e7de5f0e176f64e7bd73ea61c8fbb0203"
+    }
+   }
   },
   {
    "name": "flutter",
@@ -355,7 +522,31 @@
     "web",
     "devtools"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-14",
+    "result": "0784e6770e0a3eb6bbf7bb962bde1d1942864b194d2133dbba26bc24d100e6bc"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+    "sha256": "3fbfb6f78367e117a94418a6895eddc1ffe474ce642cc61cea5a195280878d64",
+    "platforms": [
+     "linux/*"
+    ],
+    "label": "Playwright browsers",
+    "held": "installer",
+    "online": "Playwright downloads its Chromium, Firefox and WebKit builds from cdn.playwright.dev, and nothing here checks them",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-14",
+     "result": "0784e6770e0a3eb6bbf7bb962bde1d1942864b194d2133dbba26bc24d100e6bc"
+    }
+   }
   },
   {
    "name": "lint-tools",
@@ -519,7 +710,30 @@
    "topics": [
     "documents"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-14",
+    "result": "157c03cc1432c00ccb8438ead9a49b8667f055d2d19345d8cc9e6918de898cdd"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.5",
+    "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+    "sha256": "42bba6b7fe4624b1090913b2ee4119228cfeb8a2baf2e3652e226de1ede6f951",
+    "platforms": [
+     "linux/amd64"
+    ],
+    "label": "Diagram renderers (PlantUML, Mermaid)",
+    "held": "pinned",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-14",
+     "result": "157c03cc1432c00ccb8438ead9a49b8667f055d2d19345d8cc9e6918de898cdd"
+    }
+   }
   },
   {
    "name": "documents",
@@ -565,7 +779,30 @@
    "topics": [
     "documents"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-14",
+    "result": "8707fab688be4a1c96e41c70b3b1a9a0a27ee6236e7cff5bf05a34148e5167de"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+    "sha256": "cd600069f968984a3a119b999e2ba33241aa66d182eaa9563bf083d6aa635a85",
+    "platforms": [
+     "linux/amd64"
+    ],
+    "label": "LibreOffice, headless",
+    "held": "pinned",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-14",
+     "result": "8707fab688be4a1c96e41c70b3b1a9a0a27ee6236e7cff5bf05a34148e5167de"
+    }
+   }
   },
   {
    "name": "ftp",
@@ -707,7 +944,30 @@
    "topics": [
     "languages"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-14",
+    "result": "30d8745f2a55020714f65f877fd0ea31c767cdbe5447cd0165466f207cdfcf97"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "451810c06aa033d35a4ad0d865c2f1770afcf29b",
+    "sha256": "d29d199303dbd403abeb9238c71a4c5cf47dd030a5f6eecefb42fc850aebb848",
+    "platforms": [
+     "linux/amd64"
+    ],
+    "label": "Zig",
+    "held": "pinned",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-14",
+     "result": "30d8745f2a55020714f65f877fd0ea31c767cdbe5447cd0165466f207cdfcf97"
+    }
+   }
   },
   {
    "name": "xcodes",
