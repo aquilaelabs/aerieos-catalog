@@ -8,7 +8,7 @@
   "7": "0.9.0-dev.7385"
  },
  "version": 1,
- "generated": "2026-12-14T16:57:50Z",
+ "generated": "2026-12-14T21:51:06Z",
  "packs": [
   {
    "name": "jdk",
@@ -843,9 +843,9 @@
    "name": "copilot",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+   "commit": "8b5669f89dcae027f432eb4745ffe9f5b5913c5b",
    "path": "packs/agents/copilot",
-   "sha256": "62d20603838232129f62e5faa9f50d55d0533bfba78cfbf44a6eaccdd3f3816d",
+   "sha256": "ce6b3a598beba1c62b54a9bcfb6377a5b5d78209ab3cc3774ef8a1a6f27c9006",
    "tier": "official",
    "withdrawn": false,
    "about": "GitHub's coding agent, Copilot CLI, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with a GitHub account, from its page or in its own terminal.",
@@ -856,7 +856,7 @@
    "format": 7,
    "label": "Copilot",
    "maker": "GitHub",
-   "framework": "7.5",
+   "framework": "7.8",
    "held": "pinned",
    "topics": [
     "ai"
