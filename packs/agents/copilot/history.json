@@ -1,6 +1,26 @@
 {
  "history": [
   {
+   "on": "2026-12-14",
+   "version": "1.0.126",
+   "was": "1.0.125",
+   "moved": [
+    {
+     "what": "dl/copilot.tar.gz for linux/amd64",
+     "from": "1.0.125 46e3bfbc9d78",
+     "to": "1.0.126 cccd33be5ef9"
+    },
+    {
+     "what": "dl/copilot.tar.gz for linux/arm64",
+     "from": "1.0.125 8d5dd92fcebe",
+     "to": "1.0.126 ac1b84c394ce"
+    }
+   ],
+   "notes": "2026-12-14\n\n- Add GPT-6.3 Astra to the model picker for accounts with access.\n- Use the `reasoningSummary` setting to choose automatic, concise, detailed, or no reasoning summaries in Copilot CLI.\n- Copilot CLI in headless server mode reuses MCP OAuth sign-ins across processes that share the same COPILOT_HOME.\n- When you hit an account-wide request limit, Copilot CLI asks you to wait instead of offering to switch or automatically switching to Auto.\n- On Windows, /sandbox rejects new Enumerate-only path overlaps at save time, names the covering folder, and keeps your edits open. Existing overlaps no longer block unrelated changes.\n- With sandboxing enabled, Copilot can now read text reference files bundled with active plugin skills.\n- Restore built-in Windows PowerShell 5.1 commands such as Get-Content and Set-Location when running in the CLI sandbox.\n- Switching back to your saved default model with /model now keeps its saved reasoning effort and context window, instead of resetting them to the model's defaults.\n- /resume opens a session whose last model was added by an extension, instead of failing with \"Previously registered provider model ... is no longer registered\"; the model works again once the extension adds it.\n- Signing in through the GitHub CLI no longer risks signing you out of gh when gh is slow to refresh its token.\n- Directories added with /add-dir stay allowed across /clear, /new, /resume, and /restart\n- Stalled MCP tool calls now time out instead of leaving Copilot CLI waiting indefinitely.\n- Keep automatic tool approval with --yolo disabled when a required managed settings refresh fails before any policy is loaded.\n- Fix conversation compaction failures when replaying tool searches with long argument names.\n- Press Backspace immediately after a pasted file path becomes an attachment to remove the attachment and restore the path as plain text.\n- Show server-provided explanations for connection failures when adding a remote MCP server with /mcp add.\n- Reduce delays on the next prompt after your computer wakes from sleep or briefly loses its network connection.\n- Installing or updating a plugin from a large marketplace no longer fails because the marketplace refresh stopped Git's checkout after 10 seconds without output; the checkout now gets the same 60 seconds as clone and fetch.\n- Assisted Permissions can resume automatic approvals when its approval models become available again, without restarting the CLI session.\n- Autopilot with Assisted Permissions no longer incorrectly blocks unrelated tool calls after certain automatic denials.\n- Copilot Fusion uses earlier tool results when revising a response, helping it avoid repeating work such as starting a second worker for the same task.\n- PowerShell commands on Windows report accurate exit codes in Constrained Language mode and still run if a shell initialization script fails.\n- Copilot Fusion shows its fallback warning below the prompt it applies to, even when a model catalog warning appears during the turn.\n- Sandbox errors now identify when host rules block a destination based on its resolved IP address, instead of incorrectly reporting a network reachability restriction.\n- On Windows, sandboxed commands can run workspace Python virtual environments backed by trusted system-wide CPython installs, even when the base interpreter is not on PATH.\n- On macOS, local Git commands such as `git status` work in the sandbox even when Git and GitHub CLI authentication are disabled.\n- A permission prompt that must be scrolled to the end before approving no longer shows its Yes as the highlighted, selectable answer while Enter and 1 do nothing; it is drawn like the other unavailable answers until the end is reached.\n- The mouse wheel over a permission prompt that must be scrolled to the end before approving now scrolls its content, so approval can be unlocked without a Page Down key.",
+   "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.126",
+   "after": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
+  },
+  {
    "on": "2026-12-13",
    "version": "1.0.125",
    "was": "1.0.124",
