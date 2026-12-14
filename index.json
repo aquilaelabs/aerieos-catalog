@@ -1,11 +1,11 @@
 {
  "formats": {
-  "2": "0.9.0-dev.7305",
-  "3": "0.9.0-dev.7305",
-  "4": "0.9.0-dev.7305",
-  "5": "0.9.0-dev.7305",
-  "6": "0.9.0-dev.7305",
-  "7": "0.9.0-dev.7305"
+  "2": "0.9.0-dev.7369",
+  "3": "0.9.0-dev.7369",
+  "4": "0.9.0-dev.7369",
+  "5": "0.9.0-dev.7369",
+  "6": "0.9.0-dev.7369",
+  "7": "0.9.0-dev.7369"
  },
  "version": 1,
  "generated": "2026-12-13T23:04:45Z",
@@ -1120,9 +1120,9 @@
    "name": "gemini",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+   "commit": "c1a0541f6b01109f9066d86b05d45745a7b0bc4b",
    "path": "packs/aerie/gemini",
-   "sha256": "ecdcdfcdba856e40e016bc4508ac014d46a169708bc1aef609ccae3e9602101c",
+   "sha256": "aa16d7438acba7c37a32bfcaddd35f7032e0f3e1fad9c800b7b516ceeefc0558",
    "tier": "aerie",
    "withdrawn": false,
    "about": "Google's coding agent, Antigravity CLI (agy), as a session's agent beside the ones AerieOS ships: handed the briefing and held by the same guards through its own hooks. It signs in with a Google account, from its page or in its own terminal, or runs on a Gemini API key.",
@@ -1130,10 +1130,10 @@
     "linux/amd64",
     "linux/arm64"
    ],
-   "format": 5,
+   "format": 7,
    "label": "Gemini",
    "maker": "Google",
-   "framework": "5.2",
+   "framework": "7.7",
    "works_with": [
     "0.9"
    ],
@@ -1141,7 +1141,24 @@
    "topics": [
     "ai"
    ],
-   "added": "2026-11-11"
+   "added": "2026-11-11",
+   "older": [
+    {
+     "format": 5,
+     "framework": "5.2",
+     "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+     "sha256": "ecdcdfcdba856e40e016bc4508ac014d46a169708bc1aef609ccae3e9602101c",
+     "platforms": [
+      "linux/amd64",
+      "linux/arm64"
+     ],
+     "label": "Gemini",
+     "held": "pinned",
+     "works_with": [
+      "0.9"
+     ]
+    }
+   ]
   },
   {
    "name": "homeassistant",
