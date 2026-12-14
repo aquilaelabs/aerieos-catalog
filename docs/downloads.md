@@ -57,7 +57,13 @@ network, and runs the install steps and the verify command, on the check's
 own runner. Nothing of the mechanism is written here a second time, so a
 pack passes exactly when an install of that release would install it. A
 step that reaches for anything the manifest did not declare fails there,
-with what to declare. A pack whose install needs nothing from outside
+with what to declare. A coding agent's pack is held to one thing more: every
+option and verb its manifest names (its launch words, its resume and
+respawn verbs) is looked for in the installed program's own `--help`, so a
+pin cannot move to a version that dropped one while the install still
+answers `--version`. An option a program takes and its help leaves out is
+vouched for by a maintainer in `options-unlisted.json`, with where its maker
+documents it. A pack whose install needs nothing from outside
 declares nothing and passes the same way.
 
 No step keeps a way to root. A hosted runner's account has sudo without a

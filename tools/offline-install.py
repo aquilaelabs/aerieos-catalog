@@ -314,6 +314,93 @@ def with_group(pid, sig):
         pass
 
 
+# What of a coding agent's launch is no option of its program: where its
+# sign-in is kept, how its trust is answered, what a view keeps for it.
+NOT_OPTIONS = ("store", "signed_in", "trust", "view", "home", "home_env", "script", "how")
+
+
+def options_named(agent):
+    """(the options a coding agent's manifest says its program takes, {a verb
+    it is run with: that verb's options}): every word of its launch that
+    starts with a dash and has nothing to fill in, and the plain first word
+    of its resume or respawn words, which is a verb of the program."""
+    launch = agent.get("launch") if isinstance(agent.get("launch"), dict) else {}
+    top, verbs = set(), {}
+
+    def walk(v, into):
+        if isinstance(v, str):
+            if v.startswith("-") and "{" not in v and " " not in v:
+                into.add(v)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x, into)
+        elif isinstance(v, dict):
+            for k, x in v.items():
+                if k not in NOT_OPTIONS:
+                    walk(x, into)
+    for key, v in launch.items():
+        words = (v.get("args") if isinstance(v, dict) else v) if key in ("resume", "respawn") else None
+        if isinstance(words, list) and words and isinstance(words[0], str) and re.fullmatch(r"[a-z][a-z0-9-]*", words[0]):
+            walk(words[1:], verbs.setdefault(words[0], set()))
+        elif key not in NOT_OPTIONS:
+            walk(v, top)
+    walk(agent.get("model_flag"), top)
+    return top, verbs
+
+
+def options_gone(m, d):
+    """Why the program a coding agent's pack installed is not the one its
+    manifest describes, or "": each option and verb the manifest names is
+    looked for in the program's own help. A pin moved to a release that
+    had dropped an option installed, answered --version and passed, and
+    every session then started without the option's guard (OpenCode 1.19
+    to 2.4, 11 Dec)."""
+    agent = m.get("agent") if isinstance(m.get("agent"), dict) else None
+    tool = (m.get("layout") or {}).get("tool")
+    if not agent or not tool or not d:
+        return ""
+    top, verbs = options_named(agent)
+    # ...but the ones a maintainer vouched for, which a program takes and
+    # its help leaves out (options-unlisted.json, each with where its maker
+    # documents it).
+    try:
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "options-unlisted.json"), encoding="utf-8") as f:
+            vouched = set((json.load(f).get(m.get("name")) or {}))
+    except (OSError, ValueError, AttributeError):
+        vouched = set()
+    top -= vouched
+    if not top and not verbs:
+        return ""
+    home = tempfile.mkdtemp(prefix="offline-help.")
+
+    def helped(*verb):
+        try:
+            r = subprocess.run([os.path.join(d, tool), *verb, "--help"], capture_output=True, text=True, timeout=60,
+                               stdin=subprocess.DEVNULL, env={**os.environ, "HOME": home}, check=False)
+            return r.stdout + r.stderr
+        except (OSError, subprocess.SubprocessError):
+            return ""
+    try:
+        said = helped()
+        if not said.strip():
+            return (f"{tool} --help said nothing, so the options its manifest names could not be looked for: "
+                    "a pin moves only to a program whose help names them")
+        has = lambda text, w: re.search(r"(?<![\w-])" + re.escape(w) + r"(?![\w-])", text) is not None  # noqa: E731
+        gone = sorted(w for w in top if not has(said, w))
+        for verb, words in sorted(verbs.items()):
+            if not has(said, verb):
+                gone.append(verb)
+                continue
+            more = helped(verb) + said
+            gone += sorted(f"{verb} {w}" for w in words if not has(more, w))
+        if gone:
+            return (f"its manifest names {', '.join(gone)}, which {os.path.basename(tool)}'s own help at this version does not: "
+                    "the program moved on from what the manifest describes, so the manifest is brought up to it (and walked) before the pin moves")
+        return ""
+    finally:
+        shutil.rmtree(home, ignore_errors=True)
+
+
 def prove(product, url, commit, sha256="", path="", tier="vetted", cut="required"):
     """The problems the install of the pack at `url` and `commit` meets by
     this release's installer: a list of sentences, [] when it went through
@@ -382,6 +469,9 @@ def prove(product, url, commit, sha256="", path="", tier="vetted", cut="required
         tool = (m.get("layout") or {}).get("tool")
         if tool and not os.path.exists(os.path.join(d, tool)):
             return [f"{name}: its install went through, and {tool}, which says it is installed, is not there"]
+        gone = options_gone(m, d)
+        if gone:
+            return [f"{name}: {gone}"]
         if online:
             say(f"ok       {name} installs by AerieOS {product.version}'s installer, its steps with the network as its manifest says")
         else:
