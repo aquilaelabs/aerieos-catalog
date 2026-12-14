@@ -8,7 +8,7 @@
   "7": "0.9.0-dev.7385"
  },
  "version": 1,
- "generated": "2026-12-14T21:54:52Z",
+ "generated": "2026-12-14T21:57:48Z",
  "packs": [
   {
    "name": "jdk",
@@ -737,9 +737,9 @@
    "name": "claude",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "48eb7e2cec1f9c095bdd57964f9dbf778310089a",
+   "commit": "1d7a5e605091907ed40e268eff1b05a2c031ac3e",
    "path": "packs/agents/claude",
-   "sha256": "fc64d1efa18e2b52c183f916d3b334417e25b80473fac1ecee7a9e1f56bab03b",
+   "sha256": "30db543ac829860282663cb0d0df2fe4ab5703beacce505406af8ba4b049e2ad",
    "tier": "official",
    "withdrawn": false,
    "about": "Anthropic's coding agent, Claude Code, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with a Claude account, from its page or in its own terminal.",
@@ -750,7 +750,7 @@
    "format": 7,
    "label": "Claude",
    "maker": "Anthropic",
-   "framework": "7.5",
+   "framework": "7.6",
    "held": "pinned",
    "topics": [
     "ai"
