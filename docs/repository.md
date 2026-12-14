@@ -2,10 +2,15 @@
 
 - `index.json`: the entries. `{version: 1, generated, formats, packs:
   [{name, url, commit, path, sha256, tier, withdrawn, about, platforms,
-  format, framework, maker, held, online, topics, added, older}]}`. The
+  format, framework, maker, held, online, topics, added, older, proof,
+  proven}]}`, and `proofs` once any pin is proven. The
   entry of a folder kept here is never typed: AerieOS's
   `tools/packs-export.py --catalog` writes it from the folder it pins
   ([An entry](entries.md)).
+- `proofs/NAME/COMMIT.json`: the result of the walk that proved an
+  entry's pin, kept as the walk wrote it; the pin's `proof` names it by
+  its sha256, and `tools/prove.py NAME RESULT.json` is what stamps one
+  ([Its proof](entries.md#its-proof)).
 - `index.sig`: an Ed25519 signature over `index.json`'s bytes by the
   maintainers' key. The public half (`catalog.pub`) ships with AerieOS
   (its `config/catalog.pub`), so an index tampered with on the way is

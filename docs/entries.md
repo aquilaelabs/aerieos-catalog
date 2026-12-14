@@ -22,6 +22,39 @@ anything is fetched:
 | `install_rev`, `shipped_rev` | A shipped recipe's rev, so an install fetches the pack only for a newer one. |
 | `adapter_rev` | The rev of a shipped coding agent's adapter (how it is launched, hooked and signed in), from pack format 6: an install takes the catalog's adapter in its own row's place only for a higher one that holds the agent to no less. It moves by a pull request a maintainer reads, never with a moved pin. |
 | `older` | The pins it keeps for releases that read only an earlier pack format ([An entry's older pins](format.md#an-entrys-older-pins)). |
+| `proof`, `proven` | That this pin was walked on a running AerieOS, and the last pin that was ([Its proof](#its-proof)). |
+
+## Its proof
+
+Nothing reaches an ordinary install from here until it is proven. A pin is
+proven when a scripted walk of it on a running AerieOS passed and its
+result is kept: `proofs/NAME/COMMIT.json` is the walk's own result file
+(what ran, each thing it observed, the build it ran on, the pack it
+walked), and the pin says `proof`: the walk and its revision, the AerieOS
+build, the day, and the sha256 of the kept result, so the index's
+signature covers it. For a coding agent the walk is AerieOS's
+`tools/proof/agent-walk.sh`: a session starts, the agent's hooks are heard
+during a turn, the conversation is resumed beside a running session and
+the resumed agent says the directory it is in, and each session ends.
+
+`tools/prove.py NAME RESULT.json` stamps a pin, and stamps only what the
+walk walked: the pack installed on the node at the pin's own commit, or,
+for a pack an AerieOS release carries itself, a folder whose digest is the
+pin's folder's. A walk of one manifest never stamps another, and a result
+that missed a step stamps nothing.
+
+The entry keeps its last proven pin under `proven`, written as an older
+pin is. When a pin moves, by hand or by the scheduled job, the moved pin
+carries no proof until it is walked itself, and `proven` stays where it
+was. An index that carries proofs says `proofs`, and an AerieOS that reads
+them (catalog framework 7.9) then lists a pin without one only on an
+install started with its dev switch, marked unproven; every other install
+takes the entry at its proven pin, and an entry with none is not listed
+there. An earlier AerieOS reads every pin as it did.
+
+The check holds each proof to its kept result, the result to the pin, and
+the proven pin to the proof that made it; it refuses a proof left on a pin
+that moved, and an entry that was proven and names no proven pin.
 
 ## Its history
 

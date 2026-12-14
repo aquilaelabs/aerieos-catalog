@@ -985,6 +985,12 @@ def main(argv):
         if a.signed:
             print("FAIL  a signed index is held to the releases it serves, and none is listed")
             problems += 1
+    # The proofs the index carries, each held to the walk's result kept for
+    # its pin (tools/prove.py): whichever releases are named.
+    prove = _load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "prove.py"), "prove")
+    for ln in prove.held(d, index_at(a.whose_from or a.changed_from) if a.whose_from or a.changed_from else None):
+        print(f"FAIL  {ln}")
+        problems += 1
     packs = [p for p in d["packs"] if not p.get("withdrawn")]
     if a.changed_from:
         packs = changed(packs, a.changed_from)

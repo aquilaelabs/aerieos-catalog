@@ -166,6 +166,9 @@ def look(index, marked, write=False, asks=False, waited=None):
         out.append((name, does, why))
         if write and tip and does == ("ask" if asks else "move"):
             entry["commit"], entry["sha256"] = tip, sha
+            # A proof is of the pin that was walked: the moved pin is
+            # unproven until it is, and the entry's proven pin stands.
+            entry.pop("proof", None)
     return out
 
 
@@ -184,7 +187,8 @@ def held(before, after, marked):
         if name not in marked:
             why.append(f"{name} moved, and no maintainer marked it to be followed")
             continue
-        if {k: v for k, v in old.items() if k not in ("commit", "sha256")} != {k: v for k, v in now.items() if k not in ("commit", "sha256")}:
+        # ...and the proof of the pin it left, which a moved pin never carries.
+        if {k: v for k, v in old.items() if k not in ("commit", "sha256", "proof")} != {k: v for k, v in now.items() if k not in ("commit", "sha256")}:
             why.append(f"{name} changed more than its commit and its sha256")
             continue
         tmp = tempfile.mkdtemp(prefix="follow-")

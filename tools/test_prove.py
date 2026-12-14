@@ -1,0 +1,147 @@
+"""A walk's result stamps a pin only when it passed and walked that pin's
+own pack: python3 -m unittest tools/test_prove.py"""
+import datetime
+import hashlib
+import json
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import prove  # noqa: E402
+
+URL = "https://github.com/aquilaelabs/aerieos-catalog"
+FILES = {"bbtool.json": b'{"name": "harrier"}\n', "install.sh": b"true\n", "history.json": b"[]\n"}
+
+
+def entry(**more):
+    return {"name": "harrier", "url": URL, "commit": "a" * 40, "path": "packs/agents/harrier", "sha256": "b" * 64,
+            "format": 7, "framework": "7.8", "platforms": ["linux/amd64"], "label": "Harrier", "held": "pinned", "tier": "official", **more}
+
+
+def result(**more):
+    out = {"walk": "agent-walk", "rev": 2, "agent": "harrier", "space": "hello", "at": "2026-12-14T20:00:00.000Z", "aerieos": "0.9.0-dev.7410",
+           "ok": True, "steps": [{"name": "start", "ok": True}, {"name": "tree", "ok": True}],
+           "pack": {"installed": True, "program": "1.2.3", "url": URL, "commit": "a" * 40, "path": "packs/agents/harrier", "bundled": ""}}
+    out.update(more)
+    return out
+
+
+def files(commit, path):
+    return dict(FILES)
+
+
+class Refused(unittest.TestCase):
+    def why(self, r, e=None):
+        return prove.refused(e or entry(), r, files)
+
+    def test_a_walk_of_the_pin_s_own_commit_proves_it(self):
+        self.assertEqual(self.why(result()), "")
+        # ...under the name this repository had before, too.
+        r = result()
+        r["pack"]["url"] = "https://github.com/aquilaelabs/builderbot-catalog"
+        self.assertEqual(self.why(r), "")
+
+    def test_a_walk_that_missed_a_step_proves_nothing(self):
+        self.assertIn("tree", self.why(result(ok=False, steps=[{"name": "start", "ok": True}, {"name": "tree", "ok": False}])))
+        # The verdict alone is not taken: every step is read.
+        self.assertIn("did not pass", self.why(result(steps=[{"name": "start", "ok": True}, {"name": "tree", "ok": False}])))
+        self.assertIn("did not pass", self.why(result(steps=[])))
+
+    def test_a_walk_of_another_commit_or_another_entry_is_refused(self):
+        r = result()
+        r["pack"]["commit"] = "c" * 40
+        self.assertIn("install the pin on the node", self.why(r))
+        self.assertIn("not of harrier", self.why(result(agent="linnet")))
+        r = result()
+        r["pack"]["installed"] = False
+        self.assertIn("installed", self.why(r))
+
+    def test_the_copy_a_release_carries_is_held_to_the_pin_s_folder(self):
+        r = result()
+        r["pack"].update(commit="", url="", path="", bundled=prove.folder_digest(FILES))
+        self.assertEqual(self.why(r), "")
+        r["pack"]["bundled"] = prove.folder_digest({**FILES, "bbtool.json": b'{"name": "harrier", "more": 1}\n'})
+        self.assertIn("the two differ", self.why(r))
+        self.assertIn("not kept in this repository", self.why(r, entry(url="https://github.com/someone/else")))
+
+    def test_an_older_walk_s_result_names_no_pack_and_is_refused(self):
+        self.assertIn("walk it again", self.why(result(rev=1)))
+        self.assertIn("names no walk", self.why(result(walk="by-hand")))
+
+    def test_the_folder_s_digest_is_the_one_aerieos_keeps(self):
+        # toolpacks.keep_bundled: files in path order, name, NUL, bytes, NUL.
+        seen = hashlib.sha256()
+        for rel in ("bbtool.json", "history.json", "install.sh"):
+            seen.update(rel.encode() + b"\0" + FILES[rel] + b"\0")
+        self.assertEqual(prove.folder_digest(FILES), seen.hexdigest())
+        nested = {"b.txt": b"1", "a/z.txt": b"2", "a.txt": b"3"}
+        self.assertEqual([*sorted(nested, key=prove.pathlib.PurePosixPath)], ["a/z.txt", "a.txt", "b.txt"])
+
+
+class Stamped(unittest.TestCase):
+    def test_a_stamp_writes_the_proof_the_proven_pin_and_the_index_s_word(self):
+        text = json.dumps(result()).encode()
+        index = {"version": 1, "packs": [entry(older=[{"format": 6, "commit": "d" * 40}]), {"name": "linnet"}]}
+        new, proof, why = prove.stamp(index, "harrier", result(), text, today=datetime.date(2026, 12, 14), files=files)
+        self.assertEqual(why, "")
+        self.assertEqual(proof, {"walk": "agent-walk/2", "aerieos": "0.9.0-dev.7410", "at": "2026-12-14", "result": hashlib.sha256(text).hexdigest()})
+        e = new["packs"][0]
+        self.assertEqual(e["proof"], proof)
+        self.assertEqual(e["proven"], {"format": 7, "framework": "7.8", "commit": "a" * 40, "sha256": "b" * 64,
+                                       "platforms": ["linux/amd64"], "label": "Harrier", "held": "pinned", "proof": proof})
+        self.assertIs(new["proofs"], True)
+        self.assertNotIn("proof", new["packs"][1])
+
+    def test_a_refused_result_stamps_nothing(self):
+        index = {"packs": [entry()]}
+        new, proof, why = prove.stamp(index, "harrier", result(ok=False), b"{}", files=files)
+        self.assertIsNone(new)
+        self.assertIn("harrier: the walk did not pass", why)
+        self.assertNotIn("proofs", index)
+        self.assertIn("lists no kestrel", prove.stamp(index, "kestrel", result(), b"{}", files=files)[2])
+
+
+class Held(unittest.TestCase):
+    def setUp(self):
+        self.text = json.dumps(result()).encode()
+        self.index, self.proof, why = prove.stamp({"packs": [entry()]}, "harrier", result(), self.text, files=files)
+        self.assertEqual(why, "")
+
+    def held(self, index=None, before=None, kept=None):
+        kept = {("harrier", "a" * 40): self.text} if kept is None else kept
+        return prove.held(index or self.index, before, read=lambda n, c: kept.get((n, c)), files=files)
+
+    def test_a_stamped_index_holds(self):
+        self.assertEqual(self.held(), [])
+        self.assertEqual(self.held({"packs": [entry()]}), [], "an index with no proof says nothing of them")
+
+    def test_a_proof_without_its_result_or_with_another_is_refused(self):
+        self.assertTrue(any("is not kept" in e for e in self.held(kept={})))
+        self.assertTrue(any("not the one its proof names" in e for e in self.held(kept={("harrier", "a" * 40): b"{}"})))
+
+    def test_a_pin_that_moved_keeps_its_proven_pin_and_no_proof(self):
+        moved = json.loads(json.dumps(self.index))
+        moved["packs"][0].update(commit="c" * 40, sha256="d" * 64)
+        self.assertTrue(any("unproven until it is walked" in e for e in self.held(moved)), "the proof left on the moved pin")
+        del moved["packs"][0]["proof"]
+        self.assertEqual(self.held(moved), [], "the proven pin stays, held to its own result")
+        # ...and the proven pin may not be dropped.
+        del moved["packs"][0]["proven"]
+        self.assertTrue(any("names no proven pin now" in e for e in self.held(moved, before=self.index)))
+
+    def test_proofs_are_said_on_the_index(self):
+        quiet = json.loads(json.dumps(self.index))
+        del quiet["proofs"]
+        self.assertTrue(any("does not say so" in e for e in self.held(quiet)))
+
+    def test_a_kept_result_that_did_not_pass_proves_nothing(self):
+        text = json.dumps(result(ok=False)).encode()
+        index = json.loads(json.dumps(self.index))
+        for pin in (index["packs"][0], index["packs"][0]["proven"]):
+            pin["proof"]["result"] = prove.hashlib.sha256(text).hexdigest()
+        self.assertTrue(any("does not prove it" in e for e in self.held(index, kept={("harrier", "a" * 40): text})))
+
+
+if __name__ == "__main__":
+    unittest.main()

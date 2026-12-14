@@ -312,8 +312,8 @@ def index_moves(old, new, paths):
             # nothing else of its entry. Whether a maintainer marked it and
             # whether its repository's change is moved pins alone is asked
             # of that repository beside this (tools/follow.py held).
-            if {k: v for k, v in x.items() if k not in ("commit", "sha256")} != {k: v for k, v in y.items() if k not in ("commit", "sha256")}:
-                why.append(f"the entry {name} changed more than its commit and its sha256")
+            if {k: v for k, v in x.items() if k not in ("commit", "sha256", "proof")} != {k: v for k, v in y.items() if k not in ("commit", "sha256")}:
+                why.append(f"the entry {name} changed more than its commit and its sha256 (a moved pin carries no proof)")
             elif not (isinstance(y.get("commit"), str) and COMMIT.fullmatch(y["commit"]) and y["commit"] != x.get("commit")
                       and isinstance(y.get("sha256"), str) and SHA256.fullmatch(y["sha256"])):
                 why.append(f"the entry {name} does not pin a new commit with its archive's sha256")
@@ -321,8 +321,9 @@ def index_moves(old, new, paths):
         if y.get("path") not in paths or x.get("path") != y.get("path"):
             why.append(f"the entry {name} changed, and its pack did not move")
             continue
-        if {k: v for k, v in x.items() if k not in ENTRY_MOVES} != {k: v for k, v in y.items() if k not in ENTRY_MOVES}:
-            why.append(f"the entry {name} changed more than its commit, its sha256 and its rev")
+        # ...and the proof of the pin it left, which a moved pin never carries.
+        if {k: v for k, v in x.items() if k not in (*ENTRY_MOVES, "proof")} != {k: v for k, v in y.items() if k not in ENTRY_MOVES}:
+            why.append(f"the entry {name} changed more than its commit, its sha256 and its rev (a moved pin carries no proof)")
         if not (isinstance(y.get("commit"), str) and COMMIT.fullmatch(y["commit"]) and y["commit"] != x.get("commit")):
             why.append(f"the entry {name} does not pin a new commit")
         if not (isinstance(y.get("sha256"), str) and SHA256.fullmatch(y["sha256"])):

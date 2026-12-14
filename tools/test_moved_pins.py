@@ -201,6 +201,13 @@ class TheIndex(unittest.TestCase):
     def test_the_moved_packs_entry_pins_a_new_commit_and_nothing_else_moves(self):
         self.assertEqual(mp.index_moves(index(CLAUDE, JDK), index(self.moved(), JDK, generated="2026-12-02T05:47:00Z"), self.PATHS), [])
 
+    def test_a_moved_pin_carries_no_proof(self):
+        proof = {"walk": "agent-walk/2", "aerieos": "0.9.0-dev.7410", "at": "2026-12-14", "result": "0" * 64}
+        was = dict(CLAUDE, proof=proof, proven={"format": 7, "commit": CLAUDE["commit"], "sha256": CLAUDE["sha256"], "proof": proof})
+        self.assertEqual(mp.index_moves(index(was, JDK), index(self.moved(proven=was["proven"]), JDK), self.PATHS), [], "the proof goes, the proven pin stays")
+        self.assertIn("a moved pin carries no proof", " ".join(mp.index_moves(index(was, JDK), index(self.moved(proof=proof, proven=was["proven"]), JDK), self.PATHS)))
+        self.assertIn("changed more", " ".join(mp.index_moves(index(was, JDK), index(self.moved(), JDK), self.PATHS)), "the proven pin may not go with it")
+
     def test_an_agents_adapter_is_never_a_moved_pin(self):
         was = dict(CLAUDE, adapter_rev=2)
         self.assertEqual(mp.index_moves(index(was, JDK), index(self.moved(adapter_rev=2), JDK), self.PATHS), [], "carried as it was")
