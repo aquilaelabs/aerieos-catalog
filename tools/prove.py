@@ -8,7 +8,8 @@ tools/proof/agent-walk.sh for a coding agent): what ran, each observation,
 its verdict, the build it ran on and the pack it walked. A result stamps a
 pin only when it says every step passed and the pack it walked is the pin's
 own: the same commit of the same repository, or, for a pack the AerieOS
-release carries itself, a folder whose digest is the pin's folder's. A walk
+release carries itself, a folder whose digest is the pin's folder's (its
+history aside, which a release's copy does not carry). A walk
 of one manifest never stamps another.
 
 Stamped, the result is kept as proofs/NAME/COMMIT.json, the entry's pin
@@ -36,6 +37,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = os.path.join(ROOT, "index.json")
 PROOFS = os.path.join(ROOT, "proofs")
 SELF = ("https://github.com/aquilaelabs/aerieos-catalog", "https://github.com/aquilaelabs/builderbot-catalog")
+HISTORY = "history.json"
 # What a pin is, as `older` keeps one: the words `proven` keeps too.
 PIN_KEYS = ("format", "framework", "commit", "sha256", "platforms", "label", "held", "online", "proof")
 # The walks a proof may name, and the least revision of each that records
@@ -101,7 +103,10 @@ def refused(entry, result, files=pin_files):
     got = files(str(entry.get("commit")), entry["path"])
     if got is None:
         return f"the pin's folder {entry['path']} could not be read at {str(entry.get('commit'))[:12]}"
-    if folder_digest(got) != pack["bundled"]:
+    # ...but for its history (history.json), which the catalog's folder
+    # keeps and a release's copy does not carry: what an update changed,
+    # read by a page and by nothing that runs.
+    if folder_digest({k: v for k, v in got.items() if k != HISTORY}) != pack["bundled"]:
         return (f"the walk was of the copy of {name} its AerieOS carries, whose folder is not the pin's at {str(entry.get('commit'))[:12]} "
                 "(the two differ): pin the manifest that was walked, or install the pin on the node and walk that")
     return ""

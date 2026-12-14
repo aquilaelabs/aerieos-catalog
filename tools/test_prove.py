@@ -59,7 +59,9 @@ class Refused(unittest.TestCase):
 
     def test_the_copy_a_release_carries_is_held_to_the_pin_s_folder(self):
         r = result()
-        r["pack"].update(commit="", url="", path="", bundled=prove.folder_digest(FILES))
+        # A release's copy carries no history, and is the pin's folder without it.
+        carried = {k: v for k, v in FILES.items() if k != "history.json"}
+        r["pack"].update(commit="", url="", path="", bundled=prove.folder_digest(carried))
         self.assertEqual(self.why(r), "")
         r["pack"]["bundled"] = prove.folder_digest({**FILES, "bbtool.json": b'{"name": "harrier", "more": 1}\n'})
         self.assertIn("the two differ", self.why(r))
