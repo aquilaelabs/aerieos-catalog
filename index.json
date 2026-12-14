@@ -8,7 +8,7 @@
   "7": "0.9.0-dev.7385"
  },
  "version": 1,
- "generated": "2026-12-14T21:51:06Z",
+ "generated": "2026-12-14T21:54:52Z",
  "packs": [
   {
    "name": "jdk",
@@ -1120,9 +1120,9 @@
    "name": "gemini",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "c1a0541f6b01109f9066d86b05d45745a7b0bc4b",
+   "commit": "887b0ef1f8961ab35d21769b2b69d3405c2eaaf5",
    "path": "packs/aerie/gemini",
-   "sha256": "aa16d7438acba7c37a32bfcaddd35f7032e0f3e1fad9c800b7b516ceeefc0558",
+   "sha256": "a2f513d75a7d764dcaf6f1b39307cb032ab081ab2da48c845d0432316e938440",
    "tier": "aerie",
    "withdrawn": false,
    "about": "Google's coding agent, Antigravity CLI (agy), as a session's agent beside the ones AerieOS ships: handed the briefing and held by the same guards through its own hooks. It signs in with a Google account, from its page or in its own terminal, or runs on a Gemini API key.",
