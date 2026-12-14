@@ -83,9 +83,9 @@ class Refused(unittest.TestCase):
 
 class Stamped(unittest.TestCase):
     def test_a_stamp_writes_the_proof_the_proven_pin_and_the_index_s_word(self):
-        text = json.dumps(result()).encode()
+        text = prove.kept_text(result())
         index = {"version": 1, "packs": [entry(older=[{"format": 6, "commit": "d" * 40}]), {"name": "linnet"}]}
-        new, proof, why = prove.stamp(index, "harrier", result(), text, today=datetime.date(2026, 12, 14), files=files)
+        new, proof, why = prove.stamp(index, "harrier", result(), today=datetime.date(2026, 12, 14), files=files)
         self.assertEqual(why, "")
         self.assertEqual(proof, {"walk": "agent-walk/2", "aerieos": "0.9.0-dev.7410", "at": "2026-12-14", "result": hashlib.sha256(text).hexdigest()})
         e = new["packs"][0]
@@ -95,19 +95,28 @@ class Stamped(unittest.TestCase):
         self.assertIs(new["proofs"], True)
         self.assertNotIn("proof", new["packs"][1])
 
+    def test_a_kept_proof_holds_the_verdicts_and_nothing_the_walk_saw(self):
+        raw = result(space="hello", ended=[[1, {"ok": True}]])
+        raw["steps"][1]["saw"] = {"said": "/workspace/.worktrees/hello/u_0a1b2c3d-harrier-2", "tail": ["ann@example.org"]}
+        raw["pack"]["node"] = "somebody's-machine"
+        text = prove.kept_text(raw).decode()
+        for private in ("u_0a1b2c3d", "ann@example.org", "somebody's-machine", "hello"):
+            self.assertNotIn(private, text)
+        self.assertEqual(prove.refused(entry(), json.loads(text), files), "", "it proves what the whole result proved")
+
     def test_a_refused_result_stamps_nothing(self):
         index = {"packs": [entry()]}
-        new, proof, why = prove.stamp(index, "harrier", result(ok=False), b"{}", files=files)
+        new, proof, why = prove.stamp(index, "harrier", result(ok=False), files=files)
         self.assertIsNone(new)
         self.assertIn("harrier: the walk did not pass", why)
         self.assertNotIn("proofs", index)
-        self.assertIn("lists no kestrel", prove.stamp(index, "kestrel", result(), b"{}", files=files)[2])
+        self.assertIn("lists no kestrel", prove.stamp(index, "kestrel", result(), files=files)[2])
 
 
 class Held(unittest.TestCase):
     def setUp(self):
-        self.text = json.dumps(result()).encode()
-        self.index, self.proof, why = prove.stamp({"packs": [entry()]}, "harrier", result(), self.text, files=files)
+        self.text = prove.kept_text(result())
+        self.index, self.proof, why = prove.stamp({"packs": [entry()]}, "harrier", result(), files=files)
         self.assertEqual(why, "")
 
     def held(self, index=None, before=None, kept=None):
@@ -138,7 +147,7 @@ class Held(unittest.TestCase):
         self.assertTrue(any("does not say so" in e for e in self.held(quiet)))
 
     def test_a_kept_result_that_did_not_pass_proves_nothing(self):
-        text = json.dumps(result(ok=False)).encode()
+        text = prove.kept_text(result(ok=False))
         index = json.loads(json.dumps(self.index))
         for pin in (index["packs"][0], index["packs"][0]["proven"]):
             pin["proof"]["result"] = prove.hashlib.sha256(text).hexdigest()

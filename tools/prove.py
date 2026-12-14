@@ -12,7 +12,8 @@ release carries itself, a folder whose digest is the pin's folder's (its
 history aside, which a release's copy does not carry). A walk
 of one manifest never stamps another.
 
-Stamped, the result is kept as proofs/NAME/COMMIT.json, the entry's pin
+Stamped, the result is kept as proofs/NAME/COMMIT.json (its verdicts and
+the pack it walked: what the walk saw on the way stays with the walker), the entry's pin
 gains `proof` (the walk and its revision, the AerieOS build, the day, and
 the kept result's sha256, so the index's signature covers it), the entry
 keeps that pin under `proven` (the one an install without the dev switch
@@ -112,7 +113,25 @@ def refused(entry, result, files=pin_files):
     return ""
 
 
-def stamp(index, name, result, text, today=None, files=pin_files):
+def kept_form(result):
+    """A walk's result as a proof keeps it: the walk, the build, when, the
+    pack walked and each step's verdict. What the walk saw on the way (a
+    terminal's rows, a session's rows, the node's and the account's names)
+    is the walker's own evidence and stays with them: a kept proof is
+    public."""
+    pack = result.get("pack") if isinstance(result.get("pack"), dict) else {}
+    return {"walk": result.get("walk"), "rev": result.get("rev"), "agent": result.get("agent"), "at": result.get("at"),
+            "aerieos": result.get("aerieos"), "ok": result.get("ok"),
+            "steps": [{"name": s.get("name"), "ok": s.get("ok")} for s in result.get("steps") or [] if isinstance(s, dict)],
+            "pack": {k: pack.get(k) for k in ("program", "installed", "url", "commit", "path", "bundled") if k in pack}}
+
+
+def kept_text(result):
+    """The bytes a proof is kept as, which the pin's proof names by sha256."""
+    return (json.dumps(kept_form(result), indent=1) + "\n").encode()
+
+
+def stamp(index, name, result, today=None, files=pin_files):
     """(index with the pin stamped, the proof, error): the entry's pin
     gains `proof`, the entry keeps the pin under `proven`, and the index
     says it carries proofs."""
@@ -123,7 +142,7 @@ def stamp(index, name, result, text, today=None, files=pin_files):
     if why:
         return None, None, f"{name}: {why}"
     proof = {"walk": f"{result['walk']}/{result['rev']}", "aerieos": str(result["aerieos"]),
-             "at": (today or datetime.date.today()).isoformat(), "result": hashlib.sha256(text).hexdigest()}
+             "at": (today or datetime.date.today()).isoformat(), "result": hashlib.sha256(kept_text(result)).hexdigest()}
     entry["proof"] = proof
     entry["proven"] = {k: entry[k] for k in PIN_KEYS if k in entry}
     index["proofs"] = True
@@ -214,7 +233,7 @@ def main(argv):
         return 1
     with open(INDEX, encoding="utf-8") as f:
         index = json.load(f)
-    new, proof, why = stamp(index, a.name, result, text)
+    new, proof, why = stamp(index, a.name, result)
     if why:
         print(f"prove: {why}", file=sys.stderr)
         return 1
@@ -225,7 +244,7 @@ def main(argv):
     dest = kept_path(a.name, commit)
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, "wb") as f:
-        f.write(text)
+        f.write(kept_text(result))
     with open(INDEX, "w", encoding="utf-8") as f:
         f.write(json.dumps(new, indent=1) + "\n")
     print(f"prove: kept {os.path.relpath(dest, ROOT)}; run the sign workflow for this branch before it merges")

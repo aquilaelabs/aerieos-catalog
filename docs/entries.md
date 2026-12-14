@@ -28,9 +28,10 @@ anything is fetched:
 
 Nothing reaches an ordinary install from here until it is proven. A pin is
 proven when a scripted walk of it on a running AerieOS passed and its
-result is kept: `proofs/NAME/COMMIT.json` is the walk's own result file
-(what ran, each thing it observed, the build it ran on, the pack it
-walked), and the pin says `proof`: the walk and its revision, the AerieOS
+result is kept: `proofs/NAME/COMMIT.json` holds the walk, the build it ran
+on, the pack it walked and each step's verdict (what the walk saw on the
+way, a terminal's rows or an account's name, stays with whoever walked
+it), and the pin says `proof`: the walk and its revision, the AerieOS
 build, the day, and the sha256 of the kept result, so the index's
 signature covers it. For a coding agent the walk is AerieOS's
 `tools/proof/agent-walk.sh`: a session starts, the agent's hooks are heard
