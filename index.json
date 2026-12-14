@@ -8,7 +8,7 @@
   "7": "0.9.0-dev.7385"
  },
  "version": 1,
- "generated": "2026-12-14T16:57:50Z",
+ "generated": "2026-12-14T22:50:51Z",
  "packs": [
   {
    "name": "jdk",
@@ -431,9 +431,9 @@
   {
    "name": "audio",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+   "commit": "761815e1b1976c0cf927f84255ced864b354c92e",
    "path": "packs/official/audio",
-   "sha256": "345e4d1046c04ce4f634e9507019bcec750496fce870b9ad127a5b8bc048e8d6",
+   "sha256": "1138f6d9cc171cce0d6682cfe9cf5a68ab7e30ed156dd6995b3d72ba400d3135",
    "tier": "official",
    "withdrawn": false,
    "about": "What aerie tool sound say and hear run: piper turns text into speech, and whisper turns a recording back into text with its times. About 800 MB.",
@@ -445,7 +445,7 @@
    "maker": "AerieOS",
    "framework": "5.1",
    "held": "pinned",
-   "shipped_rev": 6,
+   "shipped_rev": 7,
    "topics": [
     "media",
     "ai"
@@ -455,9 +455,9 @@
   {
    "name": "pytorch",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+   "commit": "761815e1b1976c0cf927f84255ced864b354c92e",
    "path": "packs/official/pytorch",
-   "sha256": "3b8a85d0c8e6e851025e89d8ef17daf251f1e4e557bae74f634a2205e5e4441a",
+   "sha256": "2e0dc51532403b8ee704fed8bc1ab14513ce21ed6176f34ce34bbf0cce63edda",
    "tier": "official",
    "withdrawn": false,
    "about": "PyTorch with CUDA, numpy and ONNX, run as python-ml, for training or running a model on the node's NVIDIA card (driver 580 or newer); without a card it runs on the CPU. About 6 GB.",
@@ -469,7 +469,7 @@
    "maker": "AerieOS",
    "framework": "5.1",
    "held": "pinned",
-   "shipped_rev": 6,
+   "shipped_rev": 7,
    "topics": [
     "ai"
    ],
@@ -501,9 +501,9 @@
   {
    "name": "diagrams",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+   "commit": "761815e1b1976c0cf927f84255ced864b354c92e",
    "path": "packs/official/diagrams",
-   "sha256": "42bba6b7fe4624b1090913b2ee4119228cfeb8a2baf2e3652e226de1ede6f951",
+   "sha256": "703833ecaa3b4e5df8d89a38613961c9f1096dbcd5bdd68bdd175b5e9d6416e1",
    "tier": "official",
    "withdrawn": false,
    "about": "What aerie tool diagrams runs: PlantUML and Mermaid, diagrams drawn from text. Needs jdk and playwright beside it.",
@@ -515,7 +515,7 @@
    "maker": "AerieOS",
    "framework": "5.5",
    "held": "pinned",
-   "shipped_rev": 6,
+   "shipped_rev": 7,
    "topics": [
     "documents"
    ],
@@ -737,9 +737,9 @@
    "name": "claude",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "48eb7e2cec1f9c095bdd57964f9dbf778310089a",
+   "commit": "761815e1b1976c0cf927f84255ced864b354c92e",
    "path": "packs/agents/claude",
-   "sha256": "fc64d1efa18e2b52c183f916d3b334417e25b80473fac1ecee7a9e1f56bab03b",
+   "sha256": "0618d445e361967b546fafb9c97a860b43af44cd46707f41a6d8e5ff4d0109b8",
    "tier": "official",
    "withdrawn": false,
    "about": "Anthropic's coding agent, Claude Code, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with a Claude account, from its page or in its own terminal.",
@@ -843,9 +843,9 @@
    "name": "copilot",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+   "commit": "761815e1b1976c0cf927f84255ced864b354c92e",
    "path": "packs/agents/copilot",
-   "sha256": "62d20603838232129f62e5faa9f50d55d0533bfba78cfbf44a6eaccdd3f3816d",
+   "sha256": "7c3243e4d1258118c66505cab68868055f8211734cbccb5764a810c2c676b67a",
    "tier": "official",
    "withdrawn": false,
    "about": "GitHub's coding agent, Copilot CLI, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with a GitHub account, from its page or in its own terminal.",
@@ -1023,9 +1023,9 @@
    "name": "nginx",
    "kind": "service",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+   "commit": "761815e1b1976c0cf927f84255ced864b354c92e",
    "path": "packs/services/nginx",
-   "sha256": "eafc2391d8612741e8360ee2db76d111d008151346fca58d4be263c72d6dc8c0",
+   "sha256": "61099c5572c814606e2617a6f1256d19d15713f13e4b7ba630fa38e00373382a",
    "tier": "official",
    "withdrawn": false,
    "about": "nginx on this node in front of its containers: a hostname routed to a container's port, with a certificate of your own or one from Let's Encrypt kept renewed. Its routes and certificates are on its own page, opened from Installed.",
