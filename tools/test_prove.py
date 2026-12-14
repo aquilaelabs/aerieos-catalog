@@ -109,6 +109,11 @@ class Packs(unittest.TestCase):
         self.assertIn("is not one this pin's manifest names", self.why(self.walked(commit="", program="9.9"), held="installer"))
         self.assertIn("does not say what the copy", self.why(self.walked(commit="")), "one that is pinned says its download")
 
+    def test_a_kit_s_part_is_walked_under_its_name_on_a_node(self):
+        r = self.walked()
+        r["agent"] = "kite:tail"
+        self.assertEqual(prove.refused(entry(name="kite-tail", path="packs/official/kite-tail"), r, self.files), "")
+
     def test_a_walk_whose_use_failed_proves_nothing(self):
         r = self.walked()
         r["steps"][1]["ok"] = False

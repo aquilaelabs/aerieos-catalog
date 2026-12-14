@@ -78,7 +78,8 @@ def refused(entry, result, files=pin_files):
     walk = result["walk"]
     if not isinstance(result.get("rev"), int) or result["rev"] < WALKS[walk]:
         return f"the result is {walk} revision {result.get('rev')}, from before a walk recorded the pack it walked: walk it again"
-    if result.get("agent") != name:
+    # (a part of a larger kit is NAME:PART on a node and NAME-PART here, a folder's name)
+    if str(result.get("agent") or "").replace(":", "-") != name:
         return f"the result is a walk of {result.get('agent')}, not of {name}"
     steps = result.get("steps")
     if result.get("ok") is not True or not isinstance(steps, list) or not steps or not all(isinstance(s, dict) and s.get("ok") is True for s in steps):
