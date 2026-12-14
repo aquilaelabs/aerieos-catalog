@@ -784,7 +784,31 @@
      "online": "Its installer downloads the Claude Code program for this machine from downloads.claude.ai and checks it against the sha256 that release's manifest states; the program then sets up its own launcher.",
      "install_rev": 2
     }
-   ]
+   ],
+   "proof": {
+    "walk": "agent-walk/2",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-14",
+    "result": "3465c96cd02b4ce13dbc58ca0299544894626f3bf26cf405fdd2271e2d2318fc"
+   },
+   "proven": {
+    "format": 7,
+    "framework": "7.6",
+    "commit": "1d7a5e605091907ed40e268eff1b05a2c031ac3e",
+    "sha256": "30db543ac829860282663cb0d0df2fe4ab5703beacce505406af8ba4b049e2ad",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "label": "Claude",
+    "held": "pinned",
+    "proof": {
+     "walk": "agent-walk/2",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-14",
+     "result": "3465c96cd02b4ce13dbc58ca0299544894626f3bf26cf405fdd2271e2d2318fc"
+    }
+   }
   },
   {
    "name": "codex",
@@ -888,7 +912,31 @@
      "held": "pinned",
      "install_rev": 3
     }
-   ]
+   ],
+   "proof": {
+    "walk": "agent-walk/2",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-14",
+    "result": "137d6e6313996d1bb4dd839983225ef7fcc3687728ad669bf5a2271a6115adca"
+   },
+   "proven": {
+    "format": 7,
+    "framework": "7.8",
+    "commit": "8b5669f89dcae027f432eb4745ffe9f5b5913c5b",
+    "sha256": "ce6b3a598beba1c62b54a9bcfb6377a5b5d78209ab3cc3774ef8a1a6f27c9006",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "label": "Copilot",
+    "held": "pinned",
+    "proof": {
+     "walk": "agent-walk/2",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-14",
+     "result": "137d6e6313996d1bb4dd839983225ef7fcc3687728ad669bf5a2271a6115adca"
+    }
+   }
   },
   {
    "name": "grok",
@@ -1453,5 +1501,6 @@
    ],
    "added": "2026-11-20"
   }
- ]
+ ],
+ "proofs": true
 }
