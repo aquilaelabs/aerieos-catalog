@@ -81,6 +81,40 @@ class Refused(unittest.TestCase):
         self.assertEqual([*sorted(nested, key=prove.pathlib.PurePosixPath)], ["a/z.txt", "a.txt", "b.txt"])
 
 
+class Packs(unittest.TestCase):
+    """A toolchain's walk is held to its pin by what the copy on the node
+    was installed from."""
+    MANIFEST = json.dumps({"name": "kite", "install": {"fetch": [{"platform": "linux/amd64", "sha256": "5" * 64, "version": "3.2.1"}]}}).encode()
+
+    def files(self, commit, path):
+        return {"bbtool.json": self.MANIFEST, "history.json": b"[]\n"}
+
+    def walked(self, **pack):
+        return {"walk": "pack-walk", "rev": 1, "agent": "kite", "at": "2026-12-14T23:00:00.000Z", "aerieos": "0.9.0-dev.7414", "ok": True,
+                "steps": [{"name": "installed", "ok": True}, {"name": "use", "ok": True}],
+                "pack": {"kind": "toolchain", "installed": True, "program": "3.2.1", "url": "", "commit": "5" * 64, "path": "", **pack}}
+
+    def why(self, r, **more):
+        return prove.refused(entry(name="kite", path="packs/official/kite", **more), r, self.files)
+
+    def test_a_copy_installed_from_the_download_the_pin_holds_proves_it(self):
+        self.assertEqual(self.why(self.walked()), "")
+        self.assertEqual(self.why(self.walked(commit="a" * 40)), "", "or fetched at the pin's own commit")
+
+    def test_a_copy_from_another_download_is_refused(self):
+        self.assertIn("another download than this pin holds", self.why(self.walked(commit="6" * 64)))
+
+    def test_one_its_maker_s_installer_fetches_is_held_to_the_manifest_s_version(self):
+        self.assertEqual(self.why(self.walked(commit=""), held="installer"), "")
+        self.assertIn("is not one this pin's manifest names", self.why(self.walked(commit="", program="9.9"), held="installer"))
+        self.assertIn("does not say what the copy", self.why(self.walked(commit="")), "one that is pinned says its download")
+
+    def test_a_walk_whose_use_failed_proves_nothing(self):
+        r = self.walked()
+        r["steps"][1]["ok"] = False
+        self.assertIn("use", self.why(r))
+
+
 class Stamped(unittest.TestCase):
     def test_a_stamp_writes_the_proof_the_proven_pin_and_the_index_s_word(self):
         text = prove.kept_text(result())

@@ -43,7 +43,7 @@ HISTORY = "history.json"
 PIN_KEYS = ("format", "framework", "commit", "sha256", "platforms", "label", "held", "online", "proof")
 # The walks a proof may name, and the least revision of each that records
 # the pack it walked.
-WALKS = {"agent-walk": 2}
+WALKS = {"agent-walk": 2, "pack-walk": 1}
 
 
 def folder_digest(files):
@@ -89,6 +89,8 @@ def refused(entry, result, files=pin_files):
     pack = result.get("pack")
     if not isinstance(pack, dict) or not pack.get("installed"):
         return "the result does not say the pack it walked as installed on the node"
+    if walk == "pack-walk":
+        return _pack_refused(entry, pack, files)
     if pack.get("commit") and not pack.get("bundled"):
         # Installed from a repository at a commit: the pin's own, or nothing.
         if pack.get("url") not in ((entry.get("url"),) if entry.get("url") not in SELF else SELF) \
@@ -123,12 +125,63 @@ def kept_form(result):
     return {"walk": result.get("walk"), "rev": result.get("rev"), "agent": result.get("agent"), "at": result.get("at"),
             "aerieos": result.get("aerieos"), "ok": result.get("ok"),
             "steps": [{"name": s.get("name"), "ok": s.get("ok")} for s in result.get("steps") or [] if isinstance(s, dict)],
-            "pack": {k: pack.get(k) for k in ("program", "installed", "url", "commit", "path", "bundled") if k in pack}}
+            "pack": {k: pack.get(k) for k in ("kind", "program", "installed", "url", "commit", "path", "bundled", "tree") if k in pack}}
 
 
 def kept_text(result):
     """The bytes a proof is kept as, which the pin's proof names by sha256."""
     return (json.dumps(kept_form(result), indent=1) + "\n").encode()
+
+
+def _said(doc, key):
+    """Every string a manifest says under `key`, at any depth."""
+    out = set()
+    if isinstance(doc, dict):
+        for k, v in doc.items():
+            if k == key and isinstance(v, str):
+                out.add(v)
+            out |= _said(v, key)
+    elif isinstance(doc, list):
+        for v in doc:
+            out |= _said(v, key)
+    return out
+
+
+def _pack_refused(entry, pack, files):
+    """Why a walk of an installed toolchain or tool pack is not a walk of
+    this pin, or "". The copy on the node names what it was installed from
+    (its receipt): the pin's own commit for a pack fetched at one, or the
+    sha256 the download was held to, which the pin's manifest must be the
+    one to say. One its maker's own installer fetches (held installer)
+    names neither, and is held to the version the manifest says."""
+    name = entry.get("name")
+    got = files(str(entry.get("commit")), str(entry.get("path") or "")) if entry.get("url") in SELF and entry.get("path") else None
+    from_ = str(pack.get("commit") or "")
+    if from_ == entry.get("commit"):
+        return ""
+    if got is None:
+        return (f"the walk was of a copy installed from {from_[:12] or 'nothing it names'}, and the pin is {str(entry.get('commit'))[:12]}: "
+                "install the pin on the node and walk that")
+    doc = None
+    for rel in ("bbtool.json", "bbapp.json"):
+        if rel in got:
+            try:
+                doc = json.loads(got[rel])
+            except ValueError:
+                doc = None
+            break
+    if doc is None:
+        return f"the pin's folder {entry['path']} holds no manifest that reads"
+    if from_:
+        if from_ in _said(doc, "sha256") | _said(doc, "commit"):
+            return ""
+        return (f"the walk was of a copy of {name} installed from another download than this pin holds it to ({from_[:12]}): "
+                "update it on the node to the pin and walk that")
+    versions = _said(doc, "version")
+    if entry.get("held") == "installer" and pack.get("program") and (not versions or str(pack["program"]) in versions):
+        return ""
+    return (f"the walk does not say what the copy of {name} was installed from, and its version ({pack.get('program') or 'none said'}) "
+            "is not one this pin's manifest names: update it on the node to the pin and walk that")
 
 
 def stamp(index, name, result, today=None, files=pin_files):
