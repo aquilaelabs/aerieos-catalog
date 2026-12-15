@@ -9,7 +9,7 @@
  },
  "proofs": true,
  "version": 1,
- "generated": "2026-12-15T00:52:24Z",
+ "generated": "2026-12-15T00:55:06Z",
  "packs": [
   {
    "name": "jdk",
@@ -1214,9 +1214,9 @@
   {
    "name": "rust",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
+   "commit": "b91b6e4d7690eec4b3829fd15c807071f671adfa",
    "path": "packs/official/rust",
-   "sha256": "fa2d6932c07e79ddb454ab863e108edf8da03231ab45e9c98be90acd6a140483",
+   "sha256": "c23f7e69c7174b03788061ced3ab35c06dfce34b00cda27303c20259eeda27af",
    "tier": "official",
    "withdrawn": false,
    "about": "rustup, cargo and one pinned stable toolchain. Building for Windows also needs a linker: mingw, or zig with cargo-zigbuild.",
@@ -1229,7 +1229,7 @@
    "framework": "5.1",
    "held": "installer",
    "online": "rustup downloads the pinned Rust toolchain (the version this row's channel list names) from static.rust-lang.org and checks each file against that version's list",
-   "shipped_rev": 3,
+   "shipped_rev": 4,
    "topics": [
     "languages"
    ],
