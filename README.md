@@ -45,11 +45,13 @@ it. [What is in this repository](docs/repository.md) says each file's part.
 1. Write a pack and try it on your own AerieOS first: the Library's
    **Add your own** reads it, shows what it would fetch and run, and keeps
    it as Sideloaded. Nothing has to be submitted to use it yourself.
-2. To offer it to everyone, open a pull request that adds its entry.
+2. To offer it to everyone, push it to a public repository of your own
+   and open an issue here with the form **Submit a pack**: a job reads
+   your repository, writes the entry and opens the pull request for you
+   ([Submitting a pack](docs/submitting.md)).
    [Submitting to the catalog](https://github.com/aquilaelabs/aerieos/blob/main/docs/submitting.md)
-   goes from an empty folder to a merged entry, with a worked example of a
-   tool pack, a coding agent and a Docker app; [its short form](docs/submitting.md)
-   is here.
+   goes from an empty folder to a pack worth submitting, with a worked
+   example of a tool pack, a coding agent and a Docker app.
 
 ## Docs
 

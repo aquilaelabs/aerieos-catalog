@@ -50,6 +50,15 @@
   bounds `download-scan.py` states at its head: the move is held for a
   person, with the sentence, on the branch `seen`
   ([How a pin moves](pins.md)).
+- `.github/ISSUE_TEMPLATE/submit-a-pack.yml`, `.github/workflows/submit.yml`
+  and `tools/submission.py`: how a pack is submitted. The form asks for a
+  repository, a folder, what the pack is and who makes the tool, with the
+  builder's pointer file as an optional attachment; the workflow hands the
+  issue to the tool as data, which fetches the repository without running
+  anything of it, writes the entry with AerieOS's entry writer, and writes
+  the answer for the issue and the description for the pull request. One
+  job reads, a second opens the pull request where the check passed, a
+  third comments ([Submitting a pack](submitting.md)).
 - `packs/official/NAME`, `packs/agents/NAME` and `packs/services/NAME`:
   every toolchain, coding agent and service AerieOS ships, as a pack in
   bbtool.json's format, written

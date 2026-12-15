@@ -5,8 +5,7 @@ the reference, one subject each.
 
 **Using and adding entries**
 
-- [Submitting a pack](submitting.md): the short form of AerieOS's own
-  [Submitting to the catalog](https://github.com/aquilaelabs/aerieos/blob/main/docs/submitting.md)
+- [Submitting a pack](submitting.md): the issue form, what its job does and says, the builder's file, and the manual way
 - [An entry](entries.md): each field of an index entry
 - [Who stands behind an entry](makers.md): the tiers a card shows, and who a tool is by
 - [Makers' icons](maker-icons.md): which entries may wear their maker's icon, read from each maker's brand terms

@@ -2,7 +2,7 @@
 
 ## What the repository's settings hold
 
-Six things no file here can say. Each is set once, in the repository's
+Seven things no file here can say. Each is set once, in the repository's
 settings:
 
 - **A ruleset on `main`** (or a branch protection rule) that takes changes
@@ -53,6 +53,13 @@ settings:
   nothing else, and the push key is written for the push and removed after
   it. Taking the variable away turns it off, and every pin is proposed by
   the pins job again.
+- **Submissions by the form**: a label `submission`, which the form
+  (`.github/ISSUE_TEMPLATE/submit-a-pack.yml`) puts on its issues and the
+  submit workflow runs for, and, under Settings, Actions, General,
+  **Allow GitHub Actions to create and approve pull requests**, without
+  which the job that opens a submission's pull request is refused (the
+  pins job needs the same). The workflow uses no secret and no
+  environment. Its branches are `submit/N`, one an issue.
 - **A branch that moves a pin of a pack kept here is merged with a merge
   commit.** Squashed or rebased, the commit the index pins is on no
   branch, and the check on `main` refuses the pin.
@@ -116,6 +123,69 @@ in its Controller settings, and no release ever does.
 
 Then the sign workflow is run for the branch as for any change to the
 index.
+
+## Reviewing a submission
+
+A submission arrives as an issue made with the form, and where the
+catalog's check passed, as a pull request from the branch `submit/N` that
+the submit workflow opened and linked to the issue
+([Submitting a pack](submitting.md)). The pull request changes one thing:
+one entry added at the end of `index.json`, at tier `vetted`, with no
+proof. `main`'s own tool held it to that before it was pushed.
+
+**What the pull request says**, in its description, each line something
+you can check:
+
+- *What was fetched*: the repository, the full commit, the folder, the
+  sha256 the entry pins and the one command that reproduces it; the files
+  at the pin; and whether the builder's file was attached, which commit it
+  named, and whether its copy of the manifest differs from the
+  repository's (the repository's is what is pinned).
+- *The entry*, as AerieOS's entry writer wrote it.
+- *What it fetches and runs*, from the manifest as the Library's Look
+  reads it: what its downloads are held to (`pinned` or `installer`, with
+  the sentence), each declared download with its address and its sha256 or
+  signature, each install step, the verify, each verb's words, the hosts
+  it says it reaches, whether it asks for root. For an app, its images.
+- *Whose it is*: the account the repository is under, and whether the
+  account that opened the issue is that one. Where it is not, hear from
+  the owner first.
+- *What the job did not do*: it ran nothing of the pack, installed nothing
+  and scanned nothing, and signed nothing.
+
+**What is yours to do**, in order:
+
+1. Read the install steps and the verbs at the pinned commit, in the
+   submitter's repository: that each download is the maker's own, from the
+   maker's own address, and that the scripts do what the manifest says.
+2. Close and reopen the pull request. A pull request a workflow opens
+   starts no checks; reopened by you it runs `whose`, `index` and
+   `installs`, which installs the pack in a sandbox with each release's
+   own installer, with no network beyond the downloads it declares.
+3. Add one to three `topics` to the entry on the branch
+   ([An entry](entries.md)), and set tier `verified` only for a vendor
+   `verified-vendors.json` lists.
+4. Walk it on a dev instance, as any change is proven
+   ([Proving a change before it merges](#proving-a-change-before-it-merges)):
+   from a checkout of AerieOS, `tools/proof/pack-walk.sh` for a tool
+   pack, `tools/proof/agent-walk.sh` for a coding agent,
+   `tools/proof/app-walk.sh` for a Docker app.
+5. Scan what it installs, as a moved download is scanned
+   ([When the daily job holds a move](#when-the-daily-job-holds-a-move)):
+   install the entry with `tools/offline-install.py --entry ENTRY.json
+   --store DIR` and have Trivy read `DIR`. There is no older pin to
+   compare with, so read the findings themselves.
+6. Stamp the walk on the branch, `tools/prove.py NAME RESULT.json`, and
+   commit `proofs/` and `index.json`. The entry is vetted from here: it
+   has a maintainer's reading and a kept proof behind its tier.
+7. Run the sign workflow for `submit/N`, approve the environment `sign`,
+   and merge with a merge commit. The issue closes with it.
+8. To have its later pins move by themselves, add the entry's name to
+   `follows.json` in a change of its own ([How a pin moves](pins.md)).
+
+A submission you do not take: say why on the issue, close the pull request
+and delete its branch. A submitter who fixes their repository closes and
+reopens the issue, and the job reads it again and replaces the branch.
 
 ## When the daily job holds a move
 

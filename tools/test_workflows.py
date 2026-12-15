@@ -68,8 +68,8 @@ def scripts(name):
 class Every(unittest.TestCase):
     """What holds for every workflow."""
 
-    def test_the_workflows_are_the_six(self):
-        self.assertEqual(NAMES, ["check.yml", "fresh.yml", "moves.yml", "pins.yml", "sign.yml", "whose.yml"])
+    def test_the_workflows_are_the_seven(self):
+        self.assertEqual(NAMES, ["check.yml", "fresh.yml", "moves.yml", "pins.yml", "sign.yml", "submit.yml", "whose.yml"])
 
     def test_every_action_is_named_by_its_full_commit_with_its_version_beside_it(self):
         seen = 0
@@ -117,7 +117,7 @@ class Every(unittest.TestCase):
                 self.assertNotIn("${{", script, f"{name}: {script[:200]}")
         self.assertGreaterEqual(sum(len(scripts(n)) for n in NAMES), 12)
 
-    def test_a_token_that_can_write_is_given_to_five_jobs_and_no_other(self):
+    def test_a_token_that_can_write_is_given_to_seven_jobs_and_no_other(self):
         writers = {}
         for name in NAMES:
             # Every workflow starts from read alone.
@@ -125,7 +125,8 @@ class Every(unittest.TestCase):
             for job, body in jobs(name).items():
                 if re.search(r":\s*write\b", body):
                     writers[f"{name}:{job}"] = body
-        self.assertEqual(sorted(writers), ["fresh.yml:fresh", "moves.yml:remember", "pins.yml:propose", "sign.yml:sign", "sign.yml:whose"])
+        self.assertEqual(sorted(writers), ["fresh.yml:fresh", "moves.yml:remember", "pins.yml:propose", "sign.yml:sign", "sign.yml:whose",
+                                           "submit.yml:answer", "submit.yml:propose"])
         # The fifth writes a commit's status and nothing else: no contents,
         # no secret, no environment, and it keeps no token in a checkout.
         w = writers["sign.yml:whose"]
@@ -148,7 +149,7 @@ class Every(unittest.TestCase):
             else:
                 self.assertRegex(args, r"^-I held/tools/catalog-sign\.py (sign|verify) ", (prog, args))
         # ...and the one that says which index is current is held to its own
-        # limits (Fresh, below).
+        # limits (Fresh, below), as the two a submission is given are (Submit).
 
 
 class MovedPins(unittest.TestCase):
@@ -419,6 +420,160 @@ class Pins(unittest.TestCase):
     def test_any_other_failure_of_the_tool_is_the_jobs(self):
         self.assertEqual(self.decide(["usage: pins.py check"], 1)[:2], (1, ""))
         self.assertEqual(self.decide(["Traceback (most recent call last):"], 2)[:2], (2, ""))
+
+
+class Submit(unittest.TestCase):
+    """A submission by the issue form: an outsider's text and an outsider's
+    repository, read as data by main's tools, and a token that writes only
+    in the two jobs that touch neither."""
+
+    def test_it_runs_for_an_issue_from_mains_copy_and_never_for_a_pull_request(self):
+        whole, j = code("submit.yml"), jobs("submit.yml")
+        self.assertRegex(whole, r"\non:\n  issues:\n    types: \[opened, reopened, labeled\]\npermissions:\n  contents: read\nconcurrency:")
+        self.assertNotRegex(whole, r"pull_request|workflow_run|push:|schedule:|issue_comment")
+        self.assertEqual(sorted(j), ["answer", "look", "propose"])
+        # Only an issue that carries the form's label, and a label put on it starts a run only when it is that one.
+        self.assertIn("if: contains(github.event.issue.labels.*.name, 'submission') && (github.event.action != 'labeled' || github.event.label.name == 'submission')",
+                      j["look"])
+        # One run an issue at a time, the newer one's.
+        self.assertRegex(whole, r"concurrency:\n  group: submit-\$\{\{ github\.event\.issue\.number \}\}\n  cancel-in-progress: true\n")
+        # Every checkout is main's, and no action or script is taken from a tree.
+        self.assertEqual(whole.count("uses: actions/checkout@"), whole.count("ref: main\n"))
+        self.assertNotRegex(whole, r"uses: \./")
+        self.assertNotIn("secrets.", whole)
+        self.assertNotIn("environment:", whole)
+
+    def test_the_issues_text_reaches_a_step_through_its_environment_alone(self):
+        whole = code("submit.yml")
+        # What an outsider writes: the body, and the account's name.
+        for value in ("github.event.issue.body", "github.event.issue.user.login", "github.event.issue.title"):
+            for ln in whole.splitlines():
+                if value in ln:
+                    self.assertRegex(ln, r"^\s+[A-Z_]+: \$\{\{ " + re.escape(value) + r" \}\}$", ln)
+        self.assertNotIn("github.event.issue.title", whole)
+        self.assertNotIn("github.event.comment", whole)
+        for s in scripts("submit.yml"):
+            self.assertNotIn("ISSUE_BODY", s.replace("export OPEN_SUBMISSIONS", ""), "the body is the tool's to read, never the shell's")
+            self.assertNotRegex(s, r"\beval\b|\bsource\b|(^|\s)\. ")
+
+    def test_the_job_that_reads_the_submitters_repository_holds_nothing_and_runs_nothing_of_it(self):
+        look = jobs("submit.yml")["look"]
+        self.assertRegex(look, r"permissions:\n\s+contents: read\n\s+issues: read\n")
+        self.assertNotRegex(look, r":\s*write\b")
+        self.assertEqual(look.count("persist-credentials: false"), look.count("actions/checkout@"))
+        # The token is handed to the one step that lists the account's open submissions, before anything is fetched.
+        self.assertEqual(look.count("github.token"), 1)
+        self.assertLess(look.index("github.token"), look.index("tools/submission.py look"))
+        self.assertIn('--label submission --author "${ISSUE_AUTHOR}"', look)
+        # The programs it runs are main's tools, by the runner's python with no path of its own.
+        ran = [ln.strip() for s in scripts("submit.yml")[:4] for ln in s.splitlines() if re.search(r"\b(python3?|pip|npm|npx|node|uv|bash|sh|make|docker)\b", ln)]
+        self.assertEqual(ran, [
+            'tools/aerieos-checkouts.sh > "${RUNNER_TEMP}/releases" || code=$?',
+            'python3 -I tools/submission.py look --work "${work}" --aerieos "${AERIEOS:-/nonexistent}" || code=$?',
+            'python3 -I tools/catalog-check.py "${releases[@]}" --changed-from origin/main --outside "${ISSUE_AUTHOR}" 2>&1 | tee "${work}/check.txt" || code=$?',
+            'if python3 -I tools/submission.py checked --work "${work}" --log "${work}/check.txt" --code "${code}"; then'])
+        # Nothing is installed here, and nothing of the pack is started.
+        self.assertNotRegex(look, r"--run-installs|--installs-only|offline-install|download-scan")
+        # The entry is held as a change from outside, and only a pass is handed on.
+        self.assertLess(look.index("catalog-check.py"), look.index("git bundle create"))
+        self.assertIn('git bundle create "${work}/submit.bundle" "origin/main..${branch}"', look)
+        self.assertNotIn("git push", look)
+        self.assertNotRegex(look, r"gh (pr|api|issue comment)")
+
+    def looked(self, code):
+        """The look step run as the runner runs it, with a stand-in for the
+        tool that ends `code`: (exit, what it wrote to its outputs)."""
+        step = [s for s in scripts("submit.yml") if "submission.py look" in s]
+        self.assertEqual(len(step), 1)
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, "tools"))
+        with open(os.path.join(d, "tools", "submission.py"), "w", encoding="utf-8") as f:
+            f.write("import os, sys\nassert os.environ['OPEN_SUBMISSIONS'] == '12\\n41'\nsys.exit(%d)\n" % code)
+        with open(os.path.join(d, "open.txt"), "w", encoding="utf-8") as f:
+            f.write("12\n41\n")
+        out = os.path.join(d, "output")
+        open(out, "w").close()
+        p = subprocess.run(["bash", "-c", step[0]], capture_output=True, text=True, check=False, cwd=d,
+                           env={"PATH": os.environ["PATH"], "RUNNER_TEMP": d, "GITHUB_OUTPUT": out, "ISSUE_BODY": "$(touch pwned) `touch pwned`", "AERIEOS": ""})
+        self.assertFalse(os.path.exists(os.path.join(d, "pwned")))
+        with open(out, encoding="utf-8") as f:
+            return p.returncode, f.read().strip()
+
+    def test_a_refusal_is_an_answer_and_any_other_ending_is_the_jobs_failure(self):
+        self.assertEqual(self.looked(0), (0, "written=1"))
+        self.assertEqual(self.looked(3), (0, "written="))
+        self.assertEqual(self.looked(1), (1, ""))
+
+    def test_the_pull_request_is_opened_by_a_job_of_its_own_only_where_the_check_passed(self):
+        j = jobs("submit.yml")
+        p = j["propose"]
+        self.assertIn("needs: look", p)
+        self.assertIn("if: needs.look.outputs.ok == '1'", p)
+        self.assertRegex(p, r"permissions:\n\s+contents: write\n\s+pull-requests: write\n\s+outputs:")
+        self.assertEqual(len(re.findall(r":\s*write\b", p)), 2)
+        # The one program beside git and gh is main's own tool, over the bundle's commit as data, before anything is pushed.
+        ran = [ln.strip() for ln in p.splitlines() if re.search(r"\b(python3?|pip|npm|npx|node|uv|bash|sh|make|docker)\b", ln)]
+        self.assertEqual(ran, ['CATALOG_ROOT="${PWD}" python3 -I ../held/tools/submission.py held --from origin/main'])
+        self.assertRegex(p, r"ref: main\n\s+path: held\n\s+persist-credentials: false\n")
+        order = [p.index(x) for x in ("git bundle verify", "merge-base --is-ancestor origin/main", "submission.py held --from origin/main", "git push --force", "gh pr ")]
+        self.assertEqual(order, sorted(order))
+        # The branch is the issue's own and no other, whatever the bundle names.
+        self.assertIn('grep -Eq \'^[1-9][0-9]{0,8}$\'', p)
+        self.assertIn('branch="submit/${ISSUE_NUMBER}"', p)
+        self.assertEqual(re.findall(r"git push[^\n]*", p), ['git push --force origin "refs/heads/${branch}:refs/heads/${branch}"', 'git push -q origin ":refs/heads/${branch}"'])
+        self.assertIn('--base main --head "${branch}"', p)
+        self.assertNotIn("gh pr merge", code("submit.yml"))
+        self.assertNotIn("index.sig", code("submit.yml"))
+
+    def answered(self, answer, ok, proposed, url):
+        """The answer step run as the runner runs it, with a stand-in for
+        gh: (exit, gh's words, the comment)."""
+        step = [s for s in scripts("submit.yml") if "gh issue comment" in s]
+        self.assertEqual(len(step), 1)
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, "bin"))
+        os.makedirs(os.path.join(d, "submission"))
+        if answer is not None:
+            with open(os.path.join(d, "submission", "answer.md"), "w", encoding="utf-8") as f:
+                f.write(answer)
+        with open(os.path.join(d, "bin", "gh"), "w", encoding="utf-8") as f:
+            f.write('#!/bin/sh\nprintf "%s\\n" "$*" > "$RUNNER_TEMP/gh.txt"\n')
+        os.chmod(os.path.join(d, "bin", "gh"), 0o755)
+        p = subprocess.run(["bash", "-c", step[0]], capture_output=True, text=True, check=False, cwd=d,
+                           env={"PATH": os.path.join(d, "bin") + os.pathsep + os.environ["PATH"], "RUNNER_TEMP": d, "GITHUB_REPOSITORY": "aquilaelabs/aerieos-catalog",
+                                "ISSUE_NUMBER": "41", "OK": ok, "PROPOSED": proposed, "URL": url, "FROM": os.path.join(d, "submission")})
+        said = {}
+        for name in ("gh.txt", "comment.md"):
+            try:
+                with open(os.path.join(d, name), encoding="utf-8") as f:
+                    said[name] = f.read()
+            except OSError:
+                said[name] = ""
+        return p.returncode, said["gh.txt"].strip(), said["comment.md"]
+
+    def test_the_answer_is_one_comment_by_a_job_that_can_do_nothing_else(self):
+        a = jobs("submit.yml")["answer"]
+        self.assertRegex(a, r"permissions:\n\s+issues: write\n\s+steps:")
+        self.assertEqual(len(re.findall(r":\s*write\b", a)), 1)
+        self.assertNotIn("actions/checkout@", a)
+        self.assertNotRegex(a, r"\b(python3?|pip|npm|uv|bash|sh|docker) ")
+        self.assertIn("if: always() && needs.look.result != 'skipped' && needs.look.result != 'cancelled'", a)
+        pr = "https://github.com/aquilaelabs/aerieos-catalog/pull/77"
+        code_, gh, said = self.answered("Your pack was read.\n", "1", "success", pr)
+        self.assertEqual((code_, gh), (0, f"issue comment 41 --repo aquilaelabs/aerieos-catalog --body-file {gh.rsplit(' ', 1)[-1]}"))
+        self.assertEqual(said, f"Your pack was read.\n\nThe pull request is {pr}.\n")
+        # A refusal is said as the tool wrote it, with no pull request named.
+        self.assertEqual(self.answered("This submission was not taken as it is.\n", "", "skipped", "")[2], "This submission was not taken as it is.\n")
+        # A pass whose pull request did not open says how to run it again, and an address that is no pull request's is never repeated.
+        for proposed, url in (("failure", ""), ("success", "https://evil.example/pull/1"), ("success", pr + " and more")):
+            said = self.answered("Your pack was read.\n", "1", proposed, url)[2]
+            self.assertIn("The pull request could not be opened this time", said)
+            self.assertIn("Close this issue and reopen it", said)
+            self.assertNotIn("evil", said)
+        # A look that ended with no answer is said as the job's own fault.
+        self.assertIn("the job's fault and not the pack's", self.answered(None, "", "skipped", "")[2])
+        # ...and an answer is held to a size.
+        self.assertEqual(len(self.answered("x" * 100000, "", "skipped", "")[2]), 30000)
 
 
 class Fresh(unittest.TestCase):
