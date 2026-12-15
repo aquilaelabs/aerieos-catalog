@@ -29,7 +29,8 @@ if ! grep -qx "$tag" aerieos-releases; then
     python3 -I tools/aerieos-release.py "$tag" --aerieos "$AERIE_RELEASE_TREE"
     git add aerieos-releases index.json
     git commit -q -m "AerieOS $tag is listed beside the releases the catalog serves"
-    aerie git push >/dev/null
+    # Named whole: a branch that follows main upstream is refused by a bare push.
+    aerie git push origin "HEAD:refs/heads/$branch" >/dev/null
     echo "$tag is listed on $branch ($(git rev-parse --short=7 HEAD)), pushed"
 fi
 echo "then: the maintainers' signing run (sign.yml from main, naming $branch) and the merge"
