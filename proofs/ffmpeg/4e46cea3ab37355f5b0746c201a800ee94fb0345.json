@@ -1,0 +1,36 @@
+{
+ "walk": "pack-walk",
+ "rev": 1,
+ "agent": "ffmpeg",
+ "at": "2026-12-15T00:06:05.484Z",
+ "aerieos": "0.9.0-dev.7414+8fd59c7",
+ "ok": true,
+ "steps": [
+  {
+   "name": "listed",
+   "ok": true
+  },
+  {
+   "name": "installed",
+   "ok": true
+  },
+  {
+   "name": "checked",
+   "ok": true
+  },
+  {
+   "name": "use",
+   "ok": true
+  }
+ ],
+ "pack": {
+  "kind": "toolchain",
+  "program": "installed",
+  "installed": true,
+  "url": "",
+  "commit": "67929be39bbb696f41d3295686597a439aeac902f61d82be660ccc1453c1fdfb",
+  "path": "",
+  "bundled": "",
+  "tree": "85c1d7556d1a7b415a47c8bddd30ac8bb5b254fc95d6896099980508568eb1e2"
+ }
+}

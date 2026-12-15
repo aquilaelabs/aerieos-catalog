@@ -101,13 +101,28 @@ class Packs(unittest.TestCase):
         self.assertEqual(self.why(self.walked()), "")
         self.assertEqual(self.why(self.walked(commit="a" * 40)), "", "or fetched at the pin's own commit")
 
+    def test_a_download_named_for_each_platform_is_the_pin_s(self):
+        each = json.dumps({"name": "kite", "shipped": {"source": {"checksum": {"sha256": {"linux/amd64": "7" * 64, "linux/arm64": "8" * 64}}}}}).encode()
+        files = lambda commit, path: {"bbtool.json": each}  # noqa: E731
+        e = entry(name="kite", path="packs/official/kite")
+        self.assertEqual(prove.refused(e, self.walked(commit="8" * 64), files), "")
+        self.assertIn("another download", prove.refused(e, self.walked(commit="5" * 64), files))
+
+    def test_a_digest_read_from_a_signed_file_is_held_by_the_version(self):
+        signed = json.dumps({"name": "kite", "shipped": {"source": {"checksum": {"from": "file", "signed": {"keys": "kite.asc"}, "version": "3.2.1"}}}}).encode()
+        files = lambda commit, path: {"bbtool.json": signed}  # noqa: E731
+        e = entry(name="kite", path="packs/official/kite")
+        self.assertEqual(prove.refused(e, self.walked(commit="9" * 64), files), "")
+        self.assertIn("another download", prove.refused(e, self.walked(commit="9" * 64, program="3.2.0"), files))
+
     def test_a_copy_from_another_download_is_refused(self):
         self.assertIn("another download than this pin holds", self.why(self.walked(commit="6" * 64)))
 
     def test_one_its_maker_s_installer_fetches_is_held_to_the_manifest_s_version(self):
         self.assertEqual(self.why(self.walked(commit=""), held="installer"), "")
         self.assertIn("is not one this pin's manifest names", self.why(self.walked(commit="", program="9.9"), held="installer"))
-        self.assertIn("does not say what the copy", self.why(self.walked(commit="")), "one that is pinned says its download")
+        self.assertEqual(self.why(self.walked(commit="")), "", "as one held by a signature is: the version its manifest names")
+        self.assertIn("does not say what the copy", self.why(self.walked(commit="", program="9.9")), "and no other version")
 
     def test_a_kit_s_part_is_walked_under_its_name_on_a_node(self):
         r = self.walked()

@@ -1,0 +1,40 @@
+{
+ "walk": "pack-walk",
+ "rev": 1,
+ "agent": "flutter",
+ "at": "2026-12-14T23:37:16.414Z",
+ "aerieos": "0.9.0-dev.7414+8fd59c7",
+ "ok": true,
+ "steps": [
+  {
+   "name": "listed",
+   "ok": true
+  },
+  {
+   "name": "updated",
+   "ok": true
+  },
+  {
+   "name": "installed",
+   "ok": true
+  },
+  {
+   "name": "checked",
+   "ok": true
+  },
+  {
+   "name": "use",
+   "ok": true
+  }
+ ],
+ "pack": {
+  "kind": "toolchain",
+  "program": "493b58a7",
+  "installed": true,
+  "url": "",
+  "commit": "493b58a7f990b9f69491a0116208c713946ece77",
+  "path": "",
+  "bundled": "",
+  "tree": "bd1d91092d0dbe8f96572fb3133f90cbb847f1017a8905f91dfa32b56f8eacfc"
+ }
+}

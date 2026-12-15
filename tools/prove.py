@@ -134,13 +134,23 @@ def kept_text(result):
     return (json.dumps(kept_form(result), indent=1) + "\n").encode()
 
 
+def _strings(v):
+    """Every string in a value, at any depth."""
+    if isinstance(v, str):
+        return {v}
+    if isinstance(v, dict):
+        v = list(v.values())
+    return set().union(*(_strings(x) for x in v)) if isinstance(v, list) else set()
+
+
 def _said(doc, key):
-    """Every string a manifest says under `key`, at any depth."""
+    """Every string a manifest says under `key`, at any depth: the one
+    string, or one for each platform it names."""
     out = set()
     if isinstance(doc, dict):
         for k, v in doc.items():
-            if k == key and isinstance(v, str):
-                out.add(v)
+            if k == key:
+                out |= _strings(v)
             out |= _said(v, key)
     elif isinstance(doc, list):
         for v in doc:
@@ -153,8 +163,9 @@ def _pack_refused(entry, pack, files):
     this pin, or "". The copy on the node names what it was installed from
     (its receipt): the pin's own commit for a pack fetched at one, or the
     sha256 the download was held to, which the pin's manifest must be the
-    one to say. One its maker's own installer fetches (held installer)
-    names neither, and is held to the version the manifest says."""
+    one to say. One its maker's own installer fetches (held installer), or
+    one held by its publisher's signature, names neither, and is held to
+    the version the manifest says."""
     name = entry.get("name")
     got = files(str(entry.get("commit")), str(entry.get("path") or "")) if entry.get("url") in SELF and entry.get("path") else None
     from_ = str(pack.get("commit") or "")
@@ -173,13 +184,18 @@ def _pack_refused(entry, pack, files):
             break
     if doc is None:
         return f"the pin's folder {entry['path']} holds no manifest that reads"
+    versions = _said(doc, "version")
     if from_:
-        if from_ in _said(doc, "sha256") | _said(doc, "commit"):
+        digests = _said(doc, "sha256")
+        # One whose digest is read from a file its publisher signs names
+        # none itself: the version the manifest says is what was checked.
+        if from_ in digests | _said(doc, "commit") or (not digests and str(pack.get("program") or "-") in versions):
             return ""
         return (f"the walk was of a copy of {name} installed from another download than this pin holds it to ({from_[:12]}): "
                 "update it on the node to the pin and walk that")
-    versions = _said(doc, "version")
-    if entry.get("held") == "installer" and pack.get("program") and (not versions or str(pack["program"]) in versions):
+    # One held by its publisher's signature names no digest either: the
+    # version the pin's manifest says is what the signature was checked on.
+    if pack.get("program") and (str(pack["program"]) in versions or (entry.get("held") == "installer" and not versions)):
         return ""
     return (f"the walk does not say what the copy of {name} was installed from, and its version ({pack.get('program') or 'none said'}) "
             "is not one this pin's manifest names: update it on the node to the pin and walk that")

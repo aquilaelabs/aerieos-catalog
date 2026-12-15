@@ -396,7 +396,32 @@
     "mobile",
     "languages"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-15",
+    "result": "e299737f5f0d54efe0ad87a1657034989daa699eda70339eb6d5106b4860a0a9"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.5",
+    "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+    "sha256": "dafbb74cc9acfc8f0f06f58b73e0277a8200b7da5157495379c30199c33c4a11",
+    "platforms": [
+     "linux/*",
+     "darwin/*"
+    ],
+    "label": "Flutter",
+    "held": "installer",
+    "online": "its first run downloads the Dart SDK and its engine from storage.googleapis.com, and its packages from pub.dev",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-15",
+     "result": "e299737f5f0d54efe0ad87a1657034989daa699eda70339eb6d5106b4860a0a9"
+    }
+   }
   },
   {
    "name": "go",
@@ -422,7 +447,33 @@
    "topics": [
     "languages"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-15",
+    "result": "2481bb873aac2831ddf4c0da791bc4d00b692a6a93cf0f75f57dba01f731d4c1"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.5",
+    "commit": "432a0205233aba0fa950645c6b963501de88b4ec",
+    "sha256": "9e44ffd2635a64174792514d7b9864f8432d1221f47a38842b6be0ee83a94662",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64",
+     "darwin/arm64",
+     "darwin/amd64"
+    ],
+    "label": "Go",
+    "held": "pinned",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-15",
+     "result": "2481bb873aac2831ddf4c0da791bc4d00b692a6a93cf0f75f57dba01f731d4c1"
+    }
+   }
   },
   {
    "name": "dotnet",
@@ -447,7 +498,31 @@
     "languages",
     "mobile"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-15",
+    "result": "56d1ce4ff70b8bf610f8078f9c7b7c906ee0914dbcdeb634483ef120cbe6aefb"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "432a0205233aba0fa950645c6b963501de88b4ec",
+    "sha256": "8ce112c47905bcec47f7abf98ce1c5fd23239be9b9c8663d16f2815ca5d04b56",
+    "platforms": [
+     "linux/*"
+    ],
+    "label": ".NET + MAUI",
+    "held": "installer",
+    "online": "dotnet downloads the maui-android workload from api.nuget.org",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-15",
+     "result": "56d1ce4ff70b8bf610f8078f9c7b7c906ee0914dbcdeb634483ef120cbe6aefb"
+    }
+   }
   },
   {
    "name": "node",
@@ -473,7 +548,32 @@
     "languages",
     "web"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-15",
+    "result": "2c3d7ff6ba4b018012ca3dd2afeb3eadc59e3c086c4e3d8b00d5ebe55637d4e3"
+   },
+   "proven": {
+    "framework": "5.5",
+    "commit": "432a0205233aba0fa950645c6b963501de88b4ec",
+    "sha256": "57ab91f46dda25c6bf3d44c90b2b0916ab650cda8fda2c05ffcd02923df5d3a9",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64",
+     "darwin/arm64",
+     "darwin/amd64"
+    ],
+    "label": "Node.js",
+    "held": "pinned",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-15",
+     "result": "2c3d7ff6ba4b018012ca3dd2afeb3eadc59e3c086c4e3d8b00d5ebe55637d4e3"
+    }
+   }
   },
   {
    "name": "python",
@@ -497,7 +597,31 @@
    "topics": [
     "languages"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-15",
+    "result": "cdbed89731a29f5075cefbbc1596890d0bb5c9e5135169e573efd39822e44a20"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.5",
+    "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+    "sha256": "6a978183f3cc74e27cfb4e852c071829a72d7f00f1eca2e216f8a4e0e1369880",
+    "platforms": [
+     "linux/amd64"
+    ],
+    "label": "Python (uv)",
+    "held": "installer",
+    "online": "uv downloads the Python 3.12 interpreter from GitHub and checks it against the sha256 uv carries for it",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-15",
+     "result": "cdbed89731a29f5075cefbbc1596890d0bb5c9e5135169e573efd39822e44a20"
+    }
+   }
   },
   {
    "name": "playwright",
@@ -569,7 +693,30 @@
    "topics": [
     "devtools"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-15",
+    "result": "dd10f2b84a468c660c18a8c6c8e8669d21f6ad314664360dc8fc5497ba0962a1"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+    "sha256": "045d7fef64cb8ff940e00536f52c3d47d02855acd88e4135e04e515bc819937c",
+    "platforms": [
+     "linux/amd64"
+    ],
+    "label": "Lint tools (shellcheck, hadolint, actionlint, ruff, yq, fd)",
+    "held": "pinned",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-15",
+     "result": "dd10f2b84a468c660c18a8c6c8e8669d21f6ad314664360dc8fc5497ba0962a1"
+    }
+   }
   },
   {
    "name": "kubernetes",
@@ -593,7 +740,31 @@
    "topics": [
     "devtools"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-15",
+    "result": "07e123e5af675085c7bc393f022e428d08371d55c08e09691196b380f1a2a731"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "432a0205233aba0fa950645c6b963501de88b4ec",
+    "sha256": "5cb6e757f385a6d57bcc607be55f83be91fb77aa90d5d0fc9005c35a08b3e964",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "label": "Kubernetes tools (kubectl, Helm, kind)",
+    "held": "pinned",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-15",
+     "result": "07e123e5af675085c7bc393f022e428d08371d55c08e09691196b380f1a2a731"
+    }
+   }
   },
   {
    "name": "ffmpeg",
@@ -617,7 +788,31 @@
    "topics": [
     "media"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-15",
+    "result": "d9b206a37fb9f3693eb59752ef740091aadb0770bac43f7cd0894feaf9753427"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+    "sha256": "bba24d96e26d045b87153f71719a7e765967200d547439dfe6daf302473fa381",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "label": "FFmpeg (video and audio)",
+    "held": "pinned",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-15",
+     "result": "d9b206a37fb9f3693eb59752ef740091aadb0770bac43f7cd0894feaf9753427"
+    }
+   }
   },
   {
    "name": "audio",
@@ -641,7 +836,30 @@
     "media",
     "ai"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-15",
+    "result": "c99c7cf9ddcfe3e92a3486562e0d064670b58c3a29d5de275d45e8e427d3b7c2"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+    "sha256": "345e4d1046c04ce4f634e9507019bcec750496fce870b9ad127a5b8bc048e8d6",
+    "platforms": [
+     "linux/amd64"
+    ],
+    "label": "Speech in and out (piper, whisper)",
+    "held": "pinned",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-15",
+     "result": "c99c7cf9ddcfe3e92a3486562e0d064670b58c3a29d5de275d45e8e427d3b7c2"
+    }
+   }
   },
   {
    "name": "pytorch",
@@ -664,7 +882,30 @@
    "topics": [
     "ai"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-15",
+    "result": "b548e2f107e8fc5214c0e9b7d2ba534802f082e96bb6fac111970c01a69fd865"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+    "sha256": "3b8a85d0c8e6e851025e89d8ef17daf251f1e4e557bae74f634a2205e5e4441a",
+    "platforms": [
+     "linux/amd64"
+    ],
+    "label": "PyTorch with CUDA (python-ml, numpy, ONNX)",
+    "held": "pinned",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-15",
+     "result": "b548e2f107e8fc5214c0e9b7d2ba534802f082e96bb6fac111970c01a69fd865"
+    }
+   }
   },
   {
    "name": "graphics",
@@ -687,7 +928,30 @@
    "topics": [
     "media"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-15",
+    "result": "0990c1b00562a60456798ef4d80b68f8b6a62214027fb72ea050fc7c4de7598a"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+    "sha256": "debbad447d058c2e4ad65e31f9f9ae23f02d7da9cac1e505b98df20ecf2a4d82",
+    "platforms": [
+     "linux/amd64"
+    ],
+    "label": "Graphics tools (ImageMagick, resvg, oxipng, pngquant, cwebp)",
+    "held": "pinned",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-15",
+     "result": "0990c1b00562a60456798ef4d80b68f8b6a62214027fb72ea050fc7c4de7598a"
+    }
+   }
   },
   {
    "name": "diagrams",
@@ -756,7 +1020,30 @@
    "topics": [
     "documents"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-15",
+    "result": "349487ac7674440ed5688b6a9a34fa78eaf24e7bcf4115de3f2b1c61f6e7941b"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+    "sha256": "cd5441b49fb0dacb58d9a2adbf267169384a96e993d5a99d8f038be714bb1f96",
+    "platforms": [
+     "linux/amd64"
+    ],
+    "label": "Document readers (markitdown, PyMuPDF, pandoc)",
+    "held": "pinned",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-15",
+     "result": "349487ac7674440ed5688b6a9a34fa78eaf24e7bcf4115de3f2b1c61f6e7941b"
+    }
+   }
   },
   {
    "name": "office",
@@ -826,7 +1113,30 @@
     "files",
     "network"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-15",
+    "result": "6045cbfaa8a7c3997a2533a66248d4f6868c0ffbcfa1fe39a1992dc42f32265f"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+    "sha256": "48641e9f0bae56be853578c00456d7de57fe6a7c52ceaa399defcfddd4035545",
+    "platforms": [
+     "linux/amd64"
+    ],
+    "label": "File access server (FTPS)",
+    "held": "pinned",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-15",
+     "result": "6045cbfaa8a7c3997a2533a66248d4f6868c0ffbcfa1fe39a1992dc42f32265f"
+    }
+   }
   },
   {
    "name": "language-servers",
@@ -874,7 +1184,31 @@
    "topics": [
     "devtools"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-15",
+    "result": "8e4fa757bcad03a8ddd8840b5765d37aa2c4a6ff4b7d915813996cf91a802fce"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+    "sha256": "fa686b4fdf0144196ed5a79bfbe534b947707b6d47ac9c6162d2d601ac743425",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "label": "Kotlin language server",
+    "held": "pinned",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-15",
+     "result": "8e4fa757bcad03a8ddd8840b5765d37aa2c4a6ff4b7d915813996cf91a802fce"
+    }
+   }
   },
   {
    "name": "rust",
@@ -921,7 +1255,29 @@
     "languages",
     "mobile"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7414+8fd59c7",
+    "at": "2026-12-15",
+    "result": "28523421aaa8101d8d966af5d3c16ebf2ca3d43a18e401ba891420eade32557d"
+   },
+   "proven": {
+    "framework": "5.5",
+    "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
+    "sha256": "fc2846c7953029af76b7a9f01909c1c81fd8bfd01e7dd89fa7e2747553623aee",
+    "platforms": [
+     "linux/amd64"
+    ],
+    "label": "Swift",
+    "held": "pinned",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7414+8fd59c7",
+     "at": "2026-12-15",
+     "result": "28523421aaa8101d8d966af5d3c16ebf2ca3d43a18e401ba891420eade32557d"
+    }
+   }
   },
   {
    "name": "zig",
