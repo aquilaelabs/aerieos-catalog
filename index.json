@@ -1968,7 +1968,31 @@
    "topics": [
     "home"
    ],
-   "added": "2026-11-20"
+   "added": "2026-11-20",
+   "proof": {
+    "walk": "app-walk/1",
+    "aerieos": "0.9.0-dev.7460+b0e8b3b",
+    "at": "2026-12-15",
+    "result": "5604052282e3e9b97effeedd9ba15b5d1c79e4a9d8e4a024bd57b56c85246237"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.2",
+    "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+    "sha256": "4628cdd09a3c7f80281911878e29e065cca25fecc796eef7deb8ec005fc4cc71",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "label": "Home Assistant",
+    "held": "pinned",
+    "proof": {
+     "walk": "app-walk/1",
+     "aerieos": "0.9.0-dev.7460+b0e8b3b",
+     "at": "2026-12-15",
+     "result": "5604052282e3e9b97effeedd9ba15b5d1c79e4a9d8e4a024bd57b56c85246237"
+    }
+   }
   },
   {
    "name": "immich",
