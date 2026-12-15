@@ -1780,7 +1780,31 @@
     "ai",
     "network"
    ],
-   "added": "2026-11-11"
+   "added": "2026-11-11",
+   "proof": {
+    "walk": "service-walk/1",
+    "aerieos": "0.9.0-dev.7446+a941a73",
+    "at": "2026-12-15",
+    "result": "f7d31f1aabbd2438c3f451794b7ed1619c8469068b27ff835608e8d15819e7f5"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "3317fb08363b76fc13349dedcefad3e641f92dbc",
+    "sha256": "3e3d3dd2305ad8df23c05d399f183880aa89003ad22d55ed923198f4d396a093",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "label": "Model router",
+    "held": "pinned",
+    "proof": {
+     "walk": "service-walk/1",
+     "aerieos": "0.9.0-dev.7446+a941a73",
+     "at": "2026-12-15",
+     "result": "f7d31f1aabbd2438c3f451794b7ed1619c8469068b27ff835608e8d15819e7f5"
+    }
+   }
   },
   {
    "name": "nginx",
@@ -1804,7 +1828,30 @@
     "web",
     "network"
    ],
-   "added": "2026-11-20"
+   "added": "2026-11-20",
+   "proof": {
+    "walk": "service-walk/1",
+    "aerieos": "0.9.0-dev.7432+2bad746.dirty",
+    "at": "2026-12-15",
+    "result": "b857c8af0fd4a873c12dc85498add392fd7d3b1977879deb3c6512aa6da0a5d6"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "3317fb08363b76fc13349dedcefad3e641f92dbc",
+    "sha256": "7b4c8c6284033198ae5b9be50f38d50136836d0d075a8e16fd6998de86b09913",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "held": "pinned",
+    "proof": {
+     "walk": "service-walk/1",
+     "aerieos": "0.9.0-dev.7432+2bad746.dirty",
+     "at": "2026-12-15",
+     "result": "b857c8af0fd4a873c12dc85498add392fd7d3b1977879deb3c6512aa6da0a5d6"
+    }
+   }
   },
   {
    "name": "scanners",
@@ -1829,7 +1876,31 @@
     "security",
     "devtools"
    ],
-   "added": "2026-11-20"
+   "added": "2026-11-20",
+   "proof": {
+    "walk": "service-walk/1",
+    "aerieos": "0.9.0-dev.7432+2bad746.dirty",
+    "at": "2026-12-15",
+    "result": "44504edc6133dd6da4b45e979d7a78fdc08cf9d0fb16f51358db5f2dd8484452"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "3317fb08363b76fc13349dedcefad3e641f92dbc",
+    "sha256": "f49e4a2bc5a431a23a4965792b5e0ba281f54a4656596b83de6648f8077d0485",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "label": "Scanners",
+    "held": "pinned",
+    "proof": {
+     "walk": "service-walk/1",
+     "aerieos": "0.9.0-dev.7432+2bad746.dirty",
+     "at": "2026-12-15",
+     "result": "44504edc6133dd6da4b45e979d7a78fdc08cf9d0fb16f51358db5f2dd8484452"
+    }
+   }
   },
   {
    "name": "k3s",
@@ -1853,7 +1924,30 @@
     "devtools",
     "network"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "proof": {
+    "walk": "service-walk/1",
+    "aerieos": "0.9.0-dev.7446+a941a73",
+    "at": "2026-12-15",
+    "result": "800a1bda5a156f2e2cae64d824929f5781cce476754d54fea9b4698ba835119c"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "3317fb08363b76fc13349dedcefad3e641f92dbc",
+    "sha256": "1ba56fc8ed986327d8af10c3c4ba1c7159688609d32273f11aa25ed83ee00ace",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "held": "pinned",
+    "proof": {
+     "walk": "service-walk/1",
+     "aerieos": "0.9.0-dev.7446+a941a73",
+     "at": "2026-12-15",
+     "result": "800a1bda5a156f2e2cae64d824929f5781cce476754d54fea9b4698ba835119c"
+    }
+   }
   },
   {
    "name": "whoami",
