@@ -232,9 +232,11 @@ def held(index, before=None, read=_read_kept, files=pin_files):
     is held to the result kept for its pin (proofs/NAME/COMMIT.json, by its
     sha256), the result to the pin it stamps, the proven pin to the proof
     that made it, and an entry that was proven at the index this one is
-    compared with (`before`) still names a proven pin. A pin that moved
-    carries no proof until it is walked: there is no result under its
-    commit, so a proof left on it is refused here."""
+    compared with (`before`) still names a proven pin. A coding agent's
+    pin that moved carries no proof until it is walked: there is no result
+    under its commit, so a proof left on it is refused here. Any other
+    entry's moved pin carries the proof of the commit that was walked
+    (`of`), held to that commit's kept result (carry)."""
     bad = []
     was = {p.get("name"): p for p in (before or {}).get("packs") or [] if isinstance(p, dict)}
     any_proof = False
@@ -255,10 +257,16 @@ def held(index, before=None, read=_read_kept, files=pin_files):
             if not (isinstance(proof, dict) and all(isinstance(proof.get(k), str) and proof[k] for k in ("walk", "aerieos", "at", "result"))):
                 bad.append(f"{name}: {what} carries a proof that does not say its walk, the AerieOS build, the day and the result's sha256")
                 continue
-            text = read(name, str(pin.get("commit")))
+            # The commit that was walked: the pin's own, or for a pin that
+            # moved since, the one its proof names (never a coding agent's).
+            walked = str(proof.get("of") or pin.get("commit"))
+            if proof.get("of") is not None and (is_agent(p) or not isinstance(proof["of"], str)):
+                bad.append(f"{name}: {what} carries a proof of another commit, and a coding agent's pin is proven by a walk of itself")
+                continue
+            text = read(name, walked)
             if text is None:
-                bad.append(f"{name}: {what} at {str(pin.get('commit'))[:12]} says it is proven, and proofs/{name}/{pin.get('commit')}.json is not kept: "
-                           "a pin that moved is unproven until it is walked (take its proof off, its proven pin stays)")
+                bad.append(f"{name}: {what} at {str(pin.get('commit'))[:12]} says it is proven, and proofs/{name}/{walked}.json is not kept: "
+                           "a coding agent's pin that moved is unproven until it is walked (take its proof off, its proven pin stays)")
                 continue
             if hashlib.sha256(text).hexdigest() != proof["result"]:
                 bad.append(f"{name}: the result kept for {what} is not the one its proof names (sha256)")
@@ -267,7 +275,7 @@ def held(index, before=None, read=_read_kept, files=pin_files):
                 result = json.loads(text)
             except ValueError:
                 result = None
-            why = refused({**p, **{k: pin[k] for k in ("commit", "sha256") if k in pin}}, result, files)
+            why = refused({**p, **{k: pin[k] for k in ("commit", "sha256") if k in pin}, "commit": walked}, result, files)
             if why:
                 bad.append(f"{name}: the result kept for {what} does not prove it: {why}")
         proven = p.get("proven")
@@ -282,6 +290,45 @@ def held(index, before=None, read=_read_kept, files=pin_files):
     if any_proof and index.get("proofs") is not True:
         bad.append("the index carries proofs and does not say so (proofs: true): an AerieOS that reads proofs would hold nothing to them")
     return bad
+
+
+def is_agent(entry):
+    """Whether an entry brings a coding agent, in either word an index says it."""
+    return entry.get("agent") is True or entry.get("kind") == "agent"
+
+
+def carry(entry, was):
+    """An entry whose pin moved from the pin `was` had, with the proof that
+    pin carried where it may go with it. A coding agent is walked at every
+    pin, so its moved pin carries none and its proven pin stands. Anything
+    else (a toolchain, a tool pack, a service, a Docker app) is walked
+    when it is first added, and a later pin of it is held by what its move
+    is held to (its publisher's checksum or signature, the waiting period,
+    the image scan): its proof goes with it, naming the commit that was
+    walked (`of`), and the moved pin is the proven one."""
+    proof = was.get("proof") if isinstance(was, dict) else None
+    entry.pop("proof", None)
+    if not isinstance(proof, dict) or is_agent(entry) or entry.get("commit") == was.get("commit"):
+        if isinstance(proof, dict) and entry.get("commit") == was.get("commit"):
+            entry["proof"] = proof
+        return entry
+    entry["proof"] = {**proof, "of": proof.get("of") or was.get("commit")}
+    entry["proven"] = {k: entry[k] for k in PIN_KEYS if k in entry}
+    return entry
+
+
+def carried_right(was, now):
+    """Whether the moved entry `now` says of its proof and its proven pin
+    exactly what carry gives the entry `was` at that pin: nothing a move
+    may add or drop by itself."""
+    want = carry({k: v for k, v in now.items() if k not in ("proof", "proven")} | ({"proven": was["proven"]} if "proven" in was else {}), was)
+    if now.get("proof") != want.get("proof"):
+        return False
+    if "proof" not in want:
+        return now.get("proven") == was.get("proven")
+    # (the proven pin is the moved one, however many of a pin's words its writer keeps there)
+    proven = now.get("proven")
+    return isinstance(proven, dict) and proven.get("commit") == now.get("commit") and proven.get("proof") == now["proof"]
 
 
 def kept_path(name, commit):

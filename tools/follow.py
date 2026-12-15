@@ -54,6 +54,10 @@ _spec = importlib.util.spec_from_file_location("moved_pins", os.path.join(HERE, 
 assert _spec and _spec.loader
 mp = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(mp)
+_pspec = importlib.util.spec_from_file_location("prove", os.path.join(HERE, "prove.py"))
+assert _pspec and _pspec.loader
+prove = importlib.util.module_from_spec(_pspec)
+_pspec.loader.exec_module(prove)
 
 
 def follows():
@@ -165,10 +169,12 @@ def look(index, marked, write=False, asks=False, waited=None):
                 does, why = ("wait" if said == "wait" else "ask"), f"{why}: {words}"
         out.append((name, does, why))
         if write and tip and does == ("ask" if asks else "move"):
+            was = dict(entry)
             entry["commit"], entry["sha256"] = tip, sha
-            # A proof is of the pin that was walked: the moved pin is
-            # unproven until it is, and the entry's proven pin stands.
-            entry.pop("proof", None)
+            # A coding agent's proof is of the pin that was walked: its
+            # moved pin is unproven until it is. Anything else was walked
+            # when it was added, and its proof goes with it (prove.carry).
+            prove.carry(entry, was)
     return out
 
 
@@ -187,8 +193,9 @@ def held(before, after, marked):
         if name not in marked:
             why.append(f"{name} moved, and no maintainer marked it to be followed")
             continue
-        # ...and the proof of the pin it left, which a moved pin never carries.
-        if {k: v for k, v in old.items() if k not in ("commit", "sha256", "proof")} != {k: v for k, v in now.items() if k not in ("commit", "sha256")}:
+        # ...and its proof, which the catalog's check holds to the walk it names (prove.held).
+        if {k: v for k, v in old.items() if k not in ("commit", "sha256", "proof", "proven")} != {k: v for k, v in now.items() if k not in ("commit", "sha256", "proof", "proven")} \
+                or not prove.carried_right(old, now):
             why.append(f"{name} changed more than its commit and its sha256")
             continue
         tmp = tempfile.mkdtemp(prefix="follow-")

@@ -194,6 +194,17 @@ class Held(unittest.TestCase):
         self.assertTrue(any("is not kept" in e for e in self.held(kept={})))
         self.assertTrue(any("not the one its proof names" in e for e in self.held(kept={("harrier", "a" * 40): b"{}"})))
 
+    def test_a_moved_pin_of_anything_but_an_agent_holds_by_the_walk_it_names(self):
+        moved = json.loads(json.dumps(self.index))
+        was = dict(moved["packs"][0])
+        moved["packs"][0] = prove.carry(dict(was, commit="c" * 40, sha256="d" * 64), was)
+        self.assertEqual(moved["packs"][0]["proof"]["of"], "a" * 40)
+        self.assertEqual(self.held(moved, before=self.index), [])
+        # A coding agent's never does: a proof of another commit on it is refused.
+        moved["packs"][0]["agent"] = True
+        self.assertTrue(any("proven by a walk of itself" in e for e in self.held(moved)))
+        self.assertNotIn("proof", prove.carry(dict(was, agent=True, commit="c" * 40), dict(was, agent=True)))
+
     def test_a_pin_that_moved_keeps_its_proven_pin_and_no_proof(self):
         moved = json.loads(json.dumps(self.index))
         moved["packs"][0].update(commit="c" * 40, sha256="d" * 64)

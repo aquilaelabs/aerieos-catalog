@@ -53,9 +53,17 @@ pin's folder's. A walk of one manifest never stamps another, and a result
 that missed a step stamps nothing.
 
 The entry keeps its last proven pin under `proven`, written as an older
-pin is. When a pin moves, by hand or by the scheduled job, the moved pin
-carries no proof until it is walked itself, and `proven` stays where it
-was. An index that carries proofs says `proofs`, and an AerieOS that reads
+pin is. What a moved pin says of its proof depends on what the entry is. A
+coding agent is walked at every pin: when its pin moves, by hand or by the
+scheduled job, the moved pin carries no proof until it is walked itself,
+and `proven` stays where it was. Anything else (a toolchain, a tool pack,
+a service, a Docker app) is walked once, when it is first added or its
+manifest is written for another pack format: a later pin is held by what
+its move is held to (its publisher's checksum or signature, the waiting
+period, the scan of a moved image), so its proof goes with it, with `of`
+naming the commit that was walked, and the moved pin is the proven one.
+The check holds a proof with `of` to that commit's kept result, and
+refuses one on a coding agent. An index that carries proofs says `proofs`, and an AerieOS that reads
 them (catalog framework 7.9) then lists a pin without one only on an
 install started with its dev switch, marked unproven; every other install
 takes the entry at its proven pin, and an entry with none is not listed

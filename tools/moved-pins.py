@@ -62,6 +62,12 @@ import sys
 import urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# What a moved pin says of its proof is the prover's to say (prove.carry).
+import importlib.util  # noqa: E402
+_pspec = importlib.util.spec_from_file_location("prove", os.path.join(HERE, "prove.py"))
+assert _pspec and _pspec.loader
+prove = importlib.util.module_from_spec(_pspec)
+_pspec.loader.exec_module(prove)
 # The catalog this reads: the one this file is in, or CATALOG_ROOT's, which
 # is how main's copy reads a branch as data.
 ROOT = os.environ.get("CATALOG_ROOT") or os.path.dirname(HERE)
@@ -312,8 +318,10 @@ def index_moves(old, new, paths):
             # nothing else of its entry. Whether a maintainer marked it and
             # whether its repository's change is moved pins alone is asked
             # of that repository beside this (tools/follow.py held).
-            if {k: v for k, v in x.items() if k not in ("commit", "sha256", "proof")} != {k: v for k, v in y.items() if k not in ("commit", "sha256")}:
-                why.append(f"the entry {name} changed more than its commit and its sha256 (a moved pin carries no proof)")
+            if {k: v for k, v in x.items() if k not in ("commit", "sha256", "proof", "proven")} != {k: v for k, v in y.items() if k not in ("commit", "sha256", "proof", "proven")}:
+                why.append(f"the entry {name} changed more than its commit and its sha256")
+            elif not prove.carried_right(x, y):
+                why.append(f"the entry {name} does not say of its proof what a moved pin does (a coding agent's carries none and its proven pin stays; any other's goes with it)")
             elif not (isinstance(y.get("commit"), str) and COMMIT.fullmatch(y["commit"]) and y["commit"] != x.get("commit")
                       and isinstance(y.get("sha256"), str) and SHA256.fullmatch(y["sha256"])):
                 why.append(f"the entry {name} does not pin a new commit with its archive's sha256")
@@ -321,9 +329,11 @@ def index_moves(old, new, paths):
         if y.get("path") not in paths or x.get("path") != y.get("path"):
             why.append(f"the entry {name} changed, and its pack did not move")
             continue
-        # ...and the proof of the pin it left, which a moved pin never carries.
-        if {k: v for k, v in x.items() if k not in (*ENTRY_MOVES, "proof")} != {k: v for k, v in y.items() if k not in ENTRY_MOVES}:
-            why.append(f"the entry {name} changed more than its commit, its sha256 and its rev (a moved pin carries no proof)")
+        # ...and its proof, which the catalog's check holds to the walk it names (prove.held).
+        if {k: v for k, v in x.items() if k not in (*ENTRY_MOVES, "proof", "proven")} != {k: v for k, v in y.items() if k not in (*ENTRY_MOVES, "proof", "proven")}:
+            why.append(f"the entry {name} changed more than its commit, its sha256 and its rev")
+        elif not prove.carried_right(x, y):
+            why.append(f"the entry {name} does not say of its proof what a moved pin does (a coding agent's carries none and its proven pin stays; any other's goes with it)")
         if not (isinstance(y.get("commit"), str) and COMMIT.fullmatch(y["commit"]) and y["commit"] != x.get("commit")):
             why.append(f"the entry {name} does not pin a new commit")
         if not (isinstance(y.get("sha256"), str) and SHA256.fullmatch(y["sha256"])):
