@@ -5,7 +5,7 @@ the reference, one subject each.
 
 **Using and adding entries**
 
-- [Submitting a pack](submitting.md): the issue form, what its job does and says, the builder's file, and the manual way
+- [Submitting a pack](submitting.md): what a new entry carries, the issue form, what its job does and says, the builder's file, the review and its proof, a new version and a changed recipe, and the manual way
 - [An entry](entries.md): each field of an index entry
 - [Who stands behind an entry](makers.md): the tiers a card shows, and who a tool is by
 - [Makers' icons](maker-icons.md): which entries may wear their maker's icon, read from each maker's brand terms

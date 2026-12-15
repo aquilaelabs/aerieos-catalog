@@ -112,7 +112,7 @@ in its Controller settings, and no release ever does.
    branch's raw files and the test key to the public half, and says what
    the index then is (a test catalog, and each agent's pin).
 4. Put each moved pin on the dev node (`tools/proof/catalog-take.mjs`, the
-   Library's own Update) and walk it: `tools/proof/agent-walk.sh` for a
+   Library's own Software update) and walk it: `tools/proof/agent-walk.sh` for a
    coding agent, `tools/proof/pack-walk.sh` for a toolchain or a tool pack,
    `tools/proof/app-walk.sh` for a Docker app, `tools/proof/service-walk.sh`
    for a service.
@@ -158,6 +158,9 @@ you can check:
 1. Read the install steps and the verbs at the pinned commit, in the
    submitter's repository: that each download is the maker's own, from the
    maker's own address, and that the scripts do what the manifest says.
+   Read what the walk will run too: each `use` of a toolchain or a tool
+   pack, a Docker app's `check`. The check refused the entry without them,
+   and they should be real uses, not the verify again.
 2. Close and reopen the pull request. A pull request a workflow opens
    starts no checks; reopened by you it runs `whose`, `index` and
    `installs`, which installs the pack in a sandbox with each release's
@@ -167,9 +170,10 @@ you can check:
    `verified-vendors.json` lists.
 4. Walk it on a dev instance, as any change is proven
    ([Proving a change before it merges](#proving-a-change-before-it-merges)):
-   from a checkout of AerieOS, `tools/proof/pack-walk.sh` for a tool
-   pack, `tools/proof/agent-walk.sh` for a coding agent,
-   `tools/proof/app-walk.sh` for a Docker app.
+   from a checkout of AerieOS, `tools/proof/pack-walk.sh` for a toolchain
+   or a tool pack, which runs the `use` in its own manifest,
+   `tools/proof/agent-walk.sh` for a coding agent, and
+   `tools/proof/app-walk.sh` for a Docker app, which asks its `check`.
 5. Scan what it installs, as a moved download is scanned
    ([When the daily job holds a move](#when-the-daily-job-holds-a-move)):
    install the entry with `tools/offline-install.py --entry ENTRY.json
@@ -177,7 +181,8 @@ you can check:
    compare with, so read the findings themselves.
 6. Stamp the walk on the branch, `tools/prove.py NAME RESULT.json`, and
    commit `proofs/` and `index.json`. The entry is vetted from here: it
-   has a maintainer's reading and a kept proof behind its tier.
+   has a maintainer's reading and a kept proof behind its tier, and only
+   from here does an ordinary install list it once the index is merged.
 7. Run the sign workflow for `submit/N`, approve the environment `sign`,
    and merge with a merge commit. The issue closes with it.
 8. To have its later pins move by themselves, add the entry's name to
@@ -186,6 +191,19 @@ you can check:
 A submission you do not take: say why on the issue, close the pull request
 and delete its branch. A submitter who fixes their repository closes and
 reopens the issue, and the job reads it again and replaces the branch.
+
+**A later pull request for the same entry.** A third party's entry the
+pins job proposes ([A third party's pack](pins.md#a-third-partys-pack))
+is one of two things, and the pull request says which. A moved pin and
+nothing else, for an entry nobody marked in `follows.json`: read what
+moved, and sign. Anything more (a step, a script, a new host): read the
+change at the new commit as a submission is read, and walk it again
+before signing. The job writes the entry's new `commit` and `sha256` and
+carries the earlier pin's proof along with them, whichever of the two it
+is, so for a changed recipe stamp the new walk over it
+(`tools/prove.py`), and where the manifest's format, framework, platforms
+or held word changed, correct what the entry repeats of them, which the
+check names.
 
 ## When the daily job holds a move
 

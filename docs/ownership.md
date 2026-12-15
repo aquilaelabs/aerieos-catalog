@@ -1,8 +1,8 @@
 # Whose an entry is
 
-An entry at tier `official` or `aerie` is this repository's own. Any other
-is a third party's: its owner is the account its repository is under, and
-nobody else's change moves it. The check (`tools/catalog-check.py`) says
+An entry at tier `official` or `aerie` is this repository's own, which
+these pages call Aerie's own. Any other is a third party's: its owner is
+the account its repository is under, and nobody else's change moves it. The check (`tools/catalog-check.py`) says
 whose each changed entry is, on every pull request, on every push to
 `main` and before the index is signed, and refuses a change that crosses
 owners:
@@ -40,10 +40,10 @@ owners:
   whose fork a pull request comes from. For anybody else a maintainer moves
   the entry on a branch of the catalog, after hearing from its owner: a
   member of an organization the repository is under, an owner whose
-  repository is on another forge, and the owner of a pack kept in this
+  repository is on another git host, and the owner of a pack kept in this
   repository, which no account outside owns.
 
-**A pin is on a branch or a tag.** A forge answers a fetch by hash for
+**A pin is on a branch or a tag.** A git host answers a fetch by hash for
 commits that are on no branch of the repository asked: a pull request
 against it, a fork of it. So a commit that can be fetched under an address
 is not, by that, the repository's. The check takes a pin only where its

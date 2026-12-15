@@ -1,26 +1,30 @@
 # An entry
 
-An entry pins one manifest and repeats what a card says of it before
-anything is fetched:
+An entry is one thing the catalog lists: a line of `index.json` that pins
+one pack (a manifest and the files beside it) at one commit, and repeats
+what a card says of it before anything is fetched. The words used here are
+defined in AerieOS's
+[Words these pages use](https://github.com/aquilaelabs/aerieos/blob/main/docs/tool-packs.md#words-these-pages-use).
 
 ```json
 {"name": "hexkit", "url": "https://github.com/you/hexkit-pack",
  "commit": "89ab...", "sha256": "5e1f...", "tier": "vetted", "withdrawn": false,
  "about": "Looks inside binaries: dumps, strings, headers.",
  "platforms": ["linux/amd64", "linux/arm64"],
- "format": 5, "framework": "5.2", "maker": "Hexkit Project",
+ "format": 5, "framework": "7.10", "maker": "Hexkit Project",
  "held": "pinned", "topics": ["devtools"], "added": "2026-11-20"}
 ```
 
 | Key | What it is |
 |---|---|
-| `name`, `about`, `maker`, `kind`, `agent` | The entry's own, from its manifest: what it is and who its tool is by. `kind` is what the entry is in one word, `agent`, `toolchain`, `pack`, `service` or `app`, as AerieOS reads it off the manifest ([What an entry is](https://github.com/aquilaelabs/aerieos/blob/main/docs/tool-packs.md#what-an-entry-is)); a tool pack says none. An entry written before the word says `"kind": "app"` for a Docker app and `"agent": true` for a pack that brings a coding agent, which reads the same. |
+| `name`, `about`, `maker` | The entry's own, from its manifest: what it is and who its tool is by. |
+| `kind`, `agent` | What the entry is, as the index says it today: `"kind": "app"` for a Docker app, `"kind": "service"` for one of AerieOS's own services, `"agent": true` for a pack that brings a coding agent, and neither for a toolchain or a tool pack. AerieOS reads the five kinds off these ([What an entry is](https://github.com/aquilaelabs/aerieos/blob/main/docs/tool-packs.md#what-an-entry-is)). The check that reads the index before it is signed takes no other `kind`. |
 | `url`, `path`, `commit`, `sha256` | Where the pack is kept, its folder there, the full commit, and the sha256 of the archive at that commit. |
 | `tier`, `withdrawn`, `topics`, `added` | The maintainers' to say: who stands behind it, whether it was withdrawn, one to three of AerieOS's topics, the day it came. |
 | `format`, `framework`, `platforms`, `label`, `works_with` | The pinned manifest's: the pack format it needs, the framework's version, where it runs. |
 | `held`, `online` | What its downloads are held to: `pinned`, or `installer` with the manifest's sentence ([What an entry's downloads are held to](downloads.md#what-an-entrys-downloads-are-held-to)). |
-| `install_rev`, `shipped_rev` | A shipped recipe's rev, so an install fetches the pack only for a newer one. |
-| `adapter_rev` | The rev of a shipped coding agent's adapter (how it is launched, hooked and signed in), from pack format 6: an install takes the catalog's adapter in its own row's place only for a higher one that holds the agent to no less. It moves by a pull request a maintainer reads, never with a moved pin. |
+| `shipped_rev` | A shipped toolchain's recipe's rev, so an install fetches the pack only for a newer one. |
+| `install_rev`, `adapter_rev` | Only in the older pins of AerieOS's own coding agents, written in pack format 5 or 6, when such an agent carried an install recipe and an adapter of its own, each with a rev. From pack format 7 every coding agent is a whole pack, installed like any other, and its pin says neither. |
 | `older` | The pins it keeps for releases that read only an earlier pack format ([An entry's older pins](format.md#an-entrys-older-pins)). |
 | `proof`, `proven` | That this pin was walked on a running AerieOS, and the last pin that was ([Its proof](#its-proof)). |
 
@@ -39,10 +43,12 @@ during a turn, the conversation is resumed beside a running session and
 the resumed agent says the directory it is in, and each session ends.
 For a toolchain or a tool pack it is `tools/proof/pack-walk.sh`: the
 Library's own job installs it, its row says how its download was checked,
-and one real use of it runs in a shell on the node. For a Docker app it is
+and each `use` its own manifest carries runs in an empty folder of a
+session on the node (for one of AerieOS's own that carries none, the one
+use AerieOS's `config/proofs/uses.json` names). For a Docker app it is
 `tools/proof/app-walk.sh`: the Library keeps it at its pin, New container
 makes a container from its panel as it stands, its Build brings it up, the
-app answers on its port, and Remove takes it off again. For a service an
+app is asked as its own `check` says, and Remove takes it off again. For a service an
 AerieOS release carries it is `tools/proof/service-walk.sh`: its Install
 deploys it, its container runs, and one real use of it passes.
 
@@ -57,8 +63,9 @@ pin is. What a moved pin says of its proof depends on what the entry is. A
 coding agent is walked at every pin: when its pin moves, by hand or by the
 scheduled job, the moved pin carries no proof until it is walked itself,
 and `proven` stays where it was. Anything else (a toolchain, a tool pack,
-a service, a Docker app) is walked once, when it is first added or its
-manifest is written for another pack format or edited by a person: a
+a service, a Docker app) is walked once, when it is first added, and again
+only when its manifest is edited by a person or written for another pack
+format or framework version: a
 later pin the scheduled job moves (a newer version and what it is held
 to, nothing else) is held by what that move is held to (its publisher's
 checksum or signature, the waiting period, the scan of a moved image or
@@ -69,8 +76,8 @@ when it is told the entries are moved pins (`--moved`, the scheduled
 job's word).
 The check holds a proof with `of` to that commit's kept result, and
 refuses one on a coding agent. An index that carries proofs says `proofs`, and an AerieOS that reads
-them (catalog framework 7.9) then lists a pin without one only on an
-install started with its dev switch, marked unproven; every other install
+them (framework 7.9) then lists a pin without one only on an install with
+dev features on, marked unproven; every other install
 takes the entry at its proven pin, and an entry with none is not listed
 there. An earlier AerieOS reads every pin as it did.
 
@@ -98,8 +105,16 @@ refuses one that rewrites or drops what an earlier version said.
 Nobody types the entry of a pack kept here. `tools/packs-export.py
 --catalog DIR --entry FOLDER`, from a checkout of AerieOS, reads the
 folder's own manifest at the commit as an install reads it and writes the
-entry; `--index` does it for every shipped pack. A submission kept in a
-repository of its own writes its entry as
-[Submitting to the catalog](https://github.com/aquilaelabs/aerieos/blob/main/docs/submitting.md)
-shows. Either way the check reads the entry back as an install does and
-refuses whatever the folder does not say.
+entry; `--index` does it for every shipped pack. It writes the entry of a
+folder under this repository's `packs/` and of nothing else. The entry of
+a pack kept in a repository of its own is written by the submit job, with
+the same writer ([Submitting a pack](submitting.md)); typed by hand, it is
+held to [The manual way](submitting.md#the-manual-way). Either way the
+check reads the entry back as an install does and refuses whatever the
+folder does not say.
+
+A new entry of a third party's (any tier but `official` and `aerie`)
+is asked for more than an install asks, by the rule the newest AerieOS
+release listed carries: a toolchain or a tool pack carries `install.verify`
+and `use`, a Docker app carries `check`, and each names what it is under
+with an `https` link. An entry the index already held is not asked.

@@ -1,7 +1,10 @@
 # How a pin moves
 
-An install never asks a vendor what is newest. It takes the pin, so a
-newer version arrives as a change here, in three steps:
+An install never asks a vendor what is newest. It takes the pin: the
+commit and sha256 its entry names. So a newer version arrives as a change
+here. If you are a pack's author, the part about your repository is
+[A third party's pack](#a-third-partys-pack), below. For Aerie's own packs
+it takes three steps:
 
 1. **A job proposes.** `.github/workflows/pins.yml` runs once a day and by
    hand. AerieOS's `tools/pins.py --catalog . check`, at the newest release
@@ -83,25 +86,8 @@ job's pull request for a maintainer:
   carries that attestation. A maker who attests nothing is not named, and
   its images are not asked.
 
-**A third party's pack is followed in its own repository.** Its author
-opens no pull request for a new version of the tool it installs. The daily
-jobs look at the default branch of each such pack's repository
-(`tools/follow.py`), and what a newer commit there becomes depends on two
-things: whether the pack changed by a moved pin and nothing else since the
-commit pinned (its manifest alone, held to the same shape as above), and
-whether a maintainer marked the entry to be followed (`follows.json`,
-changed only by a maintainer's merge). Both, and the moved pins job pins
-the newer commit once it has waited its days, installs the pack in a
-sandbox with each release's own installer, asks the repository again in
-the job that holds the change, and signs it. Either missing (an unmarked
-entry, a changed step, a new file, a branch that lost the pinned commit),
-and the pins job opens the pull request itself, saying what changed, for a
-maintainer to read and sign. An author who wants their pack's own pins to
-move without them adds one workflow file to their repository
-(`templates/follow-pins.yml`), which runs AerieOS's pin tool there once a
-day and commits what moved.
-
-Turned off, every pin is proposed by the pins job as before. A pins pull request that `main` has moved under
+Turned off, every pin is proposed by the pins job as before. A pins pull
+request that `main` has moved under
 is closed by the next pins run, which opens its replacement on top of
 `main`.
 
@@ -128,3 +114,46 @@ An entry may name a `path`: the folder of its repository the pack lives
 in, for a repository that holds several. Its sha256 is then of that
 folder's archive at the commit, and an install keeps the folder's files
 and nothing else.
+
+## A third party's pack
+
+**A third party's pack is followed in its own repository.** Its author
+opens no pull request for a new version of the tool it installs. The daily
+jobs look at the default branch of each such pack's repository
+(`tools/follow.py`), and what a newer commit there becomes depends on two
+things:
+
+- **Whether the pack changed by a moved pin and nothing else** since the
+  commit pinned. A moved pin is a change to the manifest alone
+  (`bbtool.json`, or a Docker app's `compose.yml`), held to the same shape
+  as above: a download's `version` and `sha256`, an image's digest under
+  the name and tag it had, every other word as it was. Any other file of
+  the pack's folder that changed (a script, the guidance) makes it more
+  than a moved pin, and so does a new step or a download from a host the
+  pack did not use before.
+- **Whether a maintainer marked the entry to be followed** (`follows.json`,
+  changed only by a maintainer's merge).
+
+Both, and the moved pins job pins the newer commit once it has waited its
+days (`pin-waits.json`, `third-party`: three, counted from the day the job
+first saw that commit), installs the pack in a sandbox with each release's
+own installer, asks the repository again in the job that holds the change,
+and signs it. Either missing (an unmarked entry, a changed step, a new
+file), and the pins job opens the pull request itself, saying what
+changed, for a maintainer to read and sign. A default branch that no
+longer holds the pinned commit is never followed: a person looks at it.
+
+**What the author does.** To release a new version: change the version
+and its sha256 in the manifest, commit that alone, push to the default
+branch. To change the recipe: commit and push that too, and expect a
+maintainer to read it and walk the pack again before it is signed
+([A new version, and a changed recipe](submitting.md#a-new-version-and-a-changed-recipe)).
+An author who wants their pack's own versions to move without them adds
+one workflow file to their repository (`templates/follow-pins.yml`), which
+runs AerieOS's pin tool there once a day and commits what moved.
+
+**What the moved pin says of its proof.** A toolchain's, a tool pack's or
+a Docker app's proof goes with a moved pin, naming the commit that was
+walked. A coding agent's does not: its moved pin is unproven until that
+pin is walked, and ordinary installs stay on its proven pin
+([Its proof](entries.md#its-proof)).
