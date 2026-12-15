@@ -173,8 +173,14 @@ def look(index, marked, write=False, asks=False, waited=None):
             entry["commit"], entry["sha256"] = tip, sha
             # A coding agent's proof is of the pin that was walked: its
             # moved pin is unproven until it is. Anything else was walked
-            # when it was added, and its proof goes with it (prove.carry).
-            prove.carry(entry, was)
+            # when it was added, and its proof goes with a moved pin alone
+            # (prove.carry): a change that is more than that, written here
+            # for a maintainer to look at, is a recipe a person edited,
+            # and is walked.
+            if does == "move":
+                prove.carry(entry, was)
+            else:
+                entry.pop("proof", None)
     return out
 
 
