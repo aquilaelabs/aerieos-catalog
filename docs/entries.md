@@ -61,7 +61,8 @@ a service, a Docker app) is walked once, when it is first added or its
 manifest is written for another pack format or edited by a person: a
 later pin the scheduled job moves (a newer version and what it is held
 to, nothing else) is held by what that move is held to (its publisher's
-checksum or signature, the waiting period, the scan of a moved image), so
+checksum or signature, the waiting period, the scan of a moved image or
+download), so
 its proof goes with it, with `of` naming the commit that was walked, and
 the moved pin is the proven one. The entry writer carries a proof only
 when it is told the entries are moved pins (`--moved`, the scheduled

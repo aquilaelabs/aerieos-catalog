@@ -117,6 +117,51 @@ in its Controller settings, and no release ever does.
 Then the sign workflow is run for the branch as for any change to the
 index.
 
+## When the daily job holds a move
+
+What the moved pins job did not sign it names, a line a pack with why, in
+`held.txt` on the branch `seen`, and the pins job proposes those packs as
+its pull request. The sentence says which check held it. For a download
+(a coding agent, a toolchain) the scan's sentences are these, and what
+each asks of you:
+
+- **scans worse than what the pin main serves does**, with the counts
+  (`critical 0 -> 1, high 2 -> 3`): the newer version brings findings a
+  fix exists for. Read the run's log for the report, decide whether the
+  maker's next release is worth waiting for, and sign the pins pull
+  request only if you take the finding on.
+- **could not be installed, did not install within 1200 s, could not be
+  scanned**: nothing was read. The run's log has the installer's or the
+  scanner's own words. A pin whose old version its maker has pulled
+  cannot be installed for the comparison, and lands here every time.
+- **installs nothing on this job's machine**: the pack is for another
+  system (a macOS tool on a Linux runner). It was never scanned by this
+  job and never will be; read its downloads yourself.
+- **is declared at N GB, installs N GB, the time was spent before its
+  turn**: over the job's bounds, not skipped. Scan it by hand.
+
+By hand, from a checkout of this repository on the pins pull request's
+branch, with Docker and a checkout of the newest AerieOS release listed
+(`tools/aerieos-checkouts.sh` prints where). Once for `main`'s index and
+once for the branch's:
+
+```sh
+entry() { git show "$1:index.json" | python3 -c 'import json, sys; print(json.dumps(next(p for p in json.load(sys.stdin)["packs"] if p["name"] == sys.argv[1])))' "$2"; }
+entry origin/main NAME > old.entry.json
+entry HEAD NAME > new.entry.json
+for side in old new; do
+  python3 tools/offline-install.py --aerieos CHECKOUT --entry "$side.entry.json" --store "/tmp/scan/$side"
+  docker run --rm -v "/tmp/scan/$side:/scan:ro" "$(cat tools/scan-image.txt)" \
+    rootfs --scanners vuln --severity CRITICAL,HIGH --ignore-unfixed --format json /scan > "$side.json"
+done
+python3 tools/image-scan.py worse old.json new.json
+```
+
+`--store` keeps what the install left, and the last line ends 1 with the
+counts when the newer pin is worse. The bounds are constants at the head
+of `tools/download-scan.py`; a change to them is a change to the tools,
+by a pull request of its own.
+
 ## On the day of an AerieOS release
 
 4. The release is out: its tag is on AerieOS's repository.

@@ -27,7 +27,10 @@ is days behind it. Where a maintainer has turned it on
 ([What the repository's settings hold](maintainers.md#what-the-repositorys-settings-hold)),
 `.github/workflows/moves.yml` runs once a day before the pins job: it
 moves the pins of the toolchains, the coding agents, the services and the
-Docker apps, signs the index and lands it on `main`. A pin moves that way
+Docker apps, signs the index and lands it on `main`. A toolchain's moved
+pin carries the proof its recipe was walked with, and a coding agent's
+stays unproven until the next AerieOS build walks it
+([Its proof](entries.md#its-proof)). A pin moves that way
 only when all of this holds, and a pack that fails any of it is left out,
 named with why (`held.txt` on the branch `seen`), and comes as the pins
 job's pull request for a maintainer:
@@ -54,6 +57,26 @@ job's pull request for a maintainer:
   exists for, or that could not be scanned, is not signed
   (`tools/image-scan.py`). A scanner finds what is known, not a maker's
   own bad release: that is what the wait and the attestation are for.
+- **Its download scans no worse.** A coding agent's or a toolchain's moved
+  pin is a download, and the job looks inside it the same way
+  (`tools/download-scan.py`). The pin `main` serves and the moved pin are
+  each installed into a scratch store by the newest release's own
+  installer: every download held to its checksum or its publisher's
+  signature, the steps behind the network cut and with no way to root.
+  The same Trivy then reads each store as a directory of files (`rootfs`,
+  the findings rated critical or high that a fix exists for) and the two
+  reports are compared as two images' are. A move that scans worse is not
+  signed, and neither is one that was not scanned, whatever the reason:
+  a pin that did not install, a pack for another system than the job's
+  machine (it installs nothing there to read), a scanner that did not
+  end. The largest packs are over the job's bounds and say so: a download
+  its manifest declares at more than 2 GB is not installed at all, a
+  store over 4 GB is not scanned, an install is given 20 minutes and a
+  scan 15, and a run's scans share two hours. Each is held with the
+  sentence that says which bound it was, and a maintainer scans it by
+  hand ([When the daily job holds a move](maintainers.md#when-the-daily-job-holds-a-move)).
+  Not seen by this scan: the system packages a pack names, which are the
+  distribution's own.
 - **It is its maker's, where the maker says so.** `makers.json` names, for
   an image's repository, the GitHub owner whose workflows build it and
   attest to the build; an image named there moves only when its new digest

@@ -269,6 +269,54 @@ class MovedPins(unittest.TestCase):
         self.assertNotIn("git push", look)
         self.assertNotRegex(look, r"gh pr |gh api ")
 
+    def test_a_moved_download_is_scanned_by_a_step_with_no_token_before_anything_is_committed(self):
+        look = jobs("moves.yml")["look"]
+        order = [look.index(x) for x in ("gh attestation verify", "tools/download-scan.py moved", "git add -- packs", "git bundle create")]
+        self.assertEqual(order, sorted(order), "attested, its download scanned, and only then committed and bundled")
+        # The step that runs a pack's install is handed no token, and has its own limit of time.
+        step = look[look.index("- name: A moved download"):look.index("- name: What passed")]
+        self.assertNotRegex(step, r"TOKEN|secrets\.|github\.token")
+        self.assertIn("timeout-minutes: 200", step)
+        self.assertIn("GH_TOKEN", look[:look.index("- name: A moved download")])
+        self.assertNotIn("GH_TOKEN", look[look.index("- name: What passed"):])
+        # The bounds are the tool's, and its whole time fits the step's.
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("download_scan", os.path.join(HERE, "download-scan.py"))
+        ds = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ds)
+        self.assertLess(ds.BUDGET_SECONDS + 2 * (ds.INSTALL_SECONDS + ds.SCAN_SECONDS), 200 * 60)
+
+    def scanned(self, verdicts):
+        """The scan step run as the runner runs it, with stand-ins for the
+        two tools: (exit, what it said, what was held)."""
+        step = [s for s in scripts("moves.yml") if "download-scan.py scan" in s]
+        self.assertEqual(len(step), 1)
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, "tools"))
+        with open(os.path.join(d, "tools", "download-scan.py"), "w", encoding="utf-8") as f:
+            f.write("import sys\nV = %r\nif sys.argv[1] == 'moved':\n    print('\\n'.join(V))\n    sys.exit(0)\n"
+                    "code, said = V[sys.argv[2]]\nprint('the installer said a lot', file=sys.stderr)\nif said:\n    print(said)\nsys.exit(code)\n" % (verdicts,))
+        with open(os.path.join(d, "tools", "pin-wait.py"), "w", encoding="utf-8") as f:
+            f.write("import sys\nopen('held', 'a').write('|'.join(sys.argv[1:]) + '\\n')\n")
+        p = subprocess.run(["bash", "-c", step[0]], capture_output=True, text=True, check=False, cwd=d,
+                           env={"PATH": os.environ["PATH"], "AERIEOS": "/aerieos", "RUNNER_TEMP": d, "SEEN": "/seen"})
+        try:
+            with open(os.path.join(d, "held"), encoding="utf-8") as f:
+                held = f.read().splitlines()
+        except OSError:
+            held = []
+        return p.returncode, p.stdout, held
+
+    def test_a_download_that_scans_worse_or_was_not_scanned_is_held_and_the_others_go_on(self):
+        code, said, held = self.scanned({"packs/agents/claude": (0, "scans no worse: high 1 -> 1"), "packs/official/pytorch": (1, "its download is declared at 3.5 GB"),
+                                         "packs/official/go": (1, ""), "packs/official/zig": (0, "scans no worse: high 0 -> 0")})
+        self.assertEqual(code, 0)
+        self.assertEqual(held, ["hold|/seen|packs/official/pytorch|its download is declared at 3.5 GB",
+                                "hold|/seen|packs/official/go|its download could not be scanned"], "a scan that ended badly with nothing said is never a pass")
+        self.assertIn("packs/agents/claude: scans no worse: high 1 -> 1", said)
+        self.assertIn("packs/official/zig: scans no worse", said)
+        self.assertEqual(self.scanned({})[::2], (0, []))
+
     def test_what_was_seen_is_written_by_a_job_that_holds_no_key_and_runs_git_alone(self):
         r = jobs("moves.yml")["remember"]
         self.assertNotIn("secrets.", r)
