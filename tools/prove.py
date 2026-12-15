@@ -322,10 +322,12 @@ def carried_right(was, now):
     exactly what carry gives the entry `was` at that pin: nothing a move
     may add or drop by itself."""
     want = carry({k: v for k, v in now.items() if k not in ("proof", "proven")} | ({"proven": was["proven"]} if "proven" in was else {}), was)
+    # (a move that leaves the proof behind is always allowed: the pin is
+    # then unproven until it is walked, and the proven pin stays)
+    if "proof" not in now:
+        return now.get("proven") == was.get("proven")
     if now.get("proof") != want.get("proof"):
         return False
-    if "proof" not in want:
-        return now.get("proven") == was.get("proven")
     # (the proven pin is the moved one, however many of a pin's words its writer keeps there)
     proven = now.get("proven")
     return isinstance(proven, dict) and proven.get("commit") == now.get("commit") and proven.get("proof") == now["proof"]

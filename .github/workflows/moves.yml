@@ -176,7 +176,7 @@ jobs:
           if [ "${#folders[@]}" != 0 ]; then
             git add -- packs
             git commit -q -m "Pins moved by the scheduled job, to be signed by it: ${folders[*]}"
-            python3 "${AERIEOS}/tools/packs-export.py" --catalog . --entry "${folders[@]}"
+            python3 "${AERIEOS}/tools/packs-export.py" --catalog . --entry "${folders[@]}" --moved
           fi
           # A third party's pack a maintainer marked, where its own
           # repository moved a pin and nothing else and that has waited: the

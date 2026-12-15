@@ -149,7 +149,7 @@ jobs:
             git commit -q -m "Pins moved by the scheduled job: ${folders[*]}"
             # Each folder that changed, by name: the entry written from its own
             # manifest at that commit, and nothing else of the index touched.
-            python3 "${AERIEOS}/tools/packs-export.py" --catalog . --entry "${folders[@]}"
+            python3 "${AERIEOS}/tools/packs-export.py" --catalog . --entry "${folders[@]}" --moved
           fi
           # A third party's pack whose own repository moved: its author opens
           # no pull request for it. One a maintainer did not mark to be
