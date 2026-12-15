@@ -1,0 +1,40 @@
+{
+ "walk": "pack-walk",
+ "rev": 1,
+ "agent": "jdk",
+ "at": "2026-12-15T01:14:56.175Z",
+ "aerieos": "0.9.0-dev.7424+cc16431",
+ "ok": true,
+ "steps": [
+  {
+   "name": "listed",
+   "ok": true
+  },
+  {
+   "name": "removed",
+   "ok": true
+  },
+  {
+   "name": "installed",
+   "ok": true
+  },
+  {
+   "name": "checked",
+   "ok": true
+  },
+  {
+   "name": "use",
+   "ok": true
+  }
+ ],
+ "pack": {
+  "kind": "toolchain",
+  "program": "21.0.13.1",
+  "installed": true,
+  "url": "",
+  "commit": "bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e",
+  "path": "",
+  "bundled": "",
+  "tree": "08bd23a0d4d71aed0124ffed6e9132b7329446c6fc9708138c51a925b1b6a74d"
+ }
+}

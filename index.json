@@ -36,7 +36,33 @@
     "languages",
     "mobile"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7424+cc16431",
+    "at": "2026-12-15",
+    "result": "38ea8758af7574b3482829b9d0797af8847443f5815ac88ea940f1ee3bc78207"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.5",
+    "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
+    "sha256": "82ffc93d1dcc28b341d7ce034901084fbc789f4745abfb001732d3f3c7c19695",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64",
+     "darwin/arm64",
+     "darwin/amd64"
+    ],
+    "label": "JDK 21 (Temurin)",
+    "held": "pinned",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7424+cc16431",
+     "at": "2026-12-15",
+     "result": "38ea8758af7574b3482829b9d0797af8847443f5815ac88ea940f1ee3bc78207"
+    }
+   }
   },
   {
    "name": "android-tools",
@@ -1233,7 +1259,31 @@
    "topics": [
     "languages"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7424+cc16431",
+    "at": "2026-12-15",
+    "result": "c7690c26f42a321a468d0adb68bff74dd7161153a261cf2395564d82626b531e"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "b91b6e4d7690eec4b3829fd15c807071f671adfa",
+    "sha256": "c23f7e69c7174b03788061ced3ab35c06dfce34b00cda27303c20259eeda27af",
+    "platforms": [
+     "linux/amd64"
+    ],
+    "label": "Rust",
+    "held": "installer",
+    "online": "rustup downloads the pinned Rust toolchain (the version this row's channel list names) from static.rust-lang.org and checks each file against that version's list",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7424+cc16431",
+     "at": "2026-12-15",
+     "result": "c7690c26f42a321a468d0adb68bff74dd7161153a261cf2395564d82626b531e"
+    }
+   }
   },
   {
    "name": "swift",
@@ -1533,8 +1583,8 @@
    "proven": {
     "format": 7,
     "framework": "7.8",
-    "commit": "8b5669f89dcae027f432eb4745ffe9f5b5913c5b",
-    "sha256": "ce6b3a598beba1c62b54a9bcfb6377a5b5d78209ab3cc3774ef8a1a6f27c9006",
+    "commit": "4a12714f1bf09576023ecf5e94141cb41ad1da4c",
+    "sha256": "0ff664b12040fe83c3cdb66e1fcd1a8c046d1e3c323807e048ca20b7b49f7447",
     "platforms": [
      "linux/amd64",
      "linux/arm64"
@@ -1543,10 +1593,16 @@
     "held": "pinned",
     "proof": {
      "walk": "agent-walk/2",
-     "aerieos": "0.9.0-dev.7414+8fd59c7",
-     "at": "2026-12-14",
-     "result": "137d6e6313996d1bb4dd839983225ef7fcc3687728ad669bf5a2271a6115adca"
+     "aerieos": "0.9.0-dev.7424+cc16431",
+     "at": "2026-12-15",
+     "result": "c24a7e03afadc1d6bfc5f9f611548957b6f331236d2682d1b67be6120f09544c"
     }
+   },
+   "proof": {
+    "walk": "agent-walk/2",
+    "aerieos": "0.9.0-dev.7424+cc16431",
+    "at": "2026-12-15",
+    "result": "c24a7e03afadc1d6bfc5f9f611548957b6f331236d2682d1b67be6120f09544c"
    }
   },
   {

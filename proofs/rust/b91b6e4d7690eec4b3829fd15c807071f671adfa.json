@@ -1,0 +1,40 @@
+{
+ "walk": "pack-walk",
+ "rev": 1,
+ "agent": "rust",
+ "at": "2026-12-15T01:25:26.507Z",
+ "aerieos": "0.9.0-dev.7424+cc16431",
+ "ok": true,
+ "steps": [
+  {
+   "name": "listed",
+   "ok": true
+  },
+  {
+   "name": "removed",
+   "ok": true
+  },
+  {
+   "name": "installed",
+   "ok": true
+  },
+  {
+   "name": "checked",
+   "ok": true
+  },
+  {
+   "name": "use",
+   "ok": true
+  }
+ ],
+ "pack": {
+  "kind": "toolchain",
+  "program": "1.100.1",
+  "installed": true,
+  "url": "",
+  "commit": "b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55",
+  "path": "",
+  "bundled": "",
+  "tree": "151c3d6f919c6fb8ae27a1ce80a7fa4e04c50f097b706a44e14f95af47f06438"
+ }
+}
