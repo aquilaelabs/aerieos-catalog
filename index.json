@@ -2017,7 +2017,31 @@
    "topics": [
     "media"
    ],
-   "added": "2026-11-20"
+   "added": "2026-11-20",
+   "proof": {
+    "walk": "app-walk/1",
+    "aerieos": "0.9.0-dev.7446+a941a73",
+    "at": "2026-12-15",
+    "result": "a98f77976f65d10b1d6a622b67e843e041d0f46e4ce35fa43a3c641923100dca"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.2",
+    "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+    "sha256": "bbe1dc81958e279c0e4b686a386a04cbfcda8ad25772a48bb836b43b59c253e2",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "label": "Jellyfin",
+    "held": "pinned",
+    "proof": {
+     "walk": "app-walk/1",
+     "aerieos": "0.9.0-dev.7446+a941a73",
+     "at": "2026-12-15",
+     "result": "a98f77976f65d10b1d6a622b67e843e041d0f46e4ce35fa43a3c641923100dca"
+    }
+   }
   },
   {
    "name": "plex",
