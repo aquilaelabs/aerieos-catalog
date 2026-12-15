@@ -39,6 +39,26 @@
   `catalog.pub` may name a spare key on a second line: its private half is
   kept apart from that secret, an install reads an index signed by either,
   and so the first key can be lost or replaced with no install cut off.
+- `tools/image-scan.py`, `tools/download-scan.py` and
+  `tools/scan-image.txt`: what the daily job asks of a moved pin before it
+  signs it with nobody's approval. The first compares the scanner's
+  reports of an image at its old and its new digest; the second installs
+  a coding agent's or a toolchain's old and new pin into two scratch
+  stores with a release's own installer (`tools/offline-install.py
+  --entry --store`) and has the same scanner read both; the third names
+  the scanner, Trivy, by its digest. Worse, not scanned, or over the
+  bounds `download-scan.py` states at its head: the move is held for a
+  person, with the sentence, on the branch `seen`
+  ([How a pin moves](pins.md)).
+- `.github/ISSUE_TEMPLATE/submit-a-pack.yml`, `.github/workflows/submit.yml`
+  and `tools/submission.py`: how a pack is submitted. The form asks for a
+  repository, a folder, what the pack is and who makes the tool, with the
+  builder's pointer file as an optional attachment; the workflow hands the
+  issue to the tool as data, which fetches the repository without running
+  anything of it, writes the entry with AerieOS's entry writer, and writes
+  the answer for the issue and the description for the pull request. One
+  job reads, a second opens the pull request where the check passed, a
+  third comments ([Submitting a pack](submitting.md)).
 - `packs/official/NAME`, `packs/agents/NAME` and `packs/services/NAME`:
   every toolchain, coding agent and service AerieOS ships, as a pack in
   bbtool.json's format, written

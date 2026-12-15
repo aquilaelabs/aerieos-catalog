@@ -26,6 +26,9 @@ owners:
   `index.sig`, which the maintainers' workflow commits; the pack's own
   folder, where it is kept here) and nothing else of this repository.
 
+- A submission by the issue form comes from outside too: the job that
+  reads it holds its entry to these rules as a change from the account
+  that opened the issue ([Submitting a pack](submitting.md)).
 - A pull request from a fork comes from outside. It adds its entry (as
   `vetted`), with its new pack's files in a new folder of that entry's own
   under `packs/` where the pack is kept here. It never moves one of Aerie's

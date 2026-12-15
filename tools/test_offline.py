@@ -223,6 +223,20 @@ class Driven(Pack):
         # The pack's own files are left as they were: the install was a scratch store's.
         self.assertFalse(os.path.exists(os.path.join(self.src, "bin")))
 
+    def test_what_an_install_left_is_kept_for_a_scan_when_asked_and_only_when_it_ran(self):
+        self.stand_in()
+        self.pack(fetch=self.declared(), steps=self.steps())
+        kept = os.path.join(self.root, "kept")
+        self.assertEqual(self.quiet(oi.run, CHECKOUT, self.src, "required", kept), [])
+        found = [os.path.join(b, f) for b, _d, fs in os.walk(os.path.join(kept, "store")) for f in fs]
+        self.assertTrue([f for f in found if f.endswith("/bin/hexkit")], found)
+        self.assertTrue(os.path.isdir(os.path.join(kept, "home")))
+        # One that was not run leaves nothing there: nothing to scan, and said so by who asked.
+        self.pack(platforms=["darwin/arm64" if here().startswith("linux") else "linux/amd64"], fetch=self.declared(), steps=self.steps())
+        none = os.path.join(self.root, "none")
+        self.assertEqual(self.quiet(oi.run, CHECKOUT, self.src, "required", none), [])
+        self.assertFalse(os.path.exists(none))
+
     def test_a_step_that_fails_is_said_in_the_installers_words(self):
         self.stand_in()
         self.pack(fetch=self.declared(), steps=[["sh", "-c", "echo could not get it >&2; exit 7"]])
@@ -359,6 +373,15 @@ class Entry(Pack):
         self.stand_in()
         entry = self.catalog(fetch=self.declared(), steps=self.steps(["sh", "-c", "test ! -e {dir}/README.md"]), verify=["test", "-s", "{dir}/bin/hexkit"])
         self.assertEqual(self.quiet(oi.run_entry, CHECKOUT, entry), [])
+
+    def test_only_aeries_own_official_entry_kept_here_is_read_as_official(self):
+        entry = self.catalog(fetch=self.declared(), steps=self.steps())
+        asked = []
+        with mock.patch.object(oi, "prove", lambda *a, **kw: asked.append(kw) or []):
+            for more in ({"tier": "official"}, {"tier": "vetted"}, {"tier": "aerie"}, {"tier": "official", "url": "https://example.org/somebody/pack"}):
+                self.assertEqual(self.quiet(oi.run_entry, CHECKOUT, {**entry, **more}, "required", "/kept"), [])
+        self.assertEqual([kw["official"] for kw in asked], [True, False, False, False])
+        self.assertEqual({kw["store"] for kw in asked}, {"/kept"})
 
     def test_an_archive_that_is_not_the_one_the_entry_pins_is_refused(self):
         self.stand_in()
