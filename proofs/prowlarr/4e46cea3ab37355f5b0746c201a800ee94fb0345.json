@@ -1,0 +1,41 @@
+{
+ "walk": "app-walk",
+ "rev": 1,
+ "agent": "prowlarr",
+ "at": "2026-12-15T03:18:01.098Z",
+ "aerieos": "0.9.0-dev.7432+2bad746.dirty",
+ "ok": true,
+ "steps": [
+  {
+   "name": "listed",
+   "ok": true
+  },
+  {
+   "name": "kept",
+   "ok": true
+  },
+  {
+   "name": "created",
+   "ok": true
+  },
+  {
+   "name": "built",
+   "ok": true
+  },
+  {
+   "name": "answers",
+   "ok": true
+  },
+  {
+   "name": "removed",
+   "ok": true
+  }
+ ],
+ "pack": {
+  "kind": "app",
+  "installed": true,
+  "url": "https://github.com/aquilaelabs/aerieos-catalog",
+  "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+  "path": "packs/apps/prowlarr"
+ }
+}

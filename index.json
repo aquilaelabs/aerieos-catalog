@@ -1877,7 +1877,30 @@
     "web",
     "network"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "app-walk/1",
+    "aerieos": "0.9.0-dev.7432+2bad746.dirty",
+    "at": "2026-12-15",
+    "result": "5de7ed5ada719599cf65b9c492b60ed3f7ffd89a4333fad843354f1e184ccb65"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.2",
+    "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+    "sha256": "95e60a420219297eccef33f233ad9c3bd5d33ad9bc432376d7e3dd2d64012da0",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "held": "pinned",
+    "proof": {
+     "walk": "app-walk/1",
+     "aerieos": "0.9.0-dev.7432+2bad746.dirty",
+     "at": "2026-12-15",
+     "result": "5de7ed5ada719599cf65b9c492b60ed3f7ffd89a4333fad843354f1e184ccb65"
+    }
+   }
   },
   {
    "name": "gemini",
@@ -2018,7 +2041,31 @@
    "topics": [
     "media"
    ],
-   "added": "2026-11-20"
+   "added": "2026-11-20",
+   "proof": {
+    "walk": "app-walk/1",
+    "aerieos": "0.9.0-dev.7432+2bad746.dirty",
+    "at": "2026-12-15",
+    "result": "bef442648b3f0f30809fa4b41661d32fb79333fcc2f0712083cd8b27a6406230"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.2",
+    "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+    "sha256": "04d89c79164e5ee1364bba57bda57f9ad651718a7305eb001d22f58172315341",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "label": "Plex",
+    "held": "pinned",
+    "proof": {
+     "walk": "app-walk/1",
+     "aerieos": "0.9.0-dev.7432+2bad746.dirty",
+     "at": "2026-12-15",
+     "result": "bef442648b3f0f30809fa4b41661d32fb79333fcc2f0712083cd8b27a6406230"
+    }
+   }
   },
   {
    "name": "sonarr",
@@ -2042,7 +2089,31 @@
    "topics": [
     "media"
    ],
-   "added": "2026-11-20"
+   "added": "2026-11-20",
+   "proof": {
+    "walk": "app-walk/1",
+    "aerieos": "0.9.0-dev.7432+2bad746.dirty",
+    "at": "2026-12-15",
+    "result": "a325e32908713db4d58463d85802f1620a8d863974a7b23e70d19d93a4fccac1"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.2",
+    "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+    "sha256": "23a11977669cb68d5627db72914974c53910ac4d46cb7d45ce0a07804dcf2ef3",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "label": "Sonarr",
+    "held": "pinned",
+    "proof": {
+     "walk": "app-walk/1",
+     "aerieos": "0.9.0-dev.7432+2bad746.dirty",
+     "at": "2026-12-15",
+     "result": "a325e32908713db4d58463d85802f1620a8d863974a7b23e70d19d93a4fccac1"
+    }
+   }
   },
   {
    "name": "radarr",
@@ -2066,7 +2137,31 @@
    "topics": [
     "media"
    ],
-   "added": "2026-11-20"
+   "added": "2026-11-20",
+   "proof": {
+    "walk": "app-walk/1",
+    "aerieos": "0.9.0-dev.7432+2bad746.dirty",
+    "at": "2026-12-15",
+    "result": "251d74ac4c8be59c67e7b7454a327b9f809ba0d74c0197e2c0bf71edee37318d"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.2",
+    "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+    "sha256": "909202d582044943a01f02baf13121e2d79a5f39053d03234737b7ad3dbceb2d",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "label": "Radarr",
+    "held": "pinned",
+    "proof": {
+     "walk": "app-walk/1",
+     "aerieos": "0.9.0-dev.7432+2bad746.dirty",
+     "at": "2026-12-15",
+     "result": "251d74ac4c8be59c67e7b7454a327b9f809ba0d74c0197e2c0bf71edee37318d"
+    }
+   }
   },
   {
    "name": "prowlarr",
@@ -2090,7 +2185,31 @@
    "topics": [
     "media"
    ],
-   "added": "2026-11-20"
+   "added": "2026-11-20",
+   "proof": {
+    "walk": "app-walk/1",
+    "aerieos": "0.9.0-dev.7432+2bad746.dirty",
+    "at": "2026-12-15",
+    "result": "3214bfde8bccb2358b656cc61449d5dcf1c0da1ab0d366a88d6dc053468d8c41"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.2",
+    "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+    "sha256": "4b6eb303b30fe8443d4915010672b625682af164533a83d211d3989756e97e4b",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "label": "Prowlarr",
+    "held": "pinned",
+    "proof": {
+     "walk": "app-walk/1",
+     "aerieos": "0.9.0-dev.7432+2bad746.dirty",
+     "at": "2026-12-15",
+     "result": "3214bfde8bccb2358b656cc61449d5dcf1c0da1ab0d366a88d6dc053468d8c41"
+    }
+   }
   },
   {
    "name": "seerr",
@@ -2114,7 +2233,31 @@
    "topics": [
     "media"
    ],
-   "added": "2026-11-20"
+   "added": "2026-11-20",
+   "proof": {
+    "walk": "app-walk/1",
+    "aerieos": "0.9.0-dev.7432+2bad746.dirty",
+    "at": "2026-12-15",
+    "result": "49d32080907ec953d10dd325349fbc162eaf5a1e5cd1922af234c2bfa95eda04"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.2",
+    "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+    "sha256": "cdbd07ba5f85279d4479e0478d8adb4a9eececfc99aebe9949f2c2f46130cada",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "label": "Seerr",
+    "held": "pinned",
+    "proof": {
+     "walk": "app-walk/1",
+     "aerieos": "0.9.0-dev.7432+2bad746.dirty",
+     "at": "2026-12-15",
+     "result": "49d32080907ec953d10dd325349fbc162eaf5a1e5cd1922af234c2bfa95eda04"
+    }
+   }
   },
   {
    "name": "nextcloud",
@@ -2189,7 +2332,31 @@
     "files",
     "network"
    ],
-   "added": "2026-11-20"
+   "added": "2026-11-20",
+   "proof": {
+    "walk": "app-walk/1",
+    "aerieos": "0.9.0-dev.7432+2bad746.dirty",
+    "at": "2026-12-15",
+    "result": "ea81d309d512fbfa6eeb4bc3fd8a506b3dacaaae3716dfc963839d7212363275"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.2",
+    "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+    "sha256": "48e2fd419b845f9f6b32ec8977db27532d1bdc178ed81edb7f6e2f8b3a4700ce",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "label": "qBittorrent",
+    "held": "pinned",
+    "proof": {
+     "walk": "app-walk/1",
+     "aerieos": "0.9.0-dev.7432+2bad746.dirty",
+     "at": "2026-12-15",
+     "result": "ea81d309d512fbfa6eeb4bc3fd8a506b3dacaaae3716dfc963839d7212363275"
+    }
+   }
   },
   {
    "name": "syncthing",
@@ -2214,7 +2381,31 @@
     "files",
     "network"
    ],
-   "added": "2026-11-20"
+   "added": "2026-11-20",
+   "proof": {
+    "walk": "app-walk/1",
+    "aerieos": "0.9.0-dev.7432+2bad746.dirty",
+    "at": "2026-12-15",
+    "result": "2e4ede3a8827bdcc3b345c7c001045250d08b2799ba69363e8f90696c1382de4"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.2",
+    "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+    "sha256": "f9c05b4f4f04367f3cf84dfe7e1441ca2b701eeb5aa98481d90b6b3f19ca415d",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "label": "Syncthing",
+    "held": "pinned",
+    "proof": {
+     "walk": "app-walk/1",
+     "aerieos": "0.9.0-dev.7432+2bad746.dirty",
+     "at": "2026-12-15",
+     "result": "2e4ede3a8827bdcc3b345c7c001045250d08b2799ba69363e8f90696c1382de4"
+    }
+   }
   }
  ]
 }
