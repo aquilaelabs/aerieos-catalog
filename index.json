@@ -1187,7 +1187,31 @@
    "topics": [
     "devtools"
    ],
-   "added": "2026-10-28"
+   "added": "2026-10-28",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7431+cd4ef9f",
+    "at": "2026-12-15",
+    "result": "48dbd822768f42af7104bcf06ee4c19cafa05e27252907af63c5983ef623bb77"
+   },
+   "proven": {
+    "format": 5,
+    "framework": "5.1",
+    "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+    "sha256": "adfda63014535c4c6b3fdad9bb605a52ffdbe59c20f37837a2de4f5b0caec982",
+    "platforms": [
+     "linux/*",
+     "darwin/*"
+    ],
+    "label": "Language servers (Python, TypeScript)",
+    "held": "pinned",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7431+cd4ef9f",
+     "at": "2026-12-15",
+     "result": "48dbd822768f42af7104bcf06ee4c19cafa05e27252907af63c5983ef623bb77"
+    }
+   }
   },
   {
    "name": "kotlin-lsp",
@@ -1528,7 +1552,31 @@
      "online": "Its installer downloads the Codex CLI package for this machine from releases.openai.com or github.com/openai/codex's releases, and checks it against the sha256 GitHub states for that release.",
      "install_rev": 3
     }
-   ]
+   ],
+   "proof": {
+    "walk": "agent-walk/2",
+    "aerieos": "0.9.0-dev.7431+cd4ef9f",
+    "at": "2026-12-15",
+    "result": "b2c67d449d390b74c7ff6f095f000d1742d1be9b28a1f6d66fb225ef7c59588b"
+   },
+   "proven": {
+    "format": 7,
+    "framework": "7.8",
+    "commit": "4a12714f1bf09576023ecf5e94141cb41ad1da4c",
+    "sha256": "96688cf7a518aebaf1a43c6080622173b4181a95ec1cb96f5441f7d5f5fc6d3d",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "label": "ChatGPT",
+    "held": "pinned",
+    "proof": {
+     "walk": "agent-walk/2",
+     "aerieos": "0.9.0-dev.7431+cd4ef9f",
+     "at": "2026-12-15",
+     "result": "b2c67d449d390b74c7ff6f095f000d1742d1be9b28a1f6d66fb225ef7c59588b"
+    }
+   }
   },
   {
    "name": "copilot",
