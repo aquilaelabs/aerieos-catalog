@@ -183,6 +183,11 @@
      "name": "{id}.db",
      "only_here": true
     }
+   },
+   "trust": {
+    "file": ".gemini/antigravity-cli/settings.json",
+    "how": "json-list",
+    "key": "trustedWorkspaces"
    }
   },
   "log": "steps"

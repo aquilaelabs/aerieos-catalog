@@ -2,7 +2,7 @@
 """A pack's install, proved by the installer of an AerieOS release.
 
     tools/offline-install.py --aerieos CHECKOUT DIR [--cut required|auto]
-    tools/offline-install.py --aerieos CHECKOUT --entry FILE [--cut required|auto]
+    tools/offline-install.py --aerieos CHECKOUT --entry FILE [--cut required|auto] [--store DIR]
 
 CHECKOUT is a checkout of AerieOS (AERIEOS_CHECKOUT names one too), and the
 install is that release's own, from its files, as an install of it would
@@ -43,7 +43,9 @@ DIR holds a pack's files, its bbtool.json among them: what a submitter runs
 before there is an entry. --entry FILE (- for standard input) is an index
 entry as index.json has it: the pin this release takes of it is the one
 installed (packformat.pin_for), from the entry's repository, or from this
-catalog (CATALOG_ROOT's) for a pack kept here.
+catalog (CATALOG_ROOT's) for a pack kept here. --store DIR keeps what an
+install that went through left (the node's store and the account's home)
+in DIR, for the scan of a moved pin (download-scan.py).
 
 No way back to root. A hosted runner's account has sudo without a password,
 so a step that kept it could leave the cut it runs in or reach the process
@@ -194,20 +196,22 @@ def repository_of(src, work):
     return "file://" + repo, subprocess.run([*git, "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
 
 
-def look(product, url, commit, sha256, path, work):
+def look(product, url, commit, sha256, path, work, official=False):
     """The controller's look at a pack before it is kept: (manifest, held)
     as the release's own toolpacks reads it at the pin, fetched and held to
     the entry's sha256 and validated, or a sentence saying why not. Its
-    state is a directory under `work`."""
+    state is a directory under `work`. `official` is the caller's word that
+    the entry is one of Aerie's own, kept in this catalog: the release then
+    reads it as it reads the signed index's own official pins."""
     tp = product.toolpacks
     state = os.path.join(work, "state")
     os.makedirs(state, exist_ok=True)
     tp.configure(state=state, write_json=lambda p, v: Path(p).write_text(json.dumps(v), encoding="utf-8"))
-    got = tp.fetch(url, commit, product.shipped, sha256, path)
+    got = tp.fetch(url, commit, product.shipped, sha256, path, **({"official": True} if official else {}))
     return got["error"] if got.get("error") else (got["manifest"], got["held"])
 
 
-def keep(product, url, commit, sha256, path, tier, work):
+def keep(product, url, commit, sha256, path, tier, work, official=False):
     """The pack kept by the controller's half, and what it hands a node:
     (name, node) with `node` the directory a node's bundle is laid out in,
     or a sentence saying why the pack was not taken."""
@@ -215,7 +219,8 @@ def keep(product, url, commit, sha256, path, tier, work):
     node = os.path.join(work, "node")
     for d in (os.path.join(node, "config", "toolpacks"), os.path.join(node, "store"), os.path.join(node, "home"), os.path.join(node, "tmp")):
         os.makedirs(d, exist_ok=True)
-    kept = tp.add(url, commit, "the catalog's check", product.shipped, sha256=sha256, tier=product.packformat.tier_of(tier), path=path, may_root=True)
+    kept = tp.add(url, commit, "the catalog's check", product.shipped, sha256=sha256, tier=product.packformat.tier_of(tier), path=path, may_root=True,
+                  **({"official": True} if official else {}))
     if kept.get("error"):
         return kept["error"]
     name = kept["pack"]["name"]
@@ -314,13 +319,113 @@ def with_group(pid, sig):
         pass
 
 
-def prove(product, url, commit, sha256="", path="", tier="vetted", cut="required"):
+# What of a coding agent's launch is no option of its program: where its
+# sign-in is kept, how its trust is answered, what a view keeps for it.
+NOT_OPTIONS = ("store", "signed_in", "trust", "view", "home", "home_env", "script", "how")
+
+
+def options_named(agent):
+    """(the options a coding agent's manifest says its program takes, {a verb
+    it is run with: that verb's options}): every word of its launch that
+    starts with a dash and has nothing to fill in, and the plain first word
+    of its resume or respawn words, which is a verb of the program."""
+    launch = agent.get("launch") if isinstance(agent.get("launch"), dict) else {}
+    top, verbs = set(), {}
+
+    def walk(v, into):
+        if isinstance(v, str):
+            if v.startswith("-") and "{" not in v and " " not in v:
+                into.add(v)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x, into)
+        elif isinstance(v, dict):
+            for k, x in v.items():
+                if k not in NOT_OPTIONS:
+                    walk(x, into)
+    for key, v in launch.items():
+        words = (v.get("args") if isinstance(v, dict) else v) if key in ("resume", "respawn") else None
+        if isinstance(words, list) and words and isinstance(words[0], str) and re.fullmatch(r"[a-z][a-z0-9-]*", words[0]):
+            walk(words[1:], verbs.setdefault(words[0], set()))
+        elif key not in NOT_OPTIONS:
+            walk(v, top)
+    walk(agent.get("model_flag"), top)
+    return top, verbs
+
+
+def options_gone(m, d):
+    """Why the program a coding agent's pack installed is not the one its
+    manifest describes, or "": each option and verb the manifest names is
+    looked for in the program's own help. A pin moved to a release that
+    had dropped an option installed, answered --version and passed, and
+    every session then started without the option's guard (OpenCode 1.19
+    to 2.4, 11 Dec)."""
+    agent = m.get("agent") if isinstance(m.get("agent"), dict) else None
+    tool = (m.get("layout") or {}).get("tool")
+    if not agent or not tool or not d:
+        return ""
+    top, verbs = options_named(agent)
+    # ...but the ones a maintainer vouched for, which a program takes and
+    # its help leaves out (options-unlisted.json, each with where its maker
+    # documents it).
+    try:
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "options-unlisted.json"), encoding="utf-8") as f:
+            vouched = set((json.load(f).get(m.get("name")) or {}))
+    except (OSError, ValueError, AttributeError):
+        vouched = set()
+    top -= vouched
+    if not top and not verbs:
+        return ""
+    home = tempfile.mkdtemp(prefix="offline-help.")
+
+    def helped(*verb):
+        try:
+            r = subprocess.run([os.path.join(d, tool), *verb, "--help"], capture_output=True, text=True, timeout=60,
+                               stdin=subprocess.DEVNULL, env={**os.environ, "HOME": home}, check=False)
+            return r.stdout + r.stderr
+        except (OSError, subprocess.SubprocessError):
+            return ""
+    try:
+        said = helped()
+        if not said.strip():
+            return (f"{tool} --help said nothing, so the options its manifest names could not be looked for: "
+                    "a pin moves only to a program whose help names them")
+        has = lambda text, w: re.search(r"(?<![\w-])" + re.escape(w) + r"(?![\w-])", text) is not None  # noqa: E731
+        gone = sorted(w for w in top if not has(said, w))
+        for verb, words in sorted(verbs.items()):
+            if not has(said, verb):
+                gone.append(verb)
+                continue
+            more = helped(verb) + said
+            gone += sorted(f"{verb} {w}" for w in words if not has(more, w))
+        if gone:
+            return (f"its manifest names {', '.join(gone)}, which {os.path.basename(tool)}'s own help at this version does not: "
+                    "the program moved on from what the manifest describes, so the manifest is brought up to it (and walked) before the pin moves")
+        return ""
+    finally:
+        shutil.rmtree(home, ignore_errors=True)
+
+
+def kept_store(node, store):
+    """What an install left, moved to the directory `store` before the
+    scratch node is cleared: the node's store and the account's home, which
+    is everything a step may write. For a caller that reads the result (the
+    scan of a moved pin, download-scan.py); nothing of it is run again."""
+    os.makedirs(store, exist_ok=True)
+    for part in ("store", "home"):
+        if os.path.isdir(os.path.join(node, part)):
+            shutil.move(os.path.join(node, part), os.path.join(store, part))
+
+
+def prove(product, url, commit, sha256="", path="", tier="vetted", cut="required", official=False, store=""):
     """The problems the install of the pack at `url` and `commit` meets by
     this release's installer: a list of sentences, [] when it went through
-    or is not for this machine."""
+    or is not for this machine. With `store`, what an install that went
+    through left is kept there (kept_store); a pack that was not run
+    leaves nothing there."""
     work = tempfile.mkdtemp(prefix="offline-install.")
     try:
-        looked = look(product, url, commit, sha256, path, work)
+        looked = look(product, url, commit, sha256, path, work, official)
         if isinstance(looked, str):
             return [looked]
         m, held = looked
@@ -335,7 +440,7 @@ def prove(product, url, commit, sha256="", path="", tier="vetted", cut="required
         # run here with the network and with whatever this account may do.
         if held.get("word") not in ("pinned", "installer"):
             return [f"{name} reads {held.get('word')}: {held.get('why')}. The catalog holds no open entry, and its install was not run"]
-        kept = keep(product, url, commit, sha256, path, tier, work)
+        kept = keep(product, url, commit, sha256, path, tier, work, official)
         if isinstance(kept, str):
             return [kept]
         name, node = kept
@@ -382,6 +487,11 @@ def prove(product, url, commit, sha256="", path="", tier="vetted", cut="required
         tool = (m.get("layout") or {}).get("tool")
         if tool and not os.path.exists(os.path.join(d, tool)):
             return [f"{name}: its install went through, and {tool}, which says it is installed, is not there"]
+        gone = options_gone(m, d)
+        if gone:
+            return [f"{name}: {gone}"]
+        if store:
+            kept_store(node, store)
         if online:
             say(f"ok       {name} installs by AerieOS {product.version}'s installer, its steps with the network as its manifest says")
         else:
@@ -393,7 +503,7 @@ def prove(product, url, commit, sha256="", path="", tier="vetted", cut="required
         shutil.rmtree(work, ignore_errors=True)
 
 
-def run(checkout, src, cut="required"):
+def run(checkout, src, cut="required", store=""):
     """The problems the install of the pack in the folder `src` meets."""
     product = Product(checkout)
     if not os.path.isfile(os.path.join(src, "bbtool.json")):
@@ -401,16 +511,19 @@ def run(checkout, src, cut="required"):
     work = tempfile.mkdtemp(prefix="offline-pack.")
     try:
         url, commit = repository_of(src, work)
-        return prove(product, url, commit, cut=cut)
+        return prove(product, url, commit, cut=cut, store=store)
     except OSError as e:
         return [str(e)]
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
 
-def run_entry(checkout, entry, cut="required"):
+def run_entry(checkout, entry, cut="required", store=""):
     """The problems the install of an index entry meets, at the pin this
-    release takes of it."""
+    release takes of it. One of Aerie's own packs (tier official, kept in
+    this catalog) is read as the release reads its own: a shipped
+    toolchain's recipe and a shipped agent's name are an official pack's
+    alone, and no entry from another repository is ever given them."""
     product = Product(checkout)
     pin = product.packformat.pin_for(entry) if isinstance(entry, dict) else None
     name = str(entry.get("name") or "the entry") if isinstance(entry, dict) else "the entry"
@@ -418,13 +531,15 @@ def run_entry(checkout, entry, cut="required"):
         say(f"past     {name} has no pin in a pack format AerieOS {product.version} reads: an install of it lists nothing of it")
         return []
     url = str(pin.get("url") or "").rstrip("/")
+    official = url in SELF and pin.get("tier") == "official"
     if url in SELF:
         url = "file://" + ROOT
     elif not ADDRESS.fullmatch(url):
         return [f"{name}: {url or 'no address'} is no https address of a repository"]
     if not re.fullmatch(r"[0-9a-f]{40}", str(pin.get("commit") or "")) or not re.fullmatch(r"[0-9a-f]{64}", str(pin.get("sha256") or "")):
         return [f"{name}: an entry pins a full commit and its archive's sha256"]
-    return prove(product, url, pin["commit"], pin["sha256"], str(pin.get("path") or "").strip("/"), str(pin.get("tier") or ""), cut)
+    return prove(product, url, pin["commit"], pin["sha256"], str(pin.get("path") or "").strip("/"), str(pin.get("tier") or ""), cut,
+                 official=official, store=store)
 
 
 def main(argv):
@@ -434,6 +549,7 @@ def main(argv):
     ap.add_argument("--aerieos", metavar="CHECKOUT", default=os.environ.get("AERIEOS_CHECKOUT", ""),
                     help="a checkout of the AerieOS release whose installer is driven (AERIEOS_CHECKOUT)")
     ap.add_argument("--cut", choices=("required", "auto"), default="required")
+    ap.add_argument("--store", metavar="DIR", default="", help="keep what the install left (its store and its home) in DIR, for a scan of it")
     a = ap.parse_args(argv)
     if not a.aerieos:
         sys.exit("name a checkout of AerieOS with --aerieos (tools/aerieos-checkouts.sh makes one of each release listed): the install is that release's own")
@@ -448,9 +564,9 @@ def main(argv):
                     entry = json.load(f)
         except (OSError, ValueError) as e:
             sys.exit(f"the entry could not be read: {e}")
-        bad = run_entry(a.aerieos, entry, a.cut)
+        bad = run_entry(a.aerieos, entry, a.cut, a.store)
     else:
-        bad = run(a.aerieos, a.dir, a.cut)
+        bad = run(a.aerieos, a.dir, a.cut, a.store)
     for b in bad:
         say("FAIL     " + b)
     return 1 if bad else 0

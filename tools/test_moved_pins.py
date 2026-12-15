@@ -43,7 +43,7 @@ def index(*packs, generated="2026-12-01T00:00:00Z"):
     return {"version": 1, "formats": {"5": "0.9.0"}, "generated": generated, "packs": list(packs)}
 
 
-CLAUDE = entry("claude", "packs/agents/claude", install_rev=4)
+CLAUDE = entry("claude", "packs/agents/claude", agent=True, install_rev=4)
 JDK = entry("jdk", "packs/official/jdk", shipped_rev=2)
 
 
@@ -196,10 +196,30 @@ class TheIndex(unittest.TestCase):
     PATHS = frozenset({"packs/agents/claude"})
 
     def moved(self, **more):
-        return {**entry("claude", "packs/agents/claude", commit="b" * 40, sha="9" * 64, install_rev=5), **more}
+        return {**entry("claude", "packs/agents/claude", commit="b" * 40, sha="9" * 64, agent=True, install_rev=5), **more}
 
     def test_the_moved_packs_entry_pins_a_new_commit_and_nothing_else_moves(self):
         self.assertEqual(mp.index_moves(index(CLAUDE, JDK), index(self.moved(), JDK, generated="2026-12-02T05:47:00Z"), self.PATHS), [])
+
+    def test_a_coding_agent_s_moved_pin_carries_no_proof(self):
+        proof = {"walk": "agent-walk/2", "aerieos": "0.9.0-dev.7410", "at": "2026-12-14", "result": "0" * 64}
+        was = dict(CLAUDE, proof=proof, proven={"format": 7, "commit": CLAUDE["commit"], "sha256": CLAUDE["sha256"], "proof": proof})
+        self.assertEqual(mp.index_moves(index(was, JDK), index(self.moved(proven=was["proven"]), JDK), self.PATHS), [], "the proof goes, the proven pin stays")
+        self.assertIn("what a moved pin does", " ".join(mp.index_moves(index(was, JDK), index(self.moved(proof=proof, proven=was["proven"]), JDK), self.PATHS)))
+        self.assertIn("what a moved pin does", " ".join(mp.index_moves(index(was, JDK), index(self.moved(), JDK), self.PATHS)), "the proven pin may not go with it")
+
+    def test_a_toolchain_s_moved_pin_takes_its_proof_with_it(self):
+        proof = {"walk": "pack-walk/1", "aerieos": "0.9.0-dev.7410", "at": "2026-12-14", "result": "0" * 64}
+        was = dict(JDK, proof=proof, proven={"commit": JDK["commit"], "sha256": JDK["sha256"], "proof": proof})
+        now = mp.prove.carry(dict(was, commit="c" * 40, sha256="d" * 64), was)
+        self.assertEqual(now["proof"], {**proof, "of": JDK["commit"]})
+        self.assertEqual(now["proven"]["commit"], "c" * 40)
+        paths = {JDK["path"]}
+        self.assertEqual(mp.index_moves(index(CLAUDE, was), index(CLAUDE, now), paths), [])
+        bare = {k: v for k, v in now.items() if k != "proof"}
+        self.assertIn("what a moved pin does", " ".join(mp.index_moves(index(CLAUDE, was), index(CLAUDE, bare), paths)))
+        # ...and a later move still names the commit that was walked.
+        self.assertEqual(mp.prove.carry(dict(now, commit="e" * 40), now)["proof"]["of"], JDK["commit"])
 
     def test_an_agents_adapter_is_never_a_moved_pin(self):
         was = dict(CLAUDE, adapter_rev=2)

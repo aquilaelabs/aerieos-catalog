@@ -1,0 +1,278 @@
+# A pack submitted with the issue form Submit a pack: the issue read, the
+# submitter's repository fetched at its default branch, the entry written
+# from its manifest, the catalog's check run on it, an answer on the issue,
+# and, where the check passes, a pull request that holds that entry alone
+# for the maintainers.
+#
+# Everything in an issue is somebody's text, and none of it is ever part of
+# a script: each value reaches a step through its environment, and main's
+# own tools/submission.py holds it to a pattern before it is used for
+# anything (an https address of a repository on a public forge, a plain
+# folder, one line for a maker, one of GitHub's own attachment addresses),
+# with a bound on every size.
+#
+# Nothing of the submitter's is run. The repository is fetched into git's
+# objects and never checked out; its manifest is read by AerieOS's own
+# entry writer and validator, as an install's Look reads it; the attached
+# package is read in memory and compared with the repository's files. No
+# step, no verify and no verb of the pack runs here, and nothing is
+# installed: that is the check workflow's job `installs`, in its sandbox,
+# and a maintainer's walk.
+#
+# The trigger is an issue, so the workflow that runs is main's copy and the
+# tools are main's copies: a submission brings no workflow and no code of
+# its own, and no run is ever started on a pull request's.
+#
+# Three jobs, each given only what it needs. `look` touches the
+# submitter's repository: it holds no secret and a token that reads (the
+# catalog, and the list of open issues for the one open submission an
+# account may have). `propose` runs only where the check passed: it takes
+# the entry as a git bundle, as data, has main's own tool hold it to one
+# third party's entry added at the end of the index and nothing else, and
+# pushes the branch submit/N and opens the pull request, with git and gh.
+# `answer` writes one comment on the issue and can do nothing else.
+#
+# A run is started when the form opens an issue (the form puts the label
+# submission on it), when a maintainer puts that label on an issue, and
+# when the issue is reopened, which is how a submitter asks for it to be
+# read again after a change to their repository.
+name: submit
+on:
+  issues:
+    types: [opened, reopened, labeled]
+permissions:
+  contents: read
+concurrency:
+  group: submit-${{ github.event.issue.number }}
+  cancel-in-progress: true
+jobs:
+  look:
+    if: contains(github.event.issue.labels.*.name, 'submission') && (github.event.action != 'labeled' || github.event.label.name == 'submission')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      ok: ${{ steps.check.outputs.ok }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, pinned by commit
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      # One open submission an account: the numbers of the account's open
+      # issues that carry the label, for the tool to hold this one to. The
+      # one step of this job that is handed the token.
+      - name: The account's open submissions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          set -euo pipefail
+          : > "${RUNNER_TEMP}/open.txt"
+          if printf '%s' "${ISSUE_AUTHOR}" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9-]{0,38}$'; then
+            gh issue list --repo "${GITHUB_REPOSITORY}" --state open --label submission --author "${ISSUE_AUTHOR}" --limit 50 \
+              --json number --jq '.[].number' > "${RUNNER_TEMP}/open.txt"
+          fi
+      - name: AerieOS at every release the catalog serves
+        id: aerieos
+        run: |
+          set -euo pipefail
+          code=0
+          tools/aerieos-checkouts.sh > "${RUNNER_TEMP}/releases" || code=$?
+          if [ "${code}" = 3 ]; then
+            echo "no AerieOS release is listed yet (aerieos-releases): there is no entry writer to write an entry with."
+            echo "dir=" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          [ "${code}" = 0 ] || exit "${code}"
+          mapfile -t releases < "${RUNNER_TEMP}/releases"
+          # The list is oldest first: the last pair is the newest release,
+          # whose entry writer writes the entry.
+          newest="${releases[-1]}"
+          echo "dir=${newest#*=}" >> "${GITHUB_OUTPUT}"
+      # The issue as data: read, held to its shape, the repository fetched
+      # and the entry written, by main's tool. 3 is a refusal, said in
+      # answer.md for the submitter; anything else is the job's own failure.
+      - name: The issue read, the repository fetched at its default branch, and the entry written
+        id: look
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          AERIEOS: ${{ steps.aerieos.outputs.dir }}
+        run: |
+          set -euo pipefail
+          work="${RUNNER_TEMP}/submission"
+          mkdir -p "${work}"
+          OPEN_SUBMISSIONS="$(cat "${RUNNER_TEMP}/open.txt")"
+          export OPEN_SUBMISSIONS
+          code=0
+          python3 -I tools/submission.py look --work "${work}" --aerieos "${AERIEOS:-/nonexistent}" || code=$?
+          case "${code}" in
+            0) echo "written=1" >> "${GITHUB_OUTPUT}" ;;
+            3) echo "written=" >> "${GITHUB_OUTPUT}" ;;
+            *) exit "${code}" ;;
+          esac
+      # The entry alone on a branch, then the catalog's own check on it by
+      # every release listed, with whose it is: as a change from outside,
+      # which adds its entry and touches nothing that was here.
+      - name: The entry on a branch of its own, held to the catalog's check and to whose it is
+        id: check
+        if: steps.look.outputs.written == '1'
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          set -euo pipefail
+          work="${RUNNER_TEMP}/submission"
+          if ! printf '%s' "${ISSUE_NUMBER}" | grep -Eq '^[1-9][0-9]{0,8}$'; then
+            echo "not an issue's number"
+            exit 1
+          fi
+          branch="submit/${ISSUE_NUMBER}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -b "${branch}"
+          git add -- index.json
+          git commit -q -m "The entry of the pack submitted in issue ${ISSUE_NUMBER}"
+          mapfile -t releases < "${RUNNER_TEMP}/releases"
+          code=0
+          python3 -I tools/catalog-check.py "${releases[@]}" --changed-from origin/main --outside "${ISSUE_AUTHOR}" 2>&1 | tee "${work}/check.txt" || code=$?
+          if python3 -I tools/submission.py checked --work "${work}" --log "${work}/check.txt" --code "${code}"; then
+            git bundle create "${work}/submit.bundle" "origin/main..${branch}"
+            echo "ok=1" >> "${GITHUB_OUTPUT}"
+          else
+            echo "ok=" >> "${GITHUB_OUTPUT}"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2, pinned by commit
+        if: always()
+        with:
+          name: submission
+          path: |
+            ${{ runner.temp }}/submission/answer.md
+            ${{ runner.temp }}/submission/review.md
+            ${{ runner.temp }}/submission/submit.bundle
+          if-no-files-found: ignore
+          retention-days: 3
+  # The pull request, where the check passed and nowhere else. The bundle
+  # is data: its one commit is fetched on top of main, main's own tool says
+  # it is one submission's entry and nothing more, and only then is the
+  # branch pushed. The token here writes a branch and a pull request; it is
+  # in the checkout the push is made from and nowhere else.
+  propose:
+    needs: look
+    if: needs.look.outputs.ok == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      url: ${{ steps.open.outputs.url }}
+    steps:
+      # main twice: once as the tool that judges, once as the tree the
+      # bundle's commit is read on top of and pushed from.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, pinned by commit
+        with:
+          ref: main
+          path: held
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, pinned by commit
+        with:
+          ref: main
+          fetch-depth: 0
+          path: branch
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093   # v4.3.0, pinned by commit
+        with:
+          name: submission
+          path: ${{ runner.temp }}/submission
+      - name: The entry alone, held by main's own tool, pushed and opened
+        id: open
+        working-directory: branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          FROM: ${{ runner.temp }}/submission
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "${ISSUE_NUMBER}" | grep -Eq '^[1-9][0-9]{0,8}$'; then
+            echo "not an issue's number"
+            exit 1
+          fi
+          branch="submit/${ISSUE_NUMBER}"
+          git bundle verify "${FROM}/submit.bundle"
+          git fetch -q "${FROM}/submit.bundle" "refs/heads/${branch}:refs/heads/${branch}"
+          if ! git merge-base --is-ancestor origin/main "${branch}"; then
+            echo "main moved while the submission was read: nothing is pushed, and the issue says how to run it again"
+            exit 1
+          fi
+          git checkout -q --detach "${branch}"
+          # One third party's entry added at the end of the index, at tier
+          # vetted with no proof, and no other file: or nothing is pushed.
+          CATALOG_ROOT="${PWD}" python3 -I ../held/tools/submission.py held --from origin/main
+          # The branch is this issue's own: a run for the same issue again
+          # replaces what the earlier one pushed, and its pull request with it.
+          git push --force origin "refs/heads/${branch}:refs/heads/${branch}"
+          body="${RUNNER_TEMP}/body.md"
+          head -c 60000 "${FROM}/review.md" > "${body}"
+          open="$(gh pr list --state open --head "${branch}" --json number --jq '.[0].number // empty')"
+          if printf '%s' "${open}" | grep -Eq '^[0-9]+$'; then
+            gh pr edit "${open}" --body-file "${body}"
+            url="$(gh pr view "${open}" --json url --jq .url)"
+          elif ! url="$(gh pr create --base main --head "${branch}" --title "A submitted pack, from issue ${ISSUE_NUMBER}" --body-file "${body}")"; then
+            # A branch with no pull request is nobody's to review.
+            git push -q origin ":refs/heads/${branch}"
+            echo "the pull request could not be opened: its branch is removed"
+            exit 1
+          fi
+          url="$(printf '%s' "${url}" | tail -n 1)"
+          if printf '%s' "${url}" | grep -Eq '^https://github\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/pull/[0-9]+$'; then
+            echo "url=${url}" >> "${GITHUB_OUTPUT}"
+          fi
+  # One comment on the issue, whatever the look found: what to change, or
+  # that the check passed and where the pull request is. The words are
+  # main's tool's, taken as a file and held to a size. This job checks
+  # nothing out and its token writes to issues alone.
+  answer:
+    needs: [look, propose]
+    if: always() && needs.look.result != 'skipped' && needs.look.result != 'cancelled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093   # v4.3.0, pinned by commit
+        continue-on-error: true
+        with:
+          name: submission
+          path: ${{ runner.temp }}/submission
+      - name: The answer, as one comment on the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          OK: ${{ needs.look.outputs.ok }}
+          PROPOSED: ${{ needs.propose.result }}
+          URL: ${{ needs.propose.outputs.url }}
+          FROM: ${{ runner.temp }}/submission
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "${ISSUE_NUMBER}" | grep -Eq '^[1-9][0-9]{0,8}$'; then
+            echo "not an issue's number"
+            exit 1
+          fi
+          body="${RUNNER_TEMP}/comment.md"
+          if [ -s "${FROM}/answer.md" ]; then
+            head -c 30000 "${FROM}/answer.md" > "${body}"
+          else
+            echo "This job could not read the submission through to an answer, which is the job's fault and not the pack's. Nothing of it was added to the catalog. A maintainer will look at the run; you need do nothing yet." > "${body}"
+          fi
+          if [ "${OK}" = 1 ]; then
+            if [ "${PROPOSED}" = success ] && printf '%s' "${URL}" | grep -Eq '^https://github\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/pull/[0-9]+$'; then
+              printf '\nThe pull request is %s.\n' "${URL}" >> "${body}"
+            else
+              printf '\nThe pull request could not be opened this time: the catalog moved while your pack was read, or the job met an error of its own. Close this issue and reopen it to run it again.\n' >> "${body}"
+            fi
+          fi
+          gh issue comment "${ISSUE_NUMBER}" --repo "${GITHUB_REPOSITORY}" --body-file "${body}"

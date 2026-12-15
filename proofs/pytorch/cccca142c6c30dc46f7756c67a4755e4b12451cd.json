@@ -1,0 +1,40 @@
+{
+ "walk": "pack-walk",
+ "rev": 1,
+ "agent": "pytorch",
+ "at": "2026-12-15T00:11:00.027Z",
+ "aerieos": "0.9.0-dev.7414+8fd59c7",
+ "ok": true,
+ "steps": [
+  {
+   "name": "listed",
+   "ok": true
+  },
+  {
+   "name": "updated",
+   "ok": true
+  },
+  {
+   "name": "installed",
+   "ok": true
+  },
+  {
+   "name": "checked",
+   "ok": true
+  },
+  {
+   "name": "use",
+   "ok": true
+  }
+ ],
+ "pack": {
+  "kind": "toolchain",
+  "program": "installed",
+  "installed": true,
+  "url": "",
+  "commit": "0bfe1e1319fcf977189b2cae1e39de6525f9412714a580b5c6d209d03e7dceab",
+  "path": "",
+  "bundled": "",
+  "tree": "3ddc350a4f66308e6b834b78f176016a4eac1cf34042b723a171ba1b01b4e54d"
+ }
+}

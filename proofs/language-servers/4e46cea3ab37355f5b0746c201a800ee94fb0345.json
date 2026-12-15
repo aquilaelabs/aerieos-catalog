@@ -1,0 +1,40 @@
+{
+ "walk": "pack-walk",
+ "rev": 1,
+ "agent": "language-servers",
+ "at": "2026-12-15T01:35:10.226Z",
+ "aerieos": "0.9.0-dev.7431+cd4ef9f",
+ "ok": true,
+ "steps": [
+  {
+   "name": "listed",
+   "ok": true
+  },
+  {
+   "name": "removed",
+   "ok": true
+  },
+  {
+   "name": "installed",
+   "ok": true
+  },
+  {
+   "name": "checked",
+   "ok": true
+  },
+  {
+   "name": "use",
+   "ok": true
+  }
+ ],
+ "pack": {
+  "kind": "toolchain",
+  "program": "installed",
+  "installed": true,
+  "url": "",
+  "commit": "bf5f473f6167c0d14175492c3263d783b4489a6956e1c06c18e15228e3a3fa42",
+  "path": "",
+  "bundled": "",
+  "tree": "66570da1c58d28fea32dd04f33e8db0d2b1a611ca4741bbf26493e6ed02000fc"
+ }
+}

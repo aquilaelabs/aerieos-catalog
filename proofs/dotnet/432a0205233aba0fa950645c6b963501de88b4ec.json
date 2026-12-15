@@ -1,0 +1,40 @@
+{
+ "walk": "pack-walk",
+ "rev": 1,
+ "agent": "dotnet",
+ "at": "2026-12-14T23:46:33.103Z",
+ "aerieos": "0.9.0-dev.7414+8fd59c7",
+ "ok": true,
+ "steps": [
+  {
+   "name": "listed",
+   "ok": true
+  },
+  {
+   "name": "updated",
+   "ok": true
+  },
+  {
+   "name": "installed",
+   "ok": true
+  },
+  {
+   "name": "checked",
+   "ok": true
+  },
+  {
+   "name": "use",
+   "ok": true
+  }
+ ],
+ "pack": {
+  "kind": "toolchain",
+  "program": "10.0.405",
+  "installed": true,
+  "url": "",
+  "commit": "503f51433c556f1e9c7dacfd2f30d0c77fa4a4d0d9fb0d80859255a15f7fd56f",
+  "path": "",
+  "bundled": "",
+  "tree": "71216845ca038f2719d4ebd4b405be8c5dac9fa233001ae4ad997261adc95f86"
+ }
+}

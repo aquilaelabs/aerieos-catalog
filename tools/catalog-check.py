@@ -683,6 +683,15 @@ def check_entry(p, aerieos, before=None, seen=None):
         return bad or [f"{name}: {why}"]
     if seen is not None:
         seen.update(doc=doc, checked=p.get("kind") != "app" and p.get("tier") != "official")
+    # A new entry of somebody else's carries what makes it walkable and
+    # what a person accepts by installing it, as the newest AerieOS says
+    # them (packformat.submission_gaps; a release from before it asks
+    # nothing): a use of the tool, a check of the app, its terms. What
+    # the catalog already holds, and its own, are not held to it yet.
+    gaps = getattr(pf, "submission_gaps", None)
+    if gaps and before is None and p.get("tier") not in ("official", "aerie"):
+        kind = "app" if p.get("kind") == "app" else pf.kind_of(p)
+        bad += [f"{name}: {s}" for s in gaps(doc, kind, str(p.get("tier") or ""))]
     # No entry is open: what it fetches is held to something it carries.
     word, sentence = held
     if word not in ("pinned", "installer"):
@@ -985,6 +994,12 @@ def main(argv):
         if a.signed:
             print("FAIL  a signed index is held to the releases it serves, and none is listed")
             problems += 1
+    # The proofs the index carries, each held to the walk's result kept for
+    # its pin (tools/prove.py): whichever releases are named.
+    prove = _load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "prove.py"), "prove")
+    for ln in prove.held(d, index_at(a.whose_from or a.changed_from) if a.whose_from or a.changed_from else None):
+        print(f"FAIL  {ln}")
+        problems += 1
     packs = [p for p in d["packs"] if not p.get("withdrawn")]
     if a.changed_from:
         packs = changed(packs, a.changed_from)

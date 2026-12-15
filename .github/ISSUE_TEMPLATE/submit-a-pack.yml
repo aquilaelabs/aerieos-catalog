@@ -1,0 +1,54 @@
+# The form a pack is submitted with. The submit workflow reads what it
+# writes into the issue, by these labels (tools/submission.py FIELDS, held
+# to this file by tools/test_submission.py): a label changed here is
+# changed there in the same commit.
+name: Submit a pack
+description: Propose a tool pack, a coding agent or a Docker app for the catalog. The pack stays in your own repository.
+title: "Submit: "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The pack stays in your own public repository. A job reads this issue, fetches the repository at its default branch, writes the catalog's entry from your manifest there, runs the catalog's check, and answers here within a few minutes: with what to change, or with the pull request it opened for the maintainers. It runs nothing of your pack. One open submission at a time for an account. The whole of it is in docs/submitting.md.
+  - type: input
+    id: repository
+    attributes:
+      label: The pack's repository
+      description: Its public address and nothing after it, on github.com, gitlab.com or codeberg.org. No branch and no folder.
+      placeholder: https://github.com/you/hexkit-pack
+    validations:
+      required: true
+  - type: input
+    id: folder
+    attributes:
+      label: The folder it is in
+      description: The folder that holds the manifest (bbtool.json, or bbapp.json for a Docker app), as it reads from the repository's root. Leave it empty for a pack at the root.
+      placeholder: packs/hexkit
+    validations:
+      required: false
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What it is
+      options:
+        - A tool pack
+        - A coding agent
+        - A Docker app
+    validations:
+      required: true
+  - type: input
+    id: maker
+    attributes:
+      label: Who makes the tool
+      description: The organization or the person the tool itself is by, as your manifest's maker says it. Not who wrote the pack.
+      placeholder: Hexkit Project
+    validations:
+      required: true
+  - type: textarea
+    id: package
+    attributes:
+      label: The file from the builder
+      description: Optional. Drag in the one small .json file the Library's pack builder gave you. It is a pointer (your repository, the folder, the commit, and the builder's copy of the manifest), never the pack's files. With it, the commit it names is the one read, and any difference between its copy of the manifest and your repository's is said here. What is pinned is always the repository.
+    validations:
+      required: false

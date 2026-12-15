@@ -1,0 +1,40 @@
+{
+ "walk": "pack-walk",
+ "rev": 1,
+ "agent": "ftp",
+ "at": "2026-12-15T00:32:46.034Z",
+ "aerieos": "0.9.0-dev.7414+8fd59c7",
+ "ok": true,
+ "steps": [
+  {
+   "name": "listed",
+   "ok": true
+  },
+  {
+   "name": "updated",
+   "ok": true
+  },
+  {
+   "name": "installed",
+   "ok": true
+  },
+  {
+   "name": "checked",
+   "ok": true
+  },
+  {
+   "name": "use",
+   "ok": true
+  }
+ ],
+ "pack": {
+  "kind": "toolchain",
+  "program": "installed",
+  "installed": true,
+  "url": "",
+  "commit": "0bfe1e1319fcf977189b2cae1e39de6525f9412714a580b5c6d209d03e7dceab",
+  "path": "",
+  "bundled": "",
+  "tree": "8f28d914bcc1aa24f6052cbff4f85cb97c14de03f4e222435048ab1f22a955dc"
+ }
+}

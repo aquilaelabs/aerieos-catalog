@@ -1,0 +1,6 @@
+{
+ "//": "Options a coding agent's program takes and its own --help does not list, each vouched for by a maintainer with where its maker documents it. tools/offline-install.py looks for every other option a manifest names in the pinned program's help before a pin moves.",
+ "claude": {
+  "--append-system-prompt-file": "Claude Code's CLI reference documents it; claude --help lists only --append-system-prompt"
+ }
+}

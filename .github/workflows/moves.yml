@@ -27,9 +27,15 @@
 # this job first saw that newer pin, a day for a coding agent and a few for
 # the rest), its image scans no worse than the one pinned now
 # (tools/image-scan.py, Trivy named by its digest) and, where its maker
-# attests to its builds (makers.json), carries that attestation. A pack
-# that fails one is left out, named with why on the branch `seen`, and
-# comes as the pins workflow's pull request.
+# attests to its builds (makers.json), carries that attestation. A coding
+# agent's or a toolchain's moved download is scanned the same way: the pin
+# main serves and the moved pin are each installed into a scratch store by
+# the release's own installer, and the same Trivy reads both
+# (tools/download-scan.py). A move that scans worse, could not be scanned,
+# or is larger than the job takes on (its bounds are that tool's, said in
+# the sentence) is held, never passed over. A pack that fails one is left
+# out, named with why on the branch `seen`, and comes as the pins
+# workflow's pull request.
 #
 # A third party's pack is followed in its own repository where a maintainer
 # marked its entry (follows.json): a newer commit there that moved a pin
@@ -105,7 +111,6 @@ jobs:
             git show "origin/seen:${f}" > "${RUNNER_TEMP}/seen/${f}" 2>/dev/null || rm -f "${RUNNER_TEMP}/seen/${f}"
           done
       - name: Move the pins, and keep what has waited, scans no worse and is its maker's
-        id: commits
         if: steps.aerieos.outputs.dir != ''
         env:
           AERIEOS: ${{ steps.aerieos.outputs.dir }}
@@ -113,7 +118,6 @@ jobs:
           SEEN: ${{ runner.temp }}/seen
         run: |
           set -euo pipefail
-          branch="moves/$(date -u +%Y-%m-%d)"
           # A row moves whole or stays, and one that could not be asked is
           # left where it is: its exit is not the job's.
           python3 "${AERIEOS}/tools/pins.py" --catalog . move | tee "${RUNNER_TEMP}/move.txt" || true
@@ -165,8 +169,40 @@ jobs:
               python3 tools/pin-wait.py hold "${SEEN}" "${folder}" "its image ${new} carries no build attestation of ${owner}'s"
             fi
           done < <(python3 tools/image-scan.py attested)
+      # A coding agent's or a toolchain's moved download: the pin main serves
+      # and the moved pin, each installed by the release's own installer
+      # (every download held to what the manifest declares, the steps behind
+      # the network cut and with no way to root) and read by the same
+      # scanner. Worse, not scanned, or over the tool's bounds of size and
+      # time: a person's, with the sentence. The step is handed no token.
+      - name: A moved download, installed and scanned beside the one main serves
+        if: steps.aerieos.outputs.dir != ''
+        timeout-minutes: 200
+        env:
+          AERIEOS: ${{ steps.aerieos.outputs.dir }}
+          SEEN: ${{ runner.temp }}/seen
+        run: |
+          set -euo pipefail
+          while read -r folder; do
+            [ -n "${folder}" ] || continue
+            if said="$(python3 tools/download-scan.py scan "${folder}" --aerieos "${AERIEOS}" --work "${RUNNER_TEMP}/download-scan" < /dev/null)"; then
+              echo "${folder}: ${said}"
+            else
+              said="$(printf '%s' "${said}" | tail -n 1)"
+              python3 tools/pin-wait.py hold "${SEEN}" "${folder}" "${said:-its download could not be scanned}"
+            fi
+          done < <(python3 tools/download-scan.py moved)
+      - name: What passed, as two commits in a bundle
+        id: commits
+        if: steps.aerieos.outputs.dir != ''
+        env:
+          AERIEOS: ${{ steps.aerieos.outputs.dir }}
+          SEEN: ${{ runner.temp }}/seen
+        run: |
+          set -euo pipefail
+          branch="moves/$(date -u +%Y-%m-%d)"
           echo "seen=1" >> "${GITHUB_OUTPUT}"
-          # ...and the history of a pack held just now goes back with it.
+          # The history of a pack held above goes back with it.
           python3 tools/moved-pins.py histories
           mapfile -t folders < <(git status --porcelain --untracked-files=all -- packs | cut -c4- | cut -d/ -f1-3 | sort -u)
           git config user.name "github-actions[bot]"
@@ -176,7 +212,7 @@ jobs:
           if [ "${#folders[@]}" != 0 ]; then
             git add -- packs
             git commit -q -m "Pins moved by the scheduled job, to be signed by it: ${folders[*]}"
-            python3 "${AERIEOS}/tools/packs-export.py" --catalog . --entry "${folders[@]}"
+            python3 "${AERIEOS}/tools/packs-export.py" --catalog . --entry "${folders[@]}" --moved
           fi
           # A third party's pack a maintainer marked, where its own
           # repository moved a pin and nothing else and that has waited: the

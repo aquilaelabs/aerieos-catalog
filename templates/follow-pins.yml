@@ -16,7 +16,10 @@
 #
 # PACK is the folder of this repository your bbtool.json is in ("." for its
 # root). AERIEOS is the release of AerieOS whose pin tool is run, by its
-# tag: name the newest release you have tried your pack on.
+# tag: name the newest release you have tried your pack on. A release that
+# is no longer published has no tag to check out, and the run fails there:
+# move this to a newer one then (the catalog's aerieos-releases lists the
+# ones it serves).
 name: pins
 on:
   schedule:
@@ -31,7 +34,7 @@ jobs:
       contents: write
     env:
       PACK: "."
-      AERIEOS: v0.9.0-dev.6665
+      AERIEOS: v0.9.0-dev.7385
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, pinned by commit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, pinned by commit

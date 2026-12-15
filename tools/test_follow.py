@@ -91,6 +91,35 @@ class Followed(unittest.TestCase):
         more["packs"][1]["tier"] = "verified"
         self.assertIn("more than its commit and its sha256", " ".join(fo.held(self.index(), more, {"tool"})))
 
+    def test_a_coding_agent_s_moved_pin_loses_its_proof_and_keeps_its_proven_pin(self):
+        self.write("pack/bbtool.json", manifest("1.1.0", H2))
+        self.commit("1.1.0")
+        proof = {"walk": "agent-walk/2", "aerieos": "0.9.0-dev.7410", "at": "2026-12-14", "result": "0" * 64}
+        was = self.index()
+        was["packs"][1].update(agent=True, proof=proof, proven={"format": 7, "commit": self.one, "sha256": "1" * 64, "proof": proof})
+        index = copy.deepcopy(was)
+        self.assertEqual(fo.look(index, {"tool"}, write=True)[0][:2], ("tool", "move"))
+        self.assertNotIn("proof", index["packs"][1])
+        self.assertEqual(index["packs"][1]["proven"]["commit"], self.one)
+        self.assertEqual(fo.held(was, index, {"tool"}), [])
+        # A proof on the moved pin is more than a move.
+        kept = copy.deepcopy(index)
+        kept["packs"][1]["proof"] = proof
+        self.assertIn("more than its commit and its sha256", " ".join(fo.held(was, kept, {"tool"})))
+
+    def test_a_moved_pin_of_anything_but_an_agent_takes_its_proof_with_it(self):
+        self.write("pack/bbtool.json", manifest("1.1.0", H2))
+        self.commit("1.1.0")
+        proof = {"walk": "pack-walk/1", "aerieos": "0.9.0-dev.7410", "at": "2026-12-14", "result": "0" * 64}
+        was = self.index()
+        was["packs"][1].pop("agent", None)
+        was["packs"][1].update(proof=proof, proven={"format": 7, "commit": self.one, "sha256": "1" * 64, "proof": proof})
+        index = copy.deepcopy(was)
+        self.assertEqual(fo.look(index, {"tool"}, write=True)[0][:2], ("tool", "move"))
+        self.assertEqual(index["packs"][1]["proof"], {**proof, "of": self.one})
+        self.assertEqual(index["packs"][1]["proven"]["commit"], index["packs"][1]["commit"])
+        self.assertEqual(fo.held(was, index, {"tool"}), [])
+
     def test_a_marked_entrys_moved_pin_waits_its_days_before_it_is_moved(self):
         self.write("pack/bbtool.json", manifest("1.1.0", H2))
         two = self.commit("1.1.0")

@@ -88,6 +88,44 @@ class Confined(unittest.TestCase):
         self.assertEqual(subprocess.run([*oi.CONFINED, "sh", "-c", 'test "$1" = "a b" && exit 7', "sh", "a b"], check=False).returncode, 7)
 
 
+class Options(unittest.TestCase):
+    """A coding agent's options, looked for in its program's own help."""
+
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.d, True)
+        os.makedirs(os.path.join(self.d, "bin"))
+        tool = os.path.join(self.d, "bin", "kite")
+        with open(tool, "w", encoding="utf-8") as f:
+            f.write('#!/bin/sh\ncase "$1" in resume) echo "kite resume [--last] -C, --cd <DIR>";; '
+                    '*) echo "Usage: kite [resume] --model <M>, -m  --add-dir <DIR>  --no-alt-screen";; esac\n')
+        os.chmod(tool, 0o755)
+
+    def pack(self, **launch):
+        return {"name": "kite", "layout": {"tool": "bin/kite"},
+                "agent": {"launch": {"base": ["--no-alt-screen"], "model_args": ["-m", "{model}"], "more_dirs": ["--add-dir", "{dir}"],
+                                     "resume": {"args": ["resume", "{id}", "-C", "{tree}"], "store": {"find": "sessions", "name": "--x-{id}"}},
+                                     "respawn": ["resume", "--last"], "trust": {"line": "--not-an-option"}, **launch}}}
+
+    def test_every_option_and_verb_the_manifest_names_is_in_the_programs_help(self):
+        self.assertEqual(oi.options_named(self.pack()["agent"]), ({"--no-alt-screen", "-m", "--add-dir"}, {"resume": {"-C", "--last"}}))
+        self.assertEqual(oi.options_gone(self.pack(), self.d), "")
+        self.assertEqual(oi.options_gone({"name": "x", "layout": {"tool": "bin/kite"}}, self.d), "")     # no agent, nothing to look for
+
+    def test_one_the_program_dropped_stops_the_pin(self):
+        self.assertIn("names --standalone, which kite's own help", oi.options_gone(self.pack(own_server="--standalone"), self.d))
+        self.assertIn("names resume --fork, which", oi.options_gone(self.pack(respawn=["resume", "--fork"]), self.d))
+        self.assertIn("names attach, which", oi.options_gone(self.pack(respawn=["attach", "--last"]), self.d))
+
+    def test_one_a_maintainer_vouched_for_is_not_looked_for(self):
+        with open(os.path.join(os.path.dirname(HERE) if os.path.basename(HERE) == "tools" else HERE, "options-unlisted.json"), encoding="utf-8") as f:
+            vouched = json.load(f)
+        self.assertTrue(all(isinstance(w, str) and w.startswith("-") and len(why) > 20 for k, v in vouched.items() if k != "//" for w, why in v.items()))
+        m = self.pack(base=["--append-system-prompt-file"])
+        self.assertIn("--append-system-prompt-file", oi.options_gone(m, self.d))
+        self.assertEqual(oi.options_gone(dict(m, name="claude"), self.d), "")
+
+
 class Needs(unittest.TestCase):
     def test_what_the_proof_needs_is_here_where_it_must_be(self):
         if MUST:
@@ -184,6 +222,20 @@ class Driven(Pack):
         self.assertLess(self.said.index("verified: sha256 matches"), self.said.index("its steps run with no network"))
         # The pack's own files are left as they were: the install was a scratch store's.
         self.assertFalse(os.path.exists(os.path.join(self.src, "bin")))
+
+    def test_what_an_install_left_is_kept_for_a_scan_when_asked_and_only_when_it_ran(self):
+        self.stand_in()
+        self.pack(fetch=self.declared(), steps=self.steps())
+        kept = os.path.join(self.root, "kept")
+        self.assertEqual(self.quiet(oi.run, CHECKOUT, self.src, "required", kept), [])
+        found = [os.path.join(b, f) for b, _d, fs in os.walk(os.path.join(kept, "store")) for f in fs]
+        self.assertTrue([f for f in found if f.endswith("/bin/hexkit")], found)
+        self.assertTrue(os.path.isdir(os.path.join(kept, "home")))
+        # One that was not run leaves nothing there: nothing to scan, and said so by who asked.
+        self.pack(platforms=["darwin/arm64" if here().startswith("linux") else "linux/amd64"], fetch=self.declared(), steps=self.steps())
+        none = os.path.join(self.root, "none")
+        self.assertEqual(self.quiet(oi.run, CHECKOUT, self.src, "required", none), [])
+        self.assertFalse(os.path.exists(none))
 
     def test_a_step_that_fails_is_said_in_the_installers_words(self):
         self.stand_in()
@@ -321,6 +373,15 @@ class Entry(Pack):
         self.stand_in()
         entry = self.catalog(fetch=self.declared(), steps=self.steps(["sh", "-c", "test ! -e {dir}/README.md"]), verify=["test", "-s", "{dir}/bin/hexkit"])
         self.assertEqual(self.quiet(oi.run_entry, CHECKOUT, entry), [])
+
+    def test_only_aeries_own_official_entry_kept_here_is_read_as_official(self):
+        entry = self.catalog(fetch=self.declared(), steps=self.steps())
+        asked = []
+        with mock.patch.object(oi, "prove", lambda *a, **kw: asked.append(kw) or []):
+            for more in ({"tier": "official"}, {"tier": "vetted"}, {"tier": "aerie"}, {"tier": "official", "url": "https://example.org/somebody/pack"}):
+                self.assertEqual(self.quiet(oi.run_entry, CHECKOUT, {**entry, **more}, "required", "/kept"), [])
+        self.assertEqual([kw["official"] for kw in asked], [True, False, False, False])
+        self.assertEqual({kw["store"] for kw in asked}, {"/kept"})
 
     def test_an_archive_that_is_not_the_one_the_entry_pins_is_refused(self):
         self.stand_in()

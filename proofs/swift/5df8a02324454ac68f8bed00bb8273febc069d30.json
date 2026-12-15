@@ -1,0 +1,36 @@
+{
+ "walk": "pack-walk",
+ "rev": 1,
+ "agent": "swift",
+ "at": "2026-12-15T00:39:22.840Z",
+ "aerieos": "0.9.0-dev.7414+8fd59c7",
+ "ok": true,
+ "steps": [
+  {
+   "name": "listed",
+   "ok": true
+  },
+  {
+   "name": "installed",
+   "ok": true
+  },
+  {
+   "name": "checked",
+   "ok": true
+  },
+  {
+   "name": "use",
+   "ok": true
+  }
+ ],
+ "pack": {
+  "kind": "toolchain",
+  "program": "6.4.3",
+  "installed": true,
+  "url": "",
+  "commit": "",
+  "path": "",
+  "bundled": "",
+  "tree": "f11fa4faecb4f22bf4367d1789c8f524a5a34e64a3b3942e4acfd493a5293d9e"
+ }
+}
