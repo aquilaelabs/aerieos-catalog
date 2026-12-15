@@ -1478,9 +1478,9 @@
    ],
    "proof": {
     "walk": "agent-walk/2",
-    "aerieos": "0.9.0-dev.7414+8fd59c7",
-    "at": "2026-12-14",
-    "result": "3465c96cd02b4ce13dbc58ca0299544894626f3bf26cf405fdd2271e2d2318fc"
+    "aerieos": "0.9.0-dev.7462+d0e9c39",
+    "at": "2026-12-15",
+    "result": "2e4ab98c8123fa5c3c25f75747c29dd152d707cd9a3a954b338827f8c171ae7f"
    },
    "proven": {
     "format": 7,
@@ -1495,9 +1495,9 @@
     "held": "pinned",
     "proof": {
      "walk": "agent-walk/2",
-     "aerieos": "0.9.0-dev.7414+8fd59c7",
-     "at": "2026-12-14",
-     "result": "3465c96cd02b4ce13dbc58ca0299544894626f3bf26cf405fdd2271e2d2318fc"
+     "aerieos": "0.9.0-dev.7462+d0e9c39",
+     "at": "2026-12-15",
+     "result": "2e4ab98c8123fa5c3c25f75747c29dd152d707cd9a3a954b338827f8c171ae7f"
     }
    }
   },
@@ -1555,9 +1555,9 @@
    ],
    "proof": {
     "walk": "agent-walk/2",
-    "aerieos": "0.9.0-dev.7431+cd4ef9f",
+    "aerieos": "0.9.0-dev.7462+d0e9c39",
     "at": "2026-12-15",
-    "result": "b2c67d449d390b74c7ff6f095f000d1742d1be9b28a1f6d66fb225ef7c59588b"
+    "result": "187ea17994933ca37a5f2da346975e7b3d1fd0e4cd7d3d7ec88cb605d437c394"
    },
    "proven": {
     "format": 7,
@@ -1572,9 +1572,9 @@
     "held": "pinned",
     "proof": {
      "walk": "agent-walk/2",
-     "aerieos": "0.9.0-dev.7431+cd4ef9f",
+     "aerieos": "0.9.0-dev.7462+d0e9c39",
      "at": "2026-12-15",
-     "result": "b2c67d449d390b74c7ff6f095f000d1742d1be9b28a1f6d66fb225ef7c59588b"
+     "result": "187ea17994933ca37a5f2da346975e7b3d1fd0e4cd7d3d7ec88cb605d437c394"
     }
    }
   },
@@ -1641,16 +1641,16 @@
     "held": "pinned",
     "proof": {
      "walk": "agent-walk/2",
-     "aerieos": "0.9.0-dev.7424+cc16431",
+     "aerieos": "0.9.0-dev.7462+d0e9c39",
      "at": "2026-12-15",
-     "result": "c24a7e03afadc1d6bfc5f9f611548957b6f331236d2682d1b67be6120f09544c"
+     "result": "9db5a07b4dd7d4c012a2c92d4d9741ac4500aff87a04e75a930164ed17db5bd0"
     }
    },
    "proof": {
     "walk": "agent-walk/2",
-    "aerieos": "0.9.0-dev.7424+cc16431",
+    "aerieos": "0.9.0-dev.7462+d0e9c39",
     "at": "2026-12-15",
-    "result": "c24a7e03afadc1d6bfc5f9f611548957b6f331236d2682d1b67be6120f09544c"
+    "result": "9db5a07b4dd7d4c012a2c92d4d9741ac4500aff87a04e75a930164ed17db5bd0"
    }
   },
   {
