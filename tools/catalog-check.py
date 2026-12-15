@@ -683,6 +683,15 @@ def check_entry(p, aerieos, before=None, seen=None):
         return bad or [f"{name}: {why}"]
     if seen is not None:
         seen.update(doc=doc, checked=p.get("kind") != "app" and p.get("tier") != "official")
+    # A new entry of somebody else's carries what makes it walkable and
+    # what a person accepts by installing it, as the newest AerieOS says
+    # them (packformat.submission_gaps; a release from before it asks
+    # nothing): a use of the tool, a check of the app, its terms. What
+    # the catalog already holds, and its own, are not held to it yet.
+    gaps = getattr(pf, "submission_gaps", None)
+    if gaps and before is None and p.get("tier") not in ("official", "aerie"):
+        kind = "app" if p.get("kind") == "app" else pf.kind_of(p)
+        bad += [f"{name}: {s}" for s in gaps(doc, kind, str(p.get("tier") or ""))]
     # No entry is open: what it fetches is held to something it carries.
     word, sentence = held
     if word not in ("pinned", "installer"):
