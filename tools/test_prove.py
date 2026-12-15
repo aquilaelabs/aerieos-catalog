@@ -129,6 +129,15 @@ class Packs(unittest.TestCase):
         r["agent"] = "kite:tail"
         self.assertEqual(prove.refused(entry(name="kite-tail", path="packs/official/kite-tail"), r, self.files), "")
 
+    def test_a_docker_app_is_held_to_the_commit_it_was_kept_at(self):
+        r = {"walk": "app-walk", "rev": 1, "agent": "kite", "at": "2026-12-15T01:00:00.000Z", "aerieos": "0.9.0-dev.7420", "ok": True,
+             "steps": [{"name": n, "ok": True} for n in ("listed", "kept", "created", "built", "answers", "removed")],
+             "pack": {"kind": "app", "installed": True, "url": prove.SELF[0], "commit": "a" * 40, "path": "packs/apps/kite"}}
+        e = entry(name="kite", path="packs/apps/kite", kind="app")
+        self.assertEqual(prove.refused(e, r, self.files), "")
+        r["pack"]["commit"] = "b" * 40
+        self.assertIn("install the pin on the node and walk that", prove.refused(e, r, self.files))
+
     def test_a_walk_whose_use_failed_proves_nothing(self):
         r = self.walked()
         r["steps"][1]["ok"] = False

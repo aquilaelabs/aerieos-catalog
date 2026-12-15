@@ -43,7 +43,7 @@ HISTORY = "history.json"
 PIN_KEYS = ("format", "framework", "commit", "sha256", "platforms", "label", "held", "online", "proof")
 # The walks a proof may name, and the least revision of each that records
 # the pack it walked.
-WALKS = {"agent-walk": 2, "pack-walk": 1}
+WALKS = {"agent-walk": 2, "pack-walk": 1, "app-walk": 1, "service-walk": 1}
 
 
 def folder_digest(files):

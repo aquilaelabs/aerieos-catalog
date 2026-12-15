@@ -106,7 +106,9 @@ in its Controller settings, and no release ever does.
    the index then is (a test catalog, and each agent's pin).
 4. Put each moved pin on the dev node (`tools/proof/catalog-take.mjs`, the
    Library's own Update) and walk it: `tools/proof/agent-walk.sh` for a
-   coding agent, `tools/proof/pack-walk.sh` for a toolchain or a tool pack.
+   coding agent, `tools/proof/pack-walk.sh` for a toolchain or a tool pack,
+   `tools/proof/app-walk.sh` for a Docker app, `tools/proof/service-walk.sh`
+   for a service.
 5. Stamp each result on the branch being proven, `tools/prove.py NAME
    RESULT.json`, commit `proofs/` and `index.json`, and push.
 6. Point the dev instance back at the vetted catalog with the test key

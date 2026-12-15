@@ -37,6 +37,14 @@ signature covers it. For a coding agent the walk is AerieOS's
 `tools/proof/agent-walk.sh`: a session starts, the agent's hooks are heard
 during a turn, the conversation is resumed beside a running session and
 the resumed agent says the directory it is in, and each session ends.
+For a toolchain or a tool pack it is `tools/proof/pack-walk.sh`: the
+Library's own job installs it, its row says how its download was checked,
+and one real use of it runs in a shell on the node. For a Docker app it is
+`tools/proof/app-walk.sh`: the Library keeps it at its pin, New container
+makes a container from its panel as it stands, its Build brings it up, the
+app answers on its port, and Remove takes it off again. For a service an
+AerieOS release carries it is `tools/proof/service-walk.sh`: its Install
+deploys it, its container runs, and one real use of it passes.
 
 `tools/prove.py NAME RESULT.json` stamps a pin, and stamps only what the
 walk walked: the pack installed on the node at the pin's own commit, or,
