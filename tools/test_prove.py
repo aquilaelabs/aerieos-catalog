@@ -228,5 +228,20 @@ class Held(unittest.TestCase):
         self.assertTrue(any("does not prove it" in e for e in self.held(index, kept={("harrier", "a" * 40): text})))
 
 
+class Pointed(unittest.TestCase):
+    def test_the_catalog_read_is_the_one_named_and_this_one_otherwise(self):
+        # The sign workflow runs main's copy over the branch it signs: the
+        # pins' folders and the kept results are that branch's.
+        import subprocess
+        tools = os.path.dirname(os.path.abspath(__file__))
+        ask = "import prove; print(prove.ROOT); print(prove.PROOFS)"
+        env = {k: v for k, v in os.environ.items() if k != "CATALOG_ROOT"}
+        own = subprocess.run([sys.executable, "-c", ask], cwd=tools, env=env, capture_output=True, text=True, check=True).stdout.split()
+        self.assertEqual(own, [os.path.dirname(tools), os.path.join(os.path.dirname(tools), "proofs")])
+        named = subprocess.run([sys.executable, "-c", ask], cwd=tools, env={**env, "CATALOG_ROOT": "/somewhere/else"},
+                               capture_output=True, text=True, check=True).stdout.split()
+        self.assertEqual(named, ["/somewhere/else", "/somewhere/else/proofs"])
+
+
 if __name__ == "__main__":
     unittest.main()

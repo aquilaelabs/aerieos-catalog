@@ -34,7 +34,10 @@ import subprocess
 import sys
 import tarfile
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# The catalog this reads: the one this file is in, or CATALOG_ROOT's, which
+# is how main's copy of the check is run over the branch it signs. The pins'
+# folders are read from that tree's history, and the results kept are its.
+ROOT = os.environ.get("CATALOG_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = os.path.join(ROOT, "index.json")
 PROOFS = os.path.join(ROOT, "proofs")
 SELF = ("https://github.com/aquilaelabs/aerieos-catalog", "https://github.com/aquilaelabs/builderbot-catalog")
