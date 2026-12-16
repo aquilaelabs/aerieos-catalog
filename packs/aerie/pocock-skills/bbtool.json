@@ -1,0 +1,102 @@
+{
+ "about": "Eleven of Matt Pocock's Skills for Real Engineers (github.com/mattpocock/skills, MIT licensed), as he wrote them, at one commit of his repository: test-driven development, module and domain design, prototyping, a relentless interview of a plan, teaching, and writing for agents. Packaged by Aerie; the skills are his.",
+ "format": 7,
+ "framework": "7.11",
+ "install": {
+  "fetch": [
+   {
+    "sha256": "666e68047658309da3e8e95307b218192f746dd910f67c757274da5d7ec9cc56",
+    "to": "dl/skills.tar.gz",
+    "url": "https://codeload.github.com/mattpocock/skills/tar.gz/4cf254eb8ad1036500595515332f8b3030c25cce"
+   }
+  ],
+  "steps": [
+   [
+    "sh",
+    "{dir}/install.sh"
+   ]
+  ],
+  "verify": [
+   "sh",
+   "{dir}/verify.sh"
+  ]
+ },
+ "kind": "skills",
+ "label": "Matt Pocock's skills",
+ "maker": "Matt Pocock",
+ "name": "pocock-skills",
+ "platforms": [
+  "linux/*"
+ ],
+ "skills": [
+  {
+   "about": "Test-driven development: build a feature or fix a bug test-first, red, green, refactor.",
+   "name": "tdd",
+   "path": "skills/tdd"
+  },
+  {
+   "about": "A shared vocabulary for designing deep modules: interfaces, seams and where to deepen.",
+   "name": "codebase-design",
+   "path": "skills/codebase-design"
+  },
+  {
+   "about": "Build and sharpen a project's domain model: its glossary and its decision records.",
+   "name": "domain-modeling",
+   "path": "skills/domain-modeling"
+  },
+  {
+   "about": "Build a throwaway prototype to answer a design question about logic or a UI.",
+   "name": "prototype",
+   "path": "skills/prototype"
+  },
+  {
+   "about": "Grill the person relentlessly about a plan, decision or idea, to stress-test it.",
+   "name": "grilling",
+   "path": "skills/grilling"
+  },
+  {
+   "about": "A relentless interview to sharpen a plan or design (asks for grilling).",
+   "name": "grill-me",
+   "path": "skills/grill-me"
+  },
+  {
+   "about": "The same interview, writing decision records and the glossary as it goes.",
+   "name": "grill-with-docs",
+   "path": "skills/grill-with-docs"
+  },
+  {
+   "about": "Teach the person a new skill or concept, within the workspace.",
+   "name": "teach",
+   "path": "skills/teach"
+  },
+  {
+   "about": "Turn a decision you cannot fully answer into a questionnaire for someone else.",
+   "name": "to-questionnaire",
+   "path": "skills/to-questionnaire"
+  },
+  {
+   "about": "Say the last message again so that it lands.",
+   "name": "wait-what",
+   "path": "skills/wait-what"
+  },
+  {
+   "about": "Write documents for agents: skills, AGENTS.md and the like.",
+   "name": "writing-for-agents",
+   "path": "skills/writing-for-agents"
+  }
+ ],
+ "terms": [
+  {
+   "label": "MIT, Copyright (c) 2026 Matt Pocock",
+   "url": "https://github.com/mattpocock/skills/blob/4cf254eb8ad1036500595515332f8b3030c25cce/LICENSE"
+  }
+ ],
+ "touches": {
+  "hosts": [
+   "codeload.github.com"
+  ]
+ },
+ "works_with": [
+  "0.9"
+ ]
+}
