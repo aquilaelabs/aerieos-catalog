@@ -1,7 +1,7 @@
 {
  "about": "Twelve of Matt Pocock's Skills for Real Engineers (github.com/mattpocock/skills, MIT licensed), at one commit of his repository: test-driven development, a diagnosis loop for hard bugs, module and domain design, prototyping, a relentless interview of a plan, teaching, and writing for agents. Packaged by Aerie; the skills are his, each as he wrote it.",
- "format": 7,
- "framework": "7.11",
+ "format": 8,
+ "framework": "8.11",
  "install": {
   "fetch": [
    {
