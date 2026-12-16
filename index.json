@@ -9,7 +9,7 @@
  },
  "proofs": true,
  "version": 1,
- "generated": "2026-12-15T13:03:10Z",
+ "generated": "2026-12-16T01:20:27Z",
  "packs": [
   {
    "name": "jdk",
@@ -983,9 +983,9 @@
   {
    "name": "diagrams",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+   "commit": "4dcf61e4e749dea9ff12c075d8f30d95526b9a11",
    "path": "packs/official/diagrams",
-   "sha256": "42bba6b7fe4624b1090913b2ee4119228cfeb8a2baf2e3652e226de1ede6f951",
+   "sha256": "096d73bafef0d334ce7ed7183f40e930a63a108e6cf0126feb68b88e08e160fe",
    "tier": "official",
    "withdrawn": false,
    "about": "What aerie tool diagrams runs: PlantUML and Mermaid, diagrams drawn from text. Needs jdk and playwright beside it.",
@@ -997,7 +997,7 @@
    "maker": "AerieOS",
    "framework": "5.5",
    "held": "pinned",
-   "shipped_rev": 6,
+   "shipped_rev": 7,
    "topics": [
     "documents"
    ],
@@ -1006,23 +1006,26 @@
     "walk": "pack-walk/1",
     "aerieos": "0.9.0-dev.7414+8fd59c7",
     "at": "2026-12-14",
-    "result": "157c03cc1432c00ccb8438ead9a49b8667f055d2d19345d8cc9e6918de898cdd"
+    "result": "157c03cc1432c00ccb8438ead9a49b8667f055d2d19345d8cc9e6918de898cdd",
+    "of": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
    },
    "proven": {
     "format": 5,
     "framework": "5.5",
-    "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
-    "sha256": "42bba6b7fe4624b1090913b2ee4119228cfeb8a2baf2e3652e226de1ede6f951",
+    "commit": "4dcf61e4e749dea9ff12c075d8f30d95526b9a11",
+    "sha256": "096d73bafef0d334ce7ed7183f40e930a63a108e6cf0126feb68b88e08e160fe",
     "platforms": [
      "linux/amd64"
     ],
     "label": "Diagram renderers (PlantUML, Mermaid)",
     "held": "pinned",
+    "shipped_rev": 7,
     "proof": {
      "walk": "pack-walk/1",
      "aerieos": "0.9.0-dev.7414+8fd59c7",
      "at": "2026-12-14",
-     "result": "157c03cc1432c00ccb8438ead9a49b8667f055d2d19345d8cc9e6918de898cdd"
+     "result": "157c03cc1432c00ccb8438ead9a49b8667f055d2d19345d8cc9e6918de898cdd",
+     "of": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
     }
    }
   },
@@ -1312,9 +1315,9 @@
   {
    "name": "swift",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
+   "commit": "4dcf61e4e749dea9ff12c075d8f30d95526b9a11",
    "path": "packs/official/swift",
-   "sha256": "fc2846c7953029af76b7a9f01909c1c81fd8bfd01e7dd89fa7e2747553623aee",
+   "sha256": "36891e571639b17020f375a79083e5ebecc2dc9f571175490bc214b9ce36de24",
    "tier": "official",
    "withdrawn": false,
    "about": "The Swift toolchain for Linux: shared logic, server-side Swift, and compiling packages. Not an iOS SDK.",
@@ -1325,7 +1328,7 @@
    "maker": "Apple",
    "framework": "5.5",
    "held": "pinned",
-   "shipped_rev": 2,
+   "shipped_rev": 3,
    "topics": [
     "languages",
     "mobile"
@@ -1335,22 +1338,26 @@
     "walk": "pack-walk/1",
     "aerieos": "0.9.0-dev.7414+8fd59c7",
     "at": "2026-12-15",
-    "result": "28523421aaa8101d8d966af5d3c16ebf2ca3d43a18e401ba891420eade32557d"
+    "result": "28523421aaa8101d8d966af5d3c16ebf2ca3d43a18e401ba891420eade32557d",
+    "of": "5df8a02324454ac68f8bed00bb8273febc069d30"
    },
    "proven": {
+    "format": 1,
     "framework": "5.5",
-    "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
-    "sha256": "fc2846c7953029af76b7a9f01909c1c81fd8bfd01e7dd89fa7e2747553623aee",
+    "commit": "4dcf61e4e749dea9ff12c075d8f30d95526b9a11",
+    "sha256": "36891e571639b17020f375a79083e5ebecc2dc9f571175490bc214b9ce36de24",
     "platforms": [
      "linux/amd64"
     ],
     "label": "Swift",
     "held": "pinned",
+    "shipped_rev": 3,
     "proof": {
      "walk": "pack-walk/1",
      "aerieos": "0.9.0-dev.7414+8fd59c7",
      "at": "2026-12-15",
-     "result": "28523421aaa8101d8d966af5d3c16ebf2ca3d43a18e401ba891420eade32557d"
+     "result": "28523421aaa8101d8d966af5d3c16ebf2ca3d43a18e401ba891420eade32557d",
+     "of": "5df8a02324454ac68f8bed00bb8273febc069d30"
     }
    }
   },
@@ -1428,9 +1435,9 @@
    "name": "claude",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "1d7a5e605091907ed40e268eff1b05a2c031ac3e",
+   "commit": "4dcf61e4e749dea9ff12c075d8f30d95526b9a11",
    "path": "packs/agents/claude",
-   "sha256": "30db543ac829860282663cb0d0df2fe4ab5703beacce505406af8ba4b049e2ad",
+   "sha256": "143d06493850129cb93fa9e9a55ac665414f44d7ca7ebf91544090ed31c44de5",
    "tier": "official",
    "withdrawn": false,
    "about": "Anthropic's coding agent, Claude Code, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with a Claude account, from its page or in its own terminal.",
@@ -1476,12 +1483,6 @@
      "install_rev": 2
     }
    ],
-   "proof": {
-    "walk": "agent-walk/2",
-    "aerieos": "0.9.0-dev.7462+d0e9c39",
-    "at": "2026-12-15",
-    "result": "2e4ab98c8123fa5c3c25f75747c29dd152d707cd9a3a954b338827f8c171ae7f"
-   },
    "proven": {
     "format": 7,
     "framework": "7.6",
@@ -1761,9 +1762,9 @@
    "name": "model-router",
    "kind": "service",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "3317fb08363b76fc13349dedcefad3e641f92dbc",
+   "commit": "4dcf61e4e749dea9ff12c075d8f30d95526b9a11",
    "path": "packs/services/model-router",
-   "sha256": "3e3d3dd2305ad8df23c05d399f183880aa89003ad22d55ed923198f4d396a093",
+   "sha256": "1a9d39261e6475ee6295f6b6fec517bcb679185f934d6843440a9485c22c7aee",
    "tier": "official",
    "withdrawn": false,
    "about": "LiteLLM on this node holding your provider keys, Ollama beside it where you turn it on, offered to the spaces you allow: each is handed its address and a key of its own at a session's start, so its spend is its own. What Start's Any model runs through.",
@@ -1785,13 +1786,14 @@
     "walk": "service-walk/1",
     "aerieos": "0.9.0-dev.7446+a941a73",
     "at": "2026-12-15",
-    "result": "f7d31f1aabbd2438c3f451794b7ed1619c8469068b27ff835608e8d15819e7f5"
+    "result": "f7d31f1aabbd2438c3f451794b7ed1619c8469068b27ff835608e8d15819e7f5",
+    "of": "3317fb08363b76fc13349dedcefad3e641f92dbc"
    },
    "proven": {
     "format": 5,
     "framework": "5.1",
-    "commit": "3317fb08363b76fc13349dedcefad3e641f92dbc",
-    "sha256": "3e3d3dd2305ad8df23c05d399f183880aa89003ad22d55ed923198f4d396a093",
+    "commit": "4dcf61e4e749dea9ff12c075d8f30d95526b9a11",
+    "sha256": "1a9d39261e6475ee6295f6b6fec517bcb679185f934d6843440a9485c22c7aee",
     "platforms": [
      "linux/amd64",
      "linux/arm64"
@@ -1802,7 +1804,8 @@
      "walk": "service-walk/1",
      "aerieos": "0.9.0-dev.7446+a941a73",
      "at": "2026-12-15",
-     "result": "f7d31f1aabbd2438c3f451794b7ed1619c8469068b27ff835608e8d15819e7f5"
+     "result": "f7d31f1aabbd2438c3f451794b7ed1619c8469068b27ff835608e8d15819e7f5",
+     "of": "3317fb08363b76fc13349dedcefad3e641f92dbc"
     }
    }
   },
@@ -1810,9 +1813,9 @@
    "name": "nginx",
    "kind": "service",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "3317fb08363b76fc13349dedcefad3e641f92dbc",
+   "commit": "4dcf61e4e749dea9ff12c075d8f30d95526b9a11",
    "path": "packs/services/nginx",
-   "sha256": "7b4c8c6284033198ae5b9be50f38d50136836d0d075a8e16fd6998de86b09913",
+   "sha256": "3dc8f69341ea29cce1240244ea3792ca6e1f51373632b8ca5305989d2f5d674c",
    "tier": "official",
    "withdrawn": false,
    "about": "nginx on this node in front of its containers: a hostname routed to a container's port, with a certificate of your own or one from Let's Encrypt kept renewed. Its routes and certificates are on its own page, opened from Installed.",
@@ -1833,13 +1836,14 @@
     "walk": "service-walk/1",
     "aerieos": "0.9.0-dev.7432+2bad746.dirty",
     "at": "2026-12-15",
-    "result": "b857c8af0fd4a873c12dc85498add392fd7d3b1977879deb3c6512aa6da0a5d6"
+    "result": "b857c8af0fd4a873c12dc85498add392fd7d3b1977879deb3c6512aa6da0a5d6",
+    "of": "3317fb08363b76fc13349dedcefad3e641f92dbc"
    },
    "proven": {
     "format": 5,
     "framework": "5.1",
-    "commit": "3317fb08363b76fc13349dedcefad3e641f92dbc",
-    "sha256": "7b4c8c6284033198ae5b9be50f38d50136836d0d075a8e16fd6998de86b09913",
+    "commit": "4dcf61e4e749dea9ff12c075d8f30d95526b9a11",
+    "sha256": "3dc8f69341ea29cce1240244ea3792ca6e1f51373632b8ca5305989d2f5d674c",
     "platforms": [
      "linux/amd64",
      "linux/arm64"
@@ -1849,7 +1853,8 @@
      "walk": "service-walk/1",
      "aerieos": "0.9.0-dev.7432+2bad746.dirty",
      "at": "2026-12-15",
-     "result": "b857c8af0fd4a873c12dc85498add392fd7d3b1977879deb3c6512aa6da0a5d6"
+     "result": "b857c8af0fd4a873c12dc85498add392fd7d3b1977879deb3c6512aa6da0a5d6",
+     "of": "3317fb08363b76fc13349dedcefad3e641f92dbc"
     }
    }
   },
@@ -2000,9 +2005,9 @@
    "name": "gemini",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "887b0ef1f8961ab35d21769b2b69d3405c2eaaf5",
+   "commit": "4dcf61e4e749dea9ff12c075d8f30d95526b9a11",
    "path": "packs/aerie/gemini",
-   "sha256": "a2f513d75a7d764dcaf6f1b39307cb032ab081ab2da48c845d0432316e938440",
+   "sha256": "91bdcee868bf60b2100d765147dca41281cb7fee61e7ba1cf802ee1341f19434",
    "tier": "aerie",
    "withdrawn": false,
    "about": "Google's coding agent, Antigravity CLI (agy), as a session's agent beside the ones AerieOS ships: handed the briefing and held by the same guards through its own hooks. It signs in with a Google account, from its page or in its own terminal, or runs on a Gemini API key.",
