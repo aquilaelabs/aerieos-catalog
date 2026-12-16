@@ -26,6 +26,7 @@ take() {
     cp "$dir/LICENSE" "$dir/skills/$2/LICENSE"
 }
 take engineering tdd
+take engineering diagnosing-bugs
 take engineering codebase-design
 take engineering domain-modeling
 take engineering prototype

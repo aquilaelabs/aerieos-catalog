@@ -1,5 +1,5 @@
 {
- "about": "Eleven of Matt Pocock's Skills for Real Engineers (github.com/mattpocock/skills, MIT licensed), as he wrote them, at one commit of his repository: test-driven development, module and domain design, prototyping, a relentless interview of a plan, teaching, and writing for agents. Packaged by Aerie; the skills are his.",
+ "about": "Twelve of Matt Pocock's Skills for Real Engineers (github.com/mattpocock/skills, MIT licensed), as he wrote them, at one commit of his repository: test-driven development, a diagnosis loop for hard bugs, module and domain design, prototyping, a relentless interview of a plan, teaching, and writing for agents. Packaged by Aerie; the skills are his.",
  "format": 7,
  "framework": "7.11",
  "install": {
@@ -33,6 +33,11 @@
    "about": "Test-driven development: build a feature or fix a bug test-first, red, green, refactor.",
    "name": "tdd",
    "path": "skills/tdd"
+  },
+  {
+   "about": "A diagnosis loop for hard bugs and performance regressions: build a tight failing signal first.",
+   "name": "diagnosing-bugs",
+   "path": "skills/diagnosing-bugs"
   },
   {
    "about": "A shared vocabulary for designing deep modules: interfaces, seams and where to deepen.",

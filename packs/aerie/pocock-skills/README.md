@@ -1,6 +1,6 @@
 # Matt Pocock's skills
 
-Eleven agent skills from Matt Pocock's
+Twelve agent skills from Matt Pocock's
 [Skills for Real Engineers](https://github.com/mattpocock/skills), as he
 wrote them. The skills are his, under the MIT license (Copyright (c) 2026
 Matt Pocock); this pack is only how an AerieOS fetches them. It needs an
@@ -13,7 +13,7 @@ AerieOS that reads pack format 7.11.
   the rest. Nothing of a skill is edited.
 - **A newer commit of his** is a moved pin in the manifest, read and signed
   in the catalog like any other.
-- **Which skills, and why these.** `tdd`, `codebase-design`,
+- **Which skills, and why these.** `tdd`, `diagnosing-bugs`, `codebase-design`,
   `domain-modeling`, `prototype`, `grilling`, `grill-me`, `grill-with-docs`,
   `teach`, `to-questionnaire`, `wait-what` and `writing-for-agents`: the
   ones that need nothing outside this pack. A skill of his that asks for
@@ -22,8 +22,10 @@ AerieOS that reads pack format 7.11.
 - **What is left out.** His setup skill and the skills that file work in an
   issue tracker it configures (`to-spec`, `to-tickets`, `triage`,
   `wayfinder`, `implement`, `implement-spec`, `ask-matt`): a space on
-  AerieOS keeps its own roadmap and bugs. `diagnosing-bugs` and `handoff`,
-  which AerieOS's own skills cover. `code-review`, `research`, `retro`,
+  AerieOS keeps its own roadmap and bugs. `handoff`, which
+  leaves its document in the machine's temporary folder, where the next
+  session on a node does not look: AerieOS's own handing-on skill puts the
+  state on the space's record. `code-review`, `research`, `retro`,
   `improve-codebase-architecture`, `wizard` and `pr`, which lean on one
   coding agent's own features, a desktop, or work credited to others. His
   repository has them all.
