@@ -10,7 +10,13 @@ AerieOS that reads pack format 7.11.
   (`install.fetch` in `bbtool.json`), held to the sha256 the manifest
   carries. The install step unpacks it with no network, keeps the folders
   of the skills the manifest lists, puts his `LICENSE` in each, and removes
-  the rest. Nothing of a skill is edited.
+  the rest. Nothing of a skill is edited in the pack.
+- **The notes.** Most skills carry a `note` in the manifest: a few lines on
+  how the skill is used on AerieOS (which `aerie` verb stands where it
+  names an issue tracker, where its files go). AerieOS puts the note at the
+  head of the copy a session reads, in a block that says it is the
+  packager's; his text follows whole. The notes are AerieOS's words, not
+  his.
 - **A newer commit of his** is a moved pin in the manifest, read and signed
   in the catalog like any other.
 - **Which skills, and why these.** `tdd`, `diagnosing-bugs`, `codebase-design`,

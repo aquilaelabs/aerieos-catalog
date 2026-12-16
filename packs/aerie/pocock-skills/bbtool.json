@@ -1,5 +1,5 @@
 {
- "about": "Twelve of Matt Pocock's Skills for Real Engineers (github.com/mattpocock/skills, MIT licensed), as he wrote them, at one commit of his repository: test-driven development, a diagnosis loop for hard bugs, module and domain design, prototyping, a relentless interview of a plan, teaching, and writing for agents. Packaged by Aerie; the skills are his.",
+ "about": "Twelve of Matt Pocock's Skills for Real Engineers (github.com/mattpocock/skills, MIT licensed), at one commit of his repository: test-driven development, a diagnosis loop for hard bugs, module and domain design, prototyping, a relentless interview of a plan, teaching, and writing for agents. Packaged by Aerie; the skills are his, each as he wrote it, some under a short note from AerieOS on how it is used here.",
  "format": 7,
  "framework": "7.11",
  "install": {
@@ -32,11 +32,13 @@
   {
    "about": "Test-driven development: build a feature or fix a bug test-first, red, green, refactor.",
    "name": "tdd",
+   "note": "Run the tests with aerie test, or aerie run -- CMD for one command. Where this says to call the Skill tool with a name, load the skill of that name however this agent loads skills; they come in the same pack.",
    "path": "skills/tdd"
   },
   {
    "about": "A diagnosis loop for hard bugs and performance regressions: build a tight failing signal first.",
    "name": "diagnosing-bugs",
+   "note": "What you learn goes on the space's bug tracker, not only in your reply: aerie bug show B<n> first, aerie bug note B<n> for what you ruled out, aerie bug fix B<n> once fixed. Run builds and tests with aerie build and aerie test, and leave no debug process running: aerie tidy.",
    "path": "skills/diagnosing-bugs"
   },
   {
@@ -47,36 +49,43 @@
   {
    "about": "Build and sharpen a project's domain model: its glossary and its decision records.",
    "name": "domain-modeling",
+   "note": "GLOSSARY.md and docs/adr/ are files of the space's repository: commit them only as the space's house rules say. Where the space's wiki already holds a term or a decision, say so before writing a second home for it.",
    "path": "skills/domain-modeling"
   },
   {
    "about": "Build a throwaway prototype to answer a design question about logic or a UI.",
    "name": "prototype",
+   "note": "Commit a prototype to a throwaway branch only when asked to commit, and never push it. The pointer it asks you to leave on the implementation issue goes on the space's roadmap item: aerie roadmap info R<n>.",
    "path": "skills/prototype"
   },
   {
    "about": "Grill the person relentlessly about a plan, decision or idea, to stress-test it.",
    "name": "grilling",
+   "note": "A question that is the person's to answer goes in your reply to them. Where it says to send a sub-agent to find a fact and this agent has none, look the fact up yourself before asking.",
    "path": "skills/grilling"
   },
   {
    "about": "A relentless interview to sharpen a plan or design (asks for grilling).",
    "name": "grill-me",
+   "note": "Where this says to call the Skill tool with a name, load the skill of that name however this agent loads skills; they come in the same pack.",
    "path": "skills/grill-me"
   },
   {
    "about": "The same interview, writing decision records and the glossary as it goes.",
    "name": "grill-with-docs",
+   "note": "Where this says to call the Skill tool with a name, load the skill of that name however this agent loads skills; they come in the same pack.",
    "path": "skills/grill-with-docs"
   },
   {
    "about": "Teach the person a new skill or concept, within the workspace.",
    "name": "teach",
+   "note": "The files it keeps (MISSION.md, NOTES.md, lessons/ and the rest) are written in the space's tree: say where you put them, and do not commit them unless asked.",
    "path": "skills/teach"
   },
   {
    "about": "Turn a decision you cannot fully answer into a questionnaire for someone else.",
    "name": "to-questionnaire",
+   "note": "The questionnaire is a file in the space's tree: say where it is, and do not commit it unless asked.",
    "path": "skills/to-questionnaire"
   },
   {
@@ -87,6 +96,7 @@
   {
    "about": "Write documents for agents: skills, AGENTS.md and the like.",
    "name": "writing-for-agents",
+   "note": "On AerieOS a session's standing instructions are the space's house rules (aerie rules) and its briefing, not a CLAUDE.md or AGENTS.md alone: a rule every session should follow is added with aerie rules where the space allows it.",
    "path": "skills/writing-for-agents"
   }
  ],
