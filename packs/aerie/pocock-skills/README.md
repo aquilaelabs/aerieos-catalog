@@ -11,12 +11,10 @@ AerieOS that reads pack format 7.11.
   carries. The install step unpacks it with no network, keeps the folders
   of the skills the manifest lists, puts his `LICENSE` in each, and removes
   the rest. Nothing of a skill is edited in the pack.
-- **The notes.** Most skills carry a `note` in the manifest: a few lines on
-  how the skill is used on AerieOS (which `aerie` verb stands where it
-  names an issue tracker, where its files go). AerieOS puts the note at the
-  head of the copy a session reads, in a block that says it is the
-  packager's; his text follows whole. The notes are AerieOS's words, not
-  his.
+- **No notes.** The manifest puts no `note` on a skill. What his skills
+  assume that a space here does differently (an issue tracker, a pull
+  request, calling one skill from another) the briefing says once, to
+  every session with a pack's skills.
 - **A newer commit of his** is a moved pin in the manifest, read and signed
   in the catalog like any other.
 - **Which skills, and why these.** `tdd`, `diagnosing-bugs`, `codebase-design`,
