@@ -82,7 +82,7 @@
  "framework": "5.1",
  "images": {
   "db": "postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6",
-  "litellm": "ghcr.io/berriai/litellm:main-stable@sha256:81d3e9bd0f7f2009b8da0fcf2c047f8b83b1dabbd040e62db613cb43ea597bed",
+  "litellm": "ghcr.io/berriai/litellm:main-stable@sha256:929120feb76d45552a9514f1b22a30a18d1ba1fbd0518a70dae63be5dc956759",
   "ollama": "ollama/ollama:0.40.16@sha256:910d0d8107b538fb0894e63163eb195de0cc7aefcbc666dc62d3b18f71124592"
  },
  "label": "Model router",

@@ -1,0 +1,18 @@
+{
+ "history": [
+  {
+   "on": "2026-12-16",
+   "version": "6.4.4",
+   "was": "6.4.3",
+   "moved": [
+    {
+     "what": "its version",
+     "from": "6.4.3",
+     "to": "6.4.4"
+    }
+   ],
+   "url": "https://github.com/swiftlang/swift/releases/tag/swift-6.4.4-RELEASE",
+   "after": "5df8a02324454ac68f8bed00bb8273febc069d30"
+  }
+ ]
+}
