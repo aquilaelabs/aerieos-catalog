@@ -94,7 +94,7 @@
      "from": "github-asset"
     },
     "platform": "linux/amd64",
-    "sha256": "44fb9fb3de611c98ea42a1f5b5fc016952044f69afafd392b86f867b64291def",
+    "sha256": "140fc95561a32f527cd2508b5e4929df080c218d49865e8b87e11676e0d54541",
     "to": "dl/opencode.tar.gz",
     "track": {
      "repo": "anomalyco/opencode",
@@ -102,14 +102,14 @@
      "trim_prefix": "v"
     },
     "url": "https://github.com/anomalyco/opencode/releases/download/v{version}/opencode-linux-x64.tar.gz",
-    "version": "2.5.1"
+    "version": "2.6.0"
    },
    {
     "found": {
      "from": "github-asset"
     },
     "platform": "linux/amd64",
-    "sha256": "44fb9fb3de611c98ea42a1f5b5fc016952044f69afafd392b86f867b64291def",
+    "sha256": "140fc95561a32f527cd2508b5e4929df080c218d49865e8b87e11676e0d54541",
     "to": "dl/opencode-baseline.tar.gz",
     "track": {
      "repo": "anomalyco/opencode",
@@ -117,14 +117,14 @@
      "trim_prefix": "v"
     },
     "url": "https://github.com/anomalyco/opencode/releases/download/v{version}/opencode-linux-x64-baseline.tar.gz",
-    "version": "2.5.1"
+    "version": "2.6.0"
    },
    {
     "found": {
      "from": "github-asset"
     },
     "platform": "linux/arm64",
-    "sha256": "6afc1b953127381518082622e338aec53d4f11f4840d99c3123e3b8845f23372",
+    "sha256": "0a0429ab94b2a9ad398f1ebfbf55fc764a0d6ac885cb2ea113833cb823ed0b3d",
     "to": "dl/opencode.tar.gz",
     "track": {
      "repo": "anomalyco/opencode",
@@ -132,14 +132,14 @@
      "trim_prefix": "v"
     },
     "url": "https://github.com/anomalyco/opencode/releases/download/v{version}/opencode-linux-arm64.tar.gz",
-    "version": "2.5.1"
+    "version": "2.6.0"
    },
    {
     "found": {
      "from": "github-asset"
     },
     "platform": "linux-musl/amd64",
-    "sha256": "f63eb18f629813fa5a79585c054964bbb85d28423a70ca2602d1949b43c16ed2",
+    "sha256": "aaccf0335b2a22d6815aafcd968c0f59d611e132b6908e047490fc66e1ba4b0f",
     "to": "dl/opencode-musl.tar.gz",
     "track": {
      "repo": "anomalyco/opencode",
@@ -147,14 +147,14 @@
      "trim_prefix": "v"
     },
     "url": "https://github.com/anomalyco/opencode/releases/download/v{version}/opencode-linux-x64-musl.tar.gz",
-    "version": "2.5.1"
+    "version": "2.6.0"
    },
    {
     "found": {
      "from": "github-asset"
     },
     "platform": "linux-musl/amd64",
-    "sha256": "f63eb18f629813fa5a79585c054964bbb85d28423a70ca2602d1949b43c16ed2",
+    "sha256": "aaccf0335b2a22d6815aafcd968c0f59d611e132b6908e047490fc66e1ba4b0f",
     "to": "dl/opencode-baseline-musl.tar.gz",
     "track": {
      "repo": "anomalyco/opencode",
@@ -162,14 +162,14 @@
      "trim_prefix": "v"
     },
     "url": "https://github.com/anomalyco/opencode/releases/download/v{version}/opencode-linux-x64-baseline-musl.tar.gz",
-    "version": "2.5.1"
+    "version": "2.6.0"
    },
    {
     "found": {
      "from": "github-asset"
     },
     "platform": "linux-musl/arm64",
-    "sha256": "befa94dd732dbb13cfc10c01bb5c84cba25885ee82b4fa8edf656d6958ff96d7",
+    "sha256": "3730ad4390ec5de4848eb852618a1d00fab6939f5f170639af98735bfb913817",
     "to": "dl/opencode-musl.tar.gz",
     "track": {
      "repo": "anomalyco/opencode",
@@ -177,7 +177,7 @@
      "trim_prefix": "v"
     },
     "url": "https://github.com/anomalyco/opencode/releases/download/v{version}/opencode-linux-arm64-musl.tar.gz",
-    "version": "2.5.1"
+    "version": "2.6.0"
    }
   ],
   "steps": [

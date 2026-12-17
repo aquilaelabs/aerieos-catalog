@@ -1,6 +1,46 @@
 {
  "history": [
   {
+   "on": "2026-12-17",
+   "version": "2.6.0",
+   "was": "2.5.1",
+   "moved": [
+    {
+     "what": "dl/opencode.tar.gz for linux/amd64",
+     "from": "2.5.1 44fb9fb3de61",
+     "to": "2.6.0 140fc95561a3"
+    },
+    {
+     "what": "dl/opencode-baseline.tar.gz for linux/amd64",
+     "from": "2.5.1 44fb9fb3de61",
+     "to": "2.6.0 140fc95561a3"
+    },
+    {
+     "what": "dl/opencode.tar.gz for linux/arm64",
+     "from": "2.5.1 6afc1b953127",
+     "to": "2.6.0 0a0429ab94b2"
+    },
+    {
+     "what": "dl/opencode-musl.tar.gz for linux-musl/amd64",
+     "from": "2.5.1 f63eb18f6298",
+     "to": "2.6.0 aaccf0335b2a"
+    },
+    {
+     "what": "dl/opencode-baseline-musl.tar.gz for linux-musl/amd64",
+     "from": "2.5.1 f63eb18f6298",
+     "to": "2.6.0 aaccf0335b2a"
+    },
+    {
+     "what": "dl/opencode-musl.tar.gz for linux-musl/arm64",
+     "from": "2.5.1 befa94dd732d",
+     "to": "2.6.0 3730ad4390ec"
+    }
+   ],
+   "notes": "### Highlights\n\n- **Goodbye Electron: Native Desktop and Web on Rune**: Up to 100× faster, as low as 40 MB CPU / 90 MB GPU in Windows Task Manager, and up to 40% smaller installers. We ditched Electron for Rust on Rune with fluid motion, zero Chromium at launch, automatic v2.5.1 migration, and the same app in your browser. ([#70567](https://github.com/anomalyco/opencode/pull/70567), [#70593](https://github.com/anomalyco/opencode/pull/70593))\n- **Experimental Psychoscript GUI Plugins**: Extend OpenCode Desktop with zero-build plain JavaScript (`.js`) plugins and a `plugin.toml` manifest, using the same contract our built-in browser, terminal, and review plugins run on. Install with `opencode plugin add`, approve permissions, and live-reload with `--plugin-hot`. ([#70596](https://github.com/anomalyco/opencode/pull/70596), [#70624](https://github.com/anomalyco/opencode/pull/70624))\n- **Automations Workbench and Live Edits**: Manage automations in a full-width workbench showing full scripts and arguments inline, and inspect a session's automations inside the **Details** side panel. Edit automations in place without losing history or state, and set an optional `timeout` now that the 30-second code cap is gone. ([#70829](https://github.com/anomalyco/opencode/pull/70829), [#69833](https://github.com/anomalyco/opencode/pull/69833), [#69595](https://github.com/anomalyco/opencode/pull/69595))\n- **Auto-Compaction Matches Official Providers**: Long sessions now compact before they grow slow and expensive. 1M-context Claude models auto-compact near 367k tokens (matching Anthropic's default instead of 850k), and direct OpenAI API keys cap GPT-6.1+ Sol and Terra at Codex's 500k window. Opt out anytime in config. ([#69198](https://github.com/anomalyco/opencode/pull/69198), [#70839](https://github.com/anomalyco/opencode/pull/70839))\n- **Two Levels of Subagents by Default**: Subagents can now delegate to their own subagents out of the box, with default nesting raised from 1 to 2 and `general` allowed to spawn child subagents. Local sessions can also create and message other sessions directly without enabling a flag. ([#70264](https://github.com/anomalyco/opencode/pull/70264), [#71503](https://github.com/anomalyco/opencode/pull/71503))\n- **Reworked Sidebar and Navigation**: Top tabs remain the default, and a streamlined **Navigation** layout now replaces the legacy sidebar and Inbox view. Switch between **Tabs** (Top or Side) and the new **Sidebar** list (**Pinned** and **Recent**) under **Settings → Preferences** (**Layout** and **Tab position**). ([#71934](https://github.com/anomalyco/opencode/pull/71934), [#71992](https://github.com/anomalyco/opencode/pull/71992))\n- **Tab Tear-Out and Reopen Closed Windows**: In **Tabs** mode, pull any tab off the strip into its own window or drop it into another window. Restore closed windows from the Undo toast, and reopen closed draft tabs (with attachments) for up to 7 days with `Cmd/Ctrl+Shift+T`. ([#70567](https://github.com/anomalyco/opencode/pull/70567))\n- **Richer Image Generation and Live Video Progress**: Pass up to 16 reference images (up from 8) plus `aspect` and `resolution` (`1K`, `2K`, `4K`) to `generate_image`, and keep every returned image instead of only the first. Active renders stream live progress in the TUI composer (`ctrl+d` to cancel) and Desktop's activity capsule. ([#71061](https://github.com/anomalyco/opencode/pull/71061), [#69772](https://github.com/anomalyco/opencode/pull/69772), [#71648](https://github.com/anomalyco/opencode/pull/71648), [#71654](https://github.com/anomalyco/opencode/pull/71654))",
+   "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0",
+   "after": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
+  },
+  {
    "on": "2026-12-13",
    "version": "2.5.1",
    "was": "2.5.0",

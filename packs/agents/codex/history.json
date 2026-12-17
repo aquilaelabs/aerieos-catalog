@@ -1,6 +1,26 @@
 {
  "history": [
   {
+   "on": "2026-12-17",
+   "version": "0.178.0",
+   "was": "0.177.4",
+   "moved": [
+    {
+     "what": "dl/codex.tar.gz for linux/amd64",
+     "from": "0.177.4 5723c51c7153",
+     "to": "0.178.0 493626d618ba"
+    },
+    {
+     "what": "dl/codex.tar.gz for linux/arm64",
+     "from": "0.177.4 708fa553af00",
+     "to": "0.178.0 bff839b7a3e9"
+    }
+   ],
+   "notes": "## New Features\n\n- New chats default to GPT-6.3 Astra for eligible consumer and business accounts with no model configured. Choose **Try in this thread** to switch without changing your saved default. (#67276, #67370, #67380)\n- In supported chats, run `/goal` on its own, then send your task. Use `/persistent` to toggle Persistent mode and `Tab` to steer the current turn, even while it sleeps. (#67312, #67313, #67314, #67315)\n- Windows users can now open Cloud chats through the experimental `/agents` integration. In Cloud chats, type `$` to choose uploaded skills, built-in ChatGPT skills, or skills from installed plugins. (#66826, #66867, #66941, #67294)\n- Choose a custom MCP footer from `/statusline` in local chats without enabling an experimental setting or restarting Codex. (#66774)\n- `/status` shows monthly spending for supported providers and gateways. Codex warns you at 70% and 85% of your spending limit. (#66752, #66772, #66783)\n- `codex exec --json` reports previously missing tool calls, hook prompts, and subagent activity. It also labels warnings so scripts can distinguish them from errors. (#66906)\n\n## Bug Fixes\n\n- Switching, resuming, or forking chats preserves each chat’s permissions and workspace folders. Codex holds queued prompts if it can’t confirm a permission change after reconnecting. (#67507, #67508, #67511, #67512, #67519)\n- `codex exec resume` and `codex exec fork` retain the saved model, provider, and reasoning effort unless overridden. Both now append piped input to an explicit prompt. (#66960, #67523)\n- `codex exec` waits for an active goal’s follow-up turns before returning the final answer. (#66928)\n- Reconnecting to Cloud recovers missed replies and keeps your draft editable. Codex holds messages for review when it can’t tell whether they were delivered. (#67295, #67361)\n- Linux and macOS sandboxes keep protected workspace metadata read-only when writable folders overlap. (#66733, #67048, #67096)\n- On Unix, Codex now stops child processes left behind by local MCP servers during shutdown or after startup fails. (#66779)\n\n## Documentation\n\n- The custom status line guide explains how to check which UI elements a Codex client supports and handle older clients. (#66773)\n- The app-server reference shows how to load images and tool output on demand when reading chat history. (#66785, #67260)\n\n## Chores\n\n- Linux x86-64 musl builds now run on older CPUs that lack AVX or BMI2. (#66998)\n- The exec server now handles up to 32 requests per connection concurrently by default. File changes and writes to each process’s standard input still run in order. (#66666, #67159, #67263)\n\n## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.177.0...rust-v0.178.0\n\n- #66606 Preserve agent messages during hosted turn handoff @jif-oai\n- #66608 Bump `aws-config` to 1.8.13 @andy-tang-oai\n- #66615 Make exec-server file opens safe to cancel @anp-oai\n- #66620 Share MCP tool call event helpers with resource operations @jif-oai\n- #66624 Make Guardian checkpoint recovery expectations explicit @jif-oai\n- #66626 Resolve network approvals alongside their telemetry outcomes @jif-oai\n- #66630 Consolidate `view_image` detail and resolution tests @jif-oai\n- #66631 Expose generated images in thread turn metadata @btraut-openai\n- #66635 Consolidate legacy warning detection in contextual user messages @jif-oai\n- #66636 Centralize tool call and output matching in conversation history @jif-oai\n- #66637 Use a semaphore to serialize session network approvals @jif-oai\n- #66638 Avoid unnecessary clones when filtering tool call metadata @jif-oai\n- #66639 Normalize unsupported images and audio in one pass @jif-oai\n- #66640 Keep TUI prompt text readable on tinted backgrounds @fcoury-oai\n- #66644 Route TUI conversations by the selected view's backend @bc-openai\n- #66647 Test that network approval reads wait for session policy commits @jif-oai\n- #66650 Add metrics for Guardian probe comparisons @jif-oai",
+   "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+   "after": "4a12714f1bf09576023ecf5e94141cb41ad1da4c"
+  },
+  {
    "on": "2026-12-13",
    "version": "0.177.4",
    "was": "0.175.0",
