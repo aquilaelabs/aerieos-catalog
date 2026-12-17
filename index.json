@@ -2574,7 +2574,30 @@
     "ai",
     "devtools"
    ],
-   "added": "2026-12-17"
+   "added": "2026-12-17",
+   "proof": {
+    "walk": "pack-walk/1",
+    "aerieos": "0.9.0-dev.7541+9368582",
+    "at": "2026-12-17",
+    "result": "50bc681c4ba1c317355e3a65311e7271cfdc8cab1e7d09d92ece15536e43abb6"
+   },
+   "proven": {
+    "format": 8,
+    "framework": "8.11",
+    "commit": "96cf8abfc0b040c7aea5e4915b268a0352bb19c3",
+    "sha256": "d82bd6d81af3f47973078297710217bb8959dbcf1a962114098058ce227dd76d",
+    "platforms": [
+     "linux/*"
+    ],
+    "label": "Matt Pocock's skills",
+    "held": "pinned",
+    "proof": {
+     "walk": "pack-walk/1",
+     "aerieos": "0.9.0-dev.7541+9368582",
+     "at": "2026-12-17",
+     "result": "50bc681c4ba1c317355e3a65311e7271cfdc8cab1e7d09d92ece15536e43abb6"
+    }
+   }
   }
  ]
 }
