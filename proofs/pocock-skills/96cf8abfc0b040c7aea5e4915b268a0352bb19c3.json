@@ -1,0 +1,44 @@
+{
+ "walk": "pack-walk",
+ "rev": 1,
+ "agent": "pocock-skills",
+ "at": "2026-12-17T17:32:37.802Z",
+ "aerieos": "0.9.0-dev.7541+9368582",
+ "ok": true,
+ "steps": [
+  {
+   "name": "listed",
+   "ok": true
+  },
+  {
+   "name": "installed",
+   "ok": true
+  },
+  {
+   "name": "checked",
+   "ok": true
+  },
+  {
+   "name": "on",
+   "ok": true
+  },
+  {
+   "name": "session",
+   "ok": true
+  },
+  {
+   "name": "use",
+   "ok": true
+  }
+ ],
+ "pack": {
+  "kind": "skills",
+  "program": "b5b9b861",
+  "installed": true,
+  "url": "https://github.com/aquilaelabs/aerieos-catalog",
+  "commit": "96cf8abfc0b040c7aea5e4915b268a0352bb19c3",
+  "path": "packs/aerie/pocock-skills",
+  "bundled": "",
+  "tree": "1a0b5246158e3cff2c74b09fb51320216ad5a6ad2b34ec362f92b5891b876285"
+ }
+}
