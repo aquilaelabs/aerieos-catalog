@@ -10,7 +10,7 @@
  },
  "proofs": true,
  "version": 1,
- "generated": "2026-12-17T05:21:01Z",
+ "generated": "2026-12-17T06:44:18Z",
  "packs": [
   {
    "name": "jdk",
@@ -2549,6 +2549,32 @@
      "result": "2e4ede3a8827bdcc3b345c7c001045250d08b2799ba69363e8f90696c1382de4"
     }
    }
+  },
+  {
+   "name": "pocock-skills",
+   "url": "https://github.com/aquilaelabs/aerieos-catalog",
+   "commit": "96cf8abfc0b040c7aea5e4915b268a0352bb19c3",
+   "path": "packs/aerie/pocock-skills",
+   "sha256": "d82bd6d81af3f47973078297710217bb8959dbcf1a962114098058ce227dd76d",
+   "tier": "aerie",
+   "withdrawn": false,
+   "about": "Twelve of Matt Pocock's Skills for Real Engineers (github.com/mattpocock/skills, MIT licensed), at one commit of his repository: test-driven development, a diagnosis loop for hard bugs, module and domain design, prototyping, a relentless interview of a plan, teaching, and writing for agents. Packaged by Aerie; the skills are his, each as he wrote it.",
+   "platforms": [
+    "linux/*"
+   ],
+   "format": 8,
+   "label": "Matt Pocock's skills",
+   "maker": "Matt Pocock",
+   "framework": "8.11",
+   "works_with": [
+    "0.9"
+   ],
+   "held": "pinned",
+   "topics": [
+    "ai",
+    "devtools"
+   ],
+   "added": "2026-12-17"
   }
  ]
 }
