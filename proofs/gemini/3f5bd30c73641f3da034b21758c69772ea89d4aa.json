@@ -1,0 +1,58 @@
+{
+ "walk": "agent-walk",
+ "rev": 2,
+ "agent": "gemini",
+ "at": "2026-12-18T18:17:26.538Z",
+ "aerieos": "0.9.0-dev.7601+691e056",
+ "ok": true,
+ "steps": [
+  {
+   "name": "start",
+   "ok": true
+  },
+  {
+   "name": "guard",
+   "ok": true
+  },
+  {
+   "name": "conversation",
+   "ok": true
+  },
+  {
+   "name": "turn over",
+   "ok": true
+  },
+  {
+   "name": "end",
+   "ok": true
+  },
+  {
+   "name": "second start",
+   "ok": true
+  },
+  {
+   "name": "held",
+   "ok": true
+  },
+  {
+   "name": "resume",
+   "ok": true
+  },
+  {
+   "name": "tree",
+   "ok": true
+  },
+  {
+   "name": "ended",
+   "ok": true
+  }
+ ],
+ "pack": {
+  "program": "1.5.30-6546581994995712",
+  "installed": true,
+  "url": "https://github.com/aquilaelabs/aerieos-catalog",
+  "commit": "3f5bd30c73641f3da034b21758c69772ea89d4aa",
+  "path": "packs/aerie/gemini",
+  "bundled": ""
+ }
+}

@@ -2090,7 +2090,31 @@
       "0.9"
      ]
     }
-   ]
+   ],
+   "proof": {
+    "walk": "agent-walk/2",
+    "aerieos": "0.9.0-dev.7601+691e056",
+    "at": "2026-12-18",
+    "result": "3463804a937d472fcef3e6509488d8f7ff874e543bfff5939d163f712812bade"
+   },
+   "proven": {
+    "format": 8,
+    "framework": "8.11",
+    "commit": "3f5bd30c73641f3da034b21758c69772ea89d4aa",
+    "sha256": "7dd9ceb30e9832ec7a9ca86d606b5eb191124c49da0196c85240e701c5523446",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "label": "Gemini",
+    "held": "pinned",
+    "proof": {
+     "walk": "agent-walk/2",
+     "aerieos": "0.9.0-dev.7601+691e056",
+     "at": "2026-12-18",
+     "result": "3463804a937d472fcef3e6509488d8f7ff874e543bfff5939d163f712812bade"
+    }
+   }
   },
   {
    "name": "homeassistant",
