@@ -182,7 +182,8 @@
      "find": ".gemini/antigravity-cli/conversations",
      "name": "{id}.db",
      "only_here": true
-    }
+    },
+    "same_tree": true
    },
    "trust": {
     "file": ".gemini/antigravity-cli/settings.json",
@@ -192,8 +193,8 @@
   },
   "log": "steps"
  },
- "format": 7,
- "framework": "7.7",
+ "format": 8,
+ "framework": "8.11",
  "install": {
   "fetch": [
    {
