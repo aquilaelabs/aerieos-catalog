@@ -10,7 +10,7 @@
  },
  "proofs": true,
  "version": 1,
- "generated": "2026-12-18T03:10:08Z",
+ "generated": "2026-12-18T03:38:06Z",
  "packs": [
   {
    "name": "jdk",
@@ -1429,9 +1429,9 @@
    "name": "claude",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "1d7a5e605091907ed40e268eff1b05a2c031ac3e",
+   "commit": "a9d2fd8186201a67a09ebd0f505bebc5c2e831e7",
    "path": "packs/agents/claude",
-   "sha256": "30db543ac829860282663cb0d0df2fe4ab5703beacce505406af8ba4b049e2ad",
+   "sha256": "5929e679e223b08726d4efb023e3c772b07c2bae4031eb47b4fb34ae83db9a18",
    "tier": "official",
    "withdrawn": false,
    "about": "Anthropic's coding agent, Claude Code, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with a Claude account, from its page or in its own terminal.",
@@ -1442,7 +1442,7 @@
    "format": 7,
    "label": "Claude",
    "maker": "Anthropic",
-   "framework": "7.6",
+   "framework": "7.11",
    "held": "pinned",
    "topics": [
     "ai"
@@ -1477,12 +1477,6 @@
      "install_rev": 2
     }
    ],
-   "proof": {
-    "walk": "agent-walk/2",
-    "aerieos": "0.9.0-dev.7462+d0e9c39",
-    "at": "2026-12-15",
-    "result": "2e4ab98c8123fa5c3c25f75747c29dd152d707cd9a3a954b338827f8c171ae7f"
-   },
    "proven": {
     "format": 7,
     "framework": "7.6",
@@ -1506,9 +1500,9 @@
    "name": "codex",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "c796a84e24a7a0aa64b03aff44db8ff482aa5720",
+   "commit": "a9d2fd8186201a67a09ebd0f505bebc5c2e831e7",
    "path": "packs/agents/codex",
-   "sha256": "c35a1b58a04bf0908c7f09fdbb30cc41b865f57d180fd0fa7091d7748e25a7eb",
+   "sha256": "b3d642725960e0a2a8920f4c963406e5e52dcff6502f682d0efde1a925260d5a",
    "tier": "official",
    "withdrawn": false,
    "about": "OpenAI's coding agent, Codex CLI, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with a ChatGPT account, from its page or in its own terminal, or runs on an OpenAI API key.",
@@ -1519,7 +1513,7 @@
    "format": 7,
    "label": "ChatGPT",
    "maker": "OpenAI",
-   "framework": "7.8",
+   "framework": "7.11",
    "held": "pinned",
    "topics": [
     "ai"
@@ -1577,9 +1571,9 @@
    "name": "copilot",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "4a12714f1bf09576023ecf5e94141cb41ad1da4c",
+   "commit": "a9d2fd8186201a67a09ebd0f505bebc5c2e831e7",
    "path": "packs/agents/copilot",
-   "sha256": "0ff664b12040fe83c3cdb66e1fcd1a8c046d1e3c323807e048ca20b7b49f7447",
+   "sha256": "93d41ea68c7db48cd24c20083eb35f98869970f30a5d999771949dbd653a7c27",
    "tier": "official",
    "withdrawn": false,
    "about": "GitHub's coding agent, Copilot CLI, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with a GitHub account, from its page or in its own terminal.",
@@ -1590,7 +1584,7 @@
    "format": 7,
    "label": "Copilot",
    "maker": "GitHub",
-   "framework": "7.8",
+   "framework": "7.11",
    "held": "pinned",
    "topics": [
     "ai"
@@ -1640,21 +1634,15 @@
      "at": "2026-12-15",
      "result": "9db5a07b4dd7d4c012a2c92d4d9741ac4500aff87a04e75a930164ed17db5bd0"
     }
-   },
-   "proof": {
-    "walk": "agent-walk/2",
-    "aerieos": "0.9.0-dev.7462+d0e9c39",
-    "at": "2026-12-15",
-    "result": "9db5a07b4dd7d4c012a2c92d4d9741ac4500aff87a04e75a930164ed17db5bd0"
    }
   },
   {
    "name": "grok",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "c796a84e24a7a0aa64b03aff44db8ff482aa5720",
+   "commit": "a9d2fd8186201a67a09ebd0f505bebc5c2e831e7",
    "path": "packs/agents/grok",
-   "sha256": "8d3897ae8fa8b6b6f84e9c6a16481b0325166252cdf0cfffc2fa31377192aca3",
+   "sha256": "69a5f119fa1808490f52b913526dcdd415175f2e6a7fc9e436f80ebc9b9e77e6",
    "tier": "official",
    "withdrawn": false,
    "about": "xAI's coding agent, Grok Build, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with an xAI account, from its page or in its own terminal, or runs on an xAI API key.",
@@ -1665,7 +1653,7 @@
    "format": 7,
    "label": "Grok",
    "maker": "xAI",
-   "framework": "7.5",
+   "framework": "7.11",
    "held": "pinned",
    "topics": [
     "ai"
@@ -1703,9 +1691,9 @@
    "name": "open",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+   "commit": "a9d2fd8186201a67a09ebd0f505bebc5c2e831e7",
    "path": "packs/agents/open",
-   "sha256": "59ad834b274c3e77eaf2daabc99272df4fa93887e34a34219f92acebc5d53f02",
+   "sha256": "cf2b02aa9a71033b310c7cab102ceb02ab2def7be07da9a1a2382e5aef8f8379",
    "tier": "official",
    "withdrawn": false,
    "about": "OpenCode, as a session's agent on the models of the space's own model router: handed the briefing and held by AerieOS's guards through a plugin of AerieOS's.",
@@ -1716,7 +1704,7 @@
    "format": 7,
    "label": "Any model",
    "maker": "Anomaly",
-   "framework": "7.6",
+   "framework": "7.11",
    "held": "pinned",
    "topics": [
     "ai"
