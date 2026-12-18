@@ -60,6 +60,12 @@
      "XAI_API_KEY"
     ],
     "file": "auth.json"
+   },
+   "trust": {
+    "how": "toml-table",
+    "file": "trusted_folders.toml",
+    "table": "folders",
+    "line": "trusted = true"
    }
   },
   "log": "acp",
