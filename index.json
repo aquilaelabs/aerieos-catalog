@@ -1715,7 +1715,31 @@
      "held": "pinned",
      "install_rev": 3
     }
-   ]
+   ],
+   "proof": {
+    "walk": "agent-walk/2",
+    "aerieos": "0.9.0-dev.7594+1ffe417",
+    "at": "2026-12-18",
+    "result": "33a7a91431b57272129790e2dc275ec3591f52486f6ad1052054dd27bb1c4e20"
+   },
+   "proven": {
+    "format": 8,
+    "framework": "8.11",
+    "commit": "f058de1111acd90fc91ea3e4c80ae59dc73042ff",
+    "sha256": "4a34a0e4360891453ee0c33f97b677582107a7e7a8cc1ce38a283d67ef25ad6e",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "label": "Grok",
+    "held": "pinned",
+    "proof": {
+     "walk": "agent-walk/2",
+     "aerieos": "0.9.0-dev.7594+1ffe417",
+     "at": "2026-12-18",
+     "result": "33a7a91431b57272129790e2dc275ec3591f52486f6ad1052054dd27bb1c4e20"
+    }
+   }
   },
   {
    "name": "open",
