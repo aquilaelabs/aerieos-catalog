@@ -1,5 +1,5 @@
 {
- "about": "Google's coding agent, Antigravity CLI (agy), as a session's agent beside the ones AerieOS ships: handed the briefing and held by the same guards through its own hooks. It signs in with a Google account, from its page or in its own terminal, or runs on a Gemini API key.",
+ "about": "Google's coding agent, Antigravity CLI (agy), as a session's agent: handed the briefing and held by the same guards through its own hooks. It signs in with a Google account, from its page or in its own terminal, or runs on a Gemini API key.",
  "agent": {
   "allow": {
    "how": "hook"
@@ -144,7 +144,7 @@
       "when": "Select login method"
      }
     ],
-    "kept": ".gemini/antigravity-cli/antigravity-oauth-token",
+    "kept": ".gemini/antigravity-cli/antigravity-oauth-token-unified",
     "prompt": "paste the authorization code",
     "refused": "Got an error",
     "url": "https://accounts.google.com/o/oauth2/"
@@ -182,7 +182,8 @@
      "find": ".gemini/antigravity-cli/conversations",
      "name": "{id}.db",
      "only_here": true
-    }
+    },
+    "same_tree": true
    },
    "trust": {
     "file": ".gemini/antigravity-cli/settings.json",
@@ -192,8 +193,8 @@
   },
   "log": "steps"
  },
- "format": 7,
- "framework": "7.7",
+ "format": 8,
+ "framework": "8.11",
  "install": {
   "fetch": [
    {

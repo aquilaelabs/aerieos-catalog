@@ -10,7 +10,7 @@
  },
  "proofs": true,
  "version": 1,
- "generated": "2026-12-18T12:05:45Z",
+ "generated": "2026-12-18T18:31:32Z",
  "packs": [
   {
    "name": "jdk",
@@ -2037,20 +2037,20 @@
    "name": "gemini",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "887b0ef1f8961ab35d21769b2b69d3405c2eaaf5",
+   "commit": "3f5bd30c73641f3da034b21758c69772ea89d4aa",
    "path": "packs/aerie/gemini",
-   "sha256": "a2f513d75a7d764dcaf6f1b39307cb032ab081ab2da48c845d0432316e938440",
+   "sha256": "7dd9ceb30e9832ec7a9ca86d606b5eb191124c49da0196c85240e701c5523446",
    "tier": "aerie",
    "withdrawn": false,
-   "about": "Google's coding agent, Antigravity CLI (agy), as a session's agent beside the ones AerieOS ships: handed the briefing and held by the same guards through its own hooks. It signs in with a Google account, from its page or in its own terminal, or runs on a Gemini API key.",
+   "about": "Google's coding agent, Antigravity CLI (agy), as a session's agent: handed the briefing and held by the same guards through its own hooks. It signs in with a Google account, from its page or in its own terminal, or runs on a Gemini API key.",
    "platforms": [
     "linux/amd64",
     "linux/arm64"
    ],
-   "format": 7,
+   "format": 8,
    "label": "Gemini",
    "maker": "Google",
-   "framework": "7.7",
+   "framework": "8.11",
    "works_with": [
     "0.9"
    ],
@@ -2060,6 +2060,21 @@
    ],
    "added": "2026-11-11",
    "older": [
+    {
+     "format": 7,
+     "framework": "7.7",
+     "commit": "e156a6cdf3739698f682bbad38d8c73baa288443",
+     "sha256": "0ddc74bf4b9c056691d4d9bb4782530a40fbb5cb69be5fd4c7a22941ec1a2dad",
+     "platforms": [
+      "linux/amd64",
+      "linux/arm64"
+     ],
+     "label": "Gemini",
+     "works_with": [
+      "0.9"
+     ],
+     "held": "pinned"
+    },
     {
      "format": 5,
      "framework": "5.2",
@@ -2075,7 +2090,31 @@
       "0.9"
      ]
     }
-   ]
+   ],
+   "proof": {
+    "walk": "agent-walk/2",
+    "aerieos": "0.9.0-dev.7601+691e056",
+    "at": "2026-12-18",
+    "result": "3463804a937d472fcef3e6509488d8f7ff874e543bfff5939d163f712812bade"
+   },
+   "proven": {
+    "format": 8,
+    "framework": "8.11",
+    "commit": "3f5bd30c73641f3da034b21758c69772ea89d4aa",
+    "sha256": "7dd9ceb30e9832ec7a9ca86d606b5eb191124c49da0196c85240e701c5523446",
+    "platforms": [
+     "linux/amd64",
+     "linux/arm64"
+    ],
+    "label": "Gemini",
+    "held": "pinned",
+    "proof": {
+     "walk": "agent-walk/2",
+     "aerieos": "0.9.0-dev.7601+691e056",
+     "at": "2026-12-18",
+     "result": "3463804a937d472fcef3e6509488d8f7ff874e543bfff5939d163f712812bade"
+    }
+   }
   },
   {
    "name": "homeassistant",
