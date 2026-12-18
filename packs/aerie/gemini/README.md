@@ -33,7 +33,7 @@ an AerieOS that reads pack format 5.
   and a field for the code, which a phone can use. On an earlier AerieOS,
   and always if you prefer, the first session shows the link in its
   terminal and the code is pasted back there. The sign-in is kept in
-  `~/.gemini/antigravity-cli/antigravity-oauth-token` in your home on that
+  `~/.gemini/antigravity-cli/antigravity-oauth-token-unified` in your home on that
   node. A `GEMINI_API_KEY` in the session's environment, with
   `"modelProvider": "gemini"` in `~/.gemini/antigravity-cli/settings.json`,
   runs it on a key instead.

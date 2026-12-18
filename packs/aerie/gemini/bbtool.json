@@ -144,7 +144,7 @@
       "when": "Select login method"
      }
     ],
-    "kept": ".gemini/antigravity-cli/antigravity-oauth-token",
+    "kept": ".gemini/antigravity-cli/antigravity-oauth-token-unified",
     "prompt": "paste the authorization code",
     "refused": "Got an error",
     "url": "https://accounts.google.com/o/oauth2/"
