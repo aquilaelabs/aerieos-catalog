@@ -166,10 +166,13 @@
   },
   "transcripts": {
    "dir": ".claude/projects"
+  },
+  "skills": {
+   "dir": ".claude/skills"
   }
  },
  "format": 7,
- "framework": "7.6",
+ "framework": "7.11",
  "install": {
   "fetch": [
    {
