@@ -53,8 +53,7 @@
      "find": "sessions",
      "only_here": true,
      "path": "*/{id}/updates.jsonl"
-    },
-    "same_tree": true
+    }
    },
    "signed_in": {
     "env": [
