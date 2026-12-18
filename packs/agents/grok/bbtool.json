@@ -108,8 +108,8 @@
    "dir": ".grok/skills"
   }
  },
- "format": 7,
- "framework": "7.11",
+ "format": 8,
+ "framework": "8.11",
  "install": {
   "fetch": [
    {
