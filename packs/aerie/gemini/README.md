@@ -1,8 +1,8 @@
 # Gemini
 
 Google's coding agent is Antigravity CLI (`agy`), which is where a personal
-Google account's Gemini runs since June 2026. It is not one of the five
-AerieOS ships: this pack brings its program and its adapter (AerieOS's
+Google account's Gemini runs since June 2026. Like every coding agent,
+it comes from the catalog: this pack brings its program and its adapter (AerieOS's
 docs/tool-packs.md, "A coding agent of your own"). Installed from the
 Library on a node, Start offers Gemini there like any other agent. It needs
 an AerieOS that reads pack format 5.
