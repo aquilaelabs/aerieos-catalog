@@ -1658,9 +1658,9 @@
    "name": "grok",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "a17f89802bae320d4f1e58eb085f2c4ed0ca8d58",
+   "commit": "4a12714f1bf09576023ecf5e94141cb41ad1da4c",
    "path": "packs/agents/grok",
-   "sha256": "d8897d50015c6539ceaab813198c3d81087ca955f236897444b6b9e072a79984",
+   "sha256": "2c578566645d8dbe4bb2cb3f6ebec99d7e3d6e50914dcdc6ab0c455fa6fb23e9",
    "tier": "official",
    "withdrawn": false,
    "about": "xAI's coding agent, Grok Build, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with an xAI account, from its page or in its own terminal, or runs on an xAI API key.",
@@ -1671,7 +1671,7 @@
    "format": 7,
    "label": "Grok",
    "maker": "xAI",
-   "framework": "7.11",
+   "framework": "7.5",
    "held": "pinned",
    "topics": [
     "ai"
@@ -1703,25 +1703,7 @@
      "held": "pinned",
      "install_rev": 3
     }
-   ],
-   "proven": {
-    "format": 7,
-    "framework": "7.11",
-    "commit": "a9d2fd8186201a67a09ebd0f505bebc5c2e831e7",
-    "sha256": "69a5f119fa1808490f52b913526dcdd415175f2e6a7fc9e436f80ebc9b9e77e6",
-    "platforms": [
-     "linux/amd64",
-     "linux/arm64"
-    ],
-    "label": "Grok",
-    "held": "pinned",
-    "proof": {
-     "walk": "agent-walk/2",
-     "aerieos": "0.9.0-dev.7594+1ffe417",
-     "at": "2026-12-18",
-     "result": "4a5d3687d8cd971385cd88966695bf31366d0d18cb73734bb9573f250978cab5"
-    }
-   }
+   ]
   },
   {
    "name": "open",
