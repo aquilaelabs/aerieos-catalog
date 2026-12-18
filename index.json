@@ -10,7 +10,7 @@
  },
  "proofs": true,
  "version": 1,
- "generated": "2026-12-17T17:41:03Z",
+ "generated": "2026-12-18T03:10:08Z",
  "packs": [
   {
    "name": "jdk",
@@ -1506,9 +1506,9 @@
    "name": "codex",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "4a12714f1bf09576023ecf5e94141cb41ad1da4c",
+   "commit": "c796a84e24a7a0aa64b03aff44db8ff482aa5720",
    "path": "packs/agents/codex",
-   "sha256": "96688cf7a518aebaf1a43c6080622173b4181a95ec1cb96f5441f7d5f5fc6d3d",
+   "sha256": "c35a1b58a04bf0908c7f09fdbb30cc41b865f57d180fd0fa7091d7748e25a7eb",
    "tier": "official",
    "withdrawn": false,
    "about": "OpenAI's coding agent, Codex CLI, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with a ChatGPT account, from its page or in its own terminal, or runs on an OpenAI API key.",
@@ -1554,12 +1554,6 @@
      "install_rev": 3
     }
    ],
-   "proof": {
-    "walk": "agent-walk/2",
-    "aerieos": "0.9.0-dev.7462+d0e9c39",
-    "at": "2026-12-15",
-    "result": "187ea17994933ca37a5f2da346975e7b3d1fd0e4cd7d3d7ec88cb605d437c394"
-   },
    "proven": {
     "format": 7,
     "framework": "7.8",
@@ -1658,9 +1652,9 @@
    "name": "grok",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "4a12714f1bf09576023ecf5e94141cb41ad1da4c",
+   "commit": "c796a84e24a7a0aa64b03aff44db8ff482aa5720",
    "path": "packs/agents/grok",
-   "sha256": "2c578566645d8dbe4bb2cb3f6ebec99d7e3d6e50914dcdc6ab0c455fa6fb23e9",
+   "sha256": "8d3897ae8fa8b6b6f84e9c6a16481b0325166252cdf0cfffc2fa31377192aca3",
    "tier": "official",
    "withdrawn": false,
    "about": "xAI's coding agent, Grok Build, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with an xAI account, from its page or in its own terminal, or runs on an xAI API key.",
