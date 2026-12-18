@@ -1,0 +1,54 @@
+{
+ "walk": "agent-walk",
+ "rev": 2,
+ "agent": "copilot",
+ "at": "2026-12-18T03:45:28.818Z",
+ "aerieos": "0.9.0-dev.7594+1ffe417",
+ "ok": true,
+ "steps": [
+  {
+   "name": "start",
+   "ok": true
+  },
+  {
+   "name": "guard",
+   "ok": true
+  },
+  {
+   "name": "conversation",
+   "ok": true
+  },
+  {
+   "name": "turn over",
+   "ok": true
+  },
+  {
+   "name": "end",
+   "ok": true
+  },
+  {
+   "name": "second start",
+   "ok": true
+  },
+  {
+   "name": "resume",
+   "ok": true
+  },
+  {
+   "name": "tree",
+   "ok": true
+  },
+  {
+   "name": "ended",
+   "ok": true
+  }
+ ],
+ "pack": {
+  "program": "1.0.125",
+  "installed": true,
+  "url": "https://github.com/aquilaelabs/aerieos-catalog",
+  "commit": "a9d2fd8186201a67a09ebd0f505bebc5c2e831e7",
+  "path": "packs/agents/copilot",
+  "bundled": ""
+ }
+}

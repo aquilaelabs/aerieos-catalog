@@ -82,10 +82,13 @@
   "provider": "",
   "transcripts": {
    "dir": ".local/share/opencode"
+  },
+  "skills": {
+   "dir": ".config/opencode/skills"
   }
  },
  "format": 7,
- "framework": "7.6",
+ "framework": "7.11",
  "icon": "icon.svg",
  "install": {
   "fetch": [

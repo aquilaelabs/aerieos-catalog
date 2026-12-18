@@ -158,10 +158,13 @@
   },
   "transcripts": {
    "dir": ".codex/sessions"
+  },
+  "skills": {
+   "dir": ".agents/skills"
   }
  },
  "format": 7,
- "framework": "7.8",
+ "framework": "7.11",
  "install": {
   "fetch": [
    {
@@ -242,5 +245,19 @@
    "url": "https://github.com/openai/codex/blob/main/LICENSE"
   }
  ],
- "tier": "official"
+ "tier": "official",
+ "system": {
+  "apt": [
+   "bubblewrap"
+  ],
+  "dnf": [
+   "bubblewrap"
+  ],
+  "pacman": [
+   "bubblewrap"
+  ],
+  "zypper": [
+   "bubblewrap"
+  ]
+ }
 }

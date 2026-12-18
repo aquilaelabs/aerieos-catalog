@@ -53,13 +53,20 @@
      "find": "sessions",
      "only_here": true,
      "path": "*/{id}/updates.jsonl"
-    }
+    },
+    "same_tree": true
    },
    "signed_in": {
     "env": [
      "XAI_API_KEY"
     ],
     "file": "auth.json"
+   },
+   "trust": {
+    "how": "toml-table",
+    "file": "trusted_folders.toml",
+    "table": "folders",
+    "line": "trusted = true"
    }
   },
   "log": "acp",
@@ -96,10 +103,13 @@
   },
   "transcripts": {
    "dir": ".grok/sessions"
+  },
+  "skills": {
+   "dir": ".grok/skills"
   }
  },
  "format": 7,
- "framework": "7.5",
+ "framework": "7.11",
  "install": {
   "fetch": [
    {
