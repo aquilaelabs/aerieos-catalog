@@ -1,6 +1,46 @@
 {
  "history": [
   {
+   "on": "2026-12-19",
+   "version": "2.6.4",
+   "was": "2.5.1",
+   "moved": [
+    {
+     "what": "dl/opencode.tar.gz for linux/amd64",
+     "from": "2.5.1 44fb9fb3de61",
+     "to": "2.6.4 df2551f1e95c"
+    },
+    {
+     "what": "dl/opencode-baseline.tar.gz for linux/amd64",
+     "from": "2.5.1 44fb9fb3de61",
+     "to": "2.6.4 df2551f1e95c"
+    },
+    {
+     "what": "dl/opencode.tar.gz for linux/arm64",
+     "from": "2.5.1 6afc1b953127",
+     "to": "2.6.4 14416c34a8b7"
+    },
+    {
+     "what": "dl/opencode-musl.tar.gz for linux-musl/amd64",
+     "from": "2.5.1 f63eb18f6298",
+     "to": "2.6.4 44dce88b7c3c"
+    },
+    {
+     "what": "dl/opencode-baseline-musl.tar.gz for linux-musl/amd64",
+     "from": "2.5.1 f63eb18f6298",
+     "to": "2.6.4 44dce88b7c3c"
+    },
+    {
+     "what": "dl/opencode-musl.tar.gz for linux-musl/arm64",
+     "from": "2.5.1 befa94dd732d",
+     "to": "2.6.4 a6a3550d8d43"
+    }
+   ],
+   "notes": "### Highlights\n\n- **Sessions sidebar is back and consolidated**: Set it up your way: stick with top Tabs, or flip to the sidebar for a clean, ungrouped list of open tabs in your own order (or all recent sessions). Want more structure? Group open tabs by project, add shared sections, or group Recent by status (Unread, Running, Recent) with Hide — all optional. ([#72596](https://github.com/anomalyco/opencode/pull/72596))\n- **Broader browser support on Web**: OpenCode Web now works on Safari and iOS 17.4+, Firefox 112+, and Chrome/Edge 114+, bringing the web app to more desktop and mobile browsers. The unsupported-browser notice is also localized across all 62 locales. ([#72249](https://github.com/anomalyco/opencode/pull/72249), [#72396](https://github.com/anomalyco/opencode/pull/72396))\n- **Unified model picker by default**: Desktop now opens Favorites, Recent, and the model catalog together by default, retiring the experimental Model favorites toggle while preserving your saved favorites and order. Rows show effort beside the model, hover reveals clipped labels and offer expiry dates, and Free appears once. ([#72366](https://github.com/anomalyco/opencode/pull/72366), [#72372](https://github.com/anomalyco/opencode/pull/72372))\n- **Expanded GUI plugin SDK**: Desktop expands its experimental GUI plugin SDK with zero-build TypeScript and JSX, new slots and menus, `ui.canvas`, `ui.chart`, six new widgets, and WGSL shaders and color filters. Also adds cross-plugin registries, confined 64 MiB storage, and scoped command permissions. ([#72499](https://github.com/anomalyco/opencode/pull/72499))\n- **Performance and reliability fixes**: Faster rendering and networking, plus fixes for web drafts, terminals, WSL paths, lexer hangs, and accessibility. ([#72509](https://github.com/anomalyco/opencode/pull/72509), [#72717](https://github.com/anomalyco/opencode/pull/72717), [#72420](https://github.com/anomalyco/opencode/pull/72420), [#72359](https://github.com/anomalyco/opencode/pull/72359), [#72624](https://github.com/anomalyco/opencode/pull/72624), [#72350](https://github.com/anomalyco/opencode/pull/72350), [#72429](https://github.com/anomalyco/opencode/pull/72429))\n\n### Core\n\n#### Improvements\n\n- Truncate long tool outputs from the middle (keeping both head and tail) by default across tools, shell output, and Code Mode `execute`, sharing one consistent marker format that shows the omitted range and where the full output was saved. ([#65524](https://github.com/anomalyco/opencode/pull/65524), [#72657](https://github.com/anomalyco/opencode/pull/72657))\n- Guide experimental persistent Code Mode REPL sessions to keep intermediate results in variables instead of returning large values and logs into conversation context. ([#71719](https://github.com/anomalyco/opencode/pull/71719))\n- Set non-interactive environment defaults (`TERM=dumb`, `NO_COLOR=1`, `COLORTERM=\"\"`, `cat` pagers, `GIT_TERMINAL_PROMPT=0`, `GIT_EDITOR=false`, `GIT_SEQUENCE_EDITOR=false`, `DEBIAN_FRONTEND=noninteractive`, and quiet Cargo/pip flags) for pipe-backed shell commands; interactive PTYs remain unchanged and hooks or inline variables still override them. ([#72433](https://github.com/anomalyco/opencode/pull/72433))\n- Extend the experimental transcription endpoint (`POST /api/experimental/generate/transcription`) to support audio-capable chat models (including `model.variant`), `chat-completions`-backed transcription models, and optional `images` for visual context on chat models with image input; validate audio and image inputs upfront, reject unsupported `timestamps` or `images` requests, and report content-filtered responses as errors without retrying. ([#72688](https://github.com/anomalyco/opencode/pull/72688))\n- Raise the HTTP server keep-alive timeout from 5s to 60s (with a 65s header timeout) to reduce TCP/TLS reconnects on idle connections. ([#72716](https://github.com/anomalyco/opencode/pull/72716))",
+   "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.4",
+   "after": "a9d2fd8186201a67a09ebd0f505bebc5c2e831e7"
+  },
+  {
    "on": "2026-12-13",
    "version": "2.5.1",
    "was": "2.5.0",

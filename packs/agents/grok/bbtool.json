@@ -113,26 +113,26 @@
  "install": {
   "fetch": [
    {
-    "platform": "linux/amd64",
-    "sha256": "ceafd11e39f97a608b7ff467bc7830a4f2102ae5ca2465445f032c12e2233145",
+    "sha256": "96b7d436d7405eb8b4da5ad5fd9f97c900b8d63175682aa41db119a5ec1c29c0",
+    "url": "https://x.ai/cli/grok-{version}-linux-x86_64",
+    "version": "1.0.116",
     "to": "dl/grok",
+    "platform": "linux/amd64",
     "track": {
      "resolver": "text",
      "url": "https://x.ai/cli/stable"
-    },
-    "url": "https://x.ai/cli/grok-{version}-linux-x86_64",
-    "version": "1.0.112"
+    }
    },
    {
-    "platform": "linux/arm64",
-    "sha256": "9c6df4f65f27989298260b52bc206404472b2b878b803cf094115fbac07b9d27",
+    "sha256": "a6ca2d0d93579b4f035037e791e0c2079929a4c905ce61a6fe037ce82636f07c",
+    "url": "https://x.ai/cli/grok-{version}-linux-aarch64",
+    "version": "1.0.116",
     "to": "dl/grok",
+    "platform": "linux/arm64",
     "track": {
      "resolver": "text",
      "url": "https://x.ai/cli/stable"
-    },
-    "url": "https://x.ai/cli/grok-{version}-linux-aarch64",
-    "version": "1.0.112"
+    }
    }
   ],
   "steps": [
