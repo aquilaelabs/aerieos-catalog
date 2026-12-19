@@ -24,7 +24,7 @@
  "shipped": {
   "probe": "node",
   "reports": "node",
-  "rev": 4,
+  "rev": 5,
   "source": {
    "checksum": {
     "from": "file",
@@ -33,7 +33,7 @@
      "sig": "{base}/SHASUMS256.txt.sig"
     },
     "url": "{base}/SHASUMS256.txt",
-    "version": "v26.15.0"
+    "version": "v26.15.1"
    },
    "fresh_only": true,
    "kind": "tarball",

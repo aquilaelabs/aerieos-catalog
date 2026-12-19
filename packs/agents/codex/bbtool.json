@@ -168,34 +168,34 @@
  "install": {
   "fetch": [
    {
-    "found": {
-     "from": "github-asset"
-    },
-    "platform": "linux/amd64",
-    "sha256": "5723c51c71532ed4b14f842a1378b1662ec893164613f639aa61a6bdb13248e9",
+    "sha256": "415bdd1152999b6d54c36986fb8f0b6fcf0ed6dfd1fdeab6f3137273cf1eb3cf",
+    "url": "https://github.com/openai/codex/releases/download/rust-v{version}/codex-package-x86_64-unknown-linux-musl.tar.gz",
+    "version": "0.179.0",
     "to": "dl/codex.tar.gz",
+    "platform": "linux/amd64",
     "track": {
      "repo": "openai/codex",
      "resolver": "github-release",
      "trim_prefix": "rust-v"
     },
-    "url": "https://github.com/openai/codex/releases/download/rust-v{version}/codex-package-x86_64-unknown-linux-musl.tar.gz",
-    "version": "0.177.4"
+    "found": {
+     "from": "github-asset"
+    }
    },
    {
-    "found": {
-     "from": "github-asset"
-    },
-    "platform": "linux/arm64",
-    "sha256": "708fa553af00bb0ced3695b4d461517a27274aa95bb0d4431061e71f962c0f94",
+    "sha256": "2e03124a73bd05e332fca1d82beccdcdc05890ec3629fba919aa4044bec7d179",
+    "url": "https://github.com/openai/codex/releases/download/rust-v{version}/codex-package-aarch64-unknown-linux-musl.tar.gz",
+    "version": "0.179.0",
     "to": "dl/codex.tar.gz",
+    "platform": "linux/arm64",
     "track": {
      "repo": "openai/codex",
      "resolver": "github-release",
      "trim_prefix": "rust-v"
     },
-    "url": "https://github.com/openai/codex/releases/download/rust-v{version}/codex-package-aarch64-unknown-linux-musl.tar.gz",
-    "version": "0.177.4"
+    "found": {
+     "from": "github-asset"
+    }
    }
   ],
   "steps": [

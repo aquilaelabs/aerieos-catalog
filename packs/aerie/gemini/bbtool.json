@@ -198,72 +198,72 @@
  "install": {
   "fetch": [
    {
-    "found": {
-     "from": "json",
-     "path": "sha512",
-     "url": "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_amd64.json"
-    },
-    "platform": "linux/amd64",
-    "sha256": "716f4af3c71492cb6b42a71bce39cce7f861c301f6919ba5348c295adb036060",
+    "sha256": "773d7e6bdcd48d5d522e09ffa100b56d3247a95d570f41ad72fe4ce4dd2f963b",
+    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/{version}/linux-x64/cli_linux_x64.tar.gz",
+    "version": "1.6.1-5833254750781440",
     "to": "dl/cli.tar.gz",
+    "platform": "linux/amd64",
     "track": {
      "match": "/antigravity-cli/([0-9][0-9A-Za-z.+_-]*)/",
      "resolver": "match",
      "url": "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_amd64.json"
     },
-    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/{version}/linux-x64/cli_linux_x64.tar.gz",
-    "version": "1.5.30-6546581994995712"
+    "found": {
+     "from": "json",
+     "path": "sha512",
+     "url": "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_amd64.json"
+    }
    },
    {
+    "sha256": "ca5075ade756035c111c4e7a94387e28aa51d07e2eba7f3cdebd44a01ae895aa",
+    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/{version}/linux-arm/cli_linux_arm64.tar.gz",
+    "version": "1.6.1-5833254750781440",
+    "to": "dl/cli.tar.gz",
+    "platform": "linux/arm64",
+    "track": {
+     "match": "/antigravity-cli/([0-9][0-9A-Za-z.+_-]*)/",
+     "resolver": "match",
+     "url": "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_amd64.json"
+    },
     "found": {
      "from": "json",
      "path": "sha512",
      "url": "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_arm64.json"
-    },
-    "platform": "linux/arm64",
-    "sha256": "7e03cd5ba796e4ee2c961e3085a1fe6561e7bb554e5f27f4c7535171c33ed192",
-    "to": "dl/cli.tar.gz",
+    }
+   },
+   {
+    "sha256": "0e5b22d92b4b1198aa5d04c480c29af2e63c5b40a5db51ce23a854e5e6cf89d8",
+    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/{version}/linux-x64-musl/cli_linux_x64_musl.tar.gz",
+    "version": "1.6.1-5833254750781440",
+    "to": "dl/cli-musl.tar.gz",
+    "platform": "linux-musl/amd64",
     "track": {
      "match": "/antigravity-cli/([0-9][0-9A-Za-z.+_-]*)/",
      "resolver": "match",
      "url": "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_amd64.json"
     },
-    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/{version}/linux-arm/cli_linux_arm64.tar.gz",
-    "version": "1.5.30-6546581994995712"
-   },
-   {
     "found": {
      "from": "json",
      "path": "sha512",
      "url": "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_amd64_musl.json"
-    },
-    "platform": "linux-musl/amd64",
-    "sha256": "eca91a9cd264a0749316ae3319b5e3d7f080b34d37a1121346f7e9dcabc67578",
+    }
+   },
+   {
+    "sha256": "b63aae5aca5037cb5f40513b24f4d9aa53e3eaaf3bdbf33a9abf6f9581f45b6a",
+    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/{version}/linux-arm-musl/cli_linux_arm64_musl.tar.gz",
+    "version": "1.6.1-5833254750781440",
     "to": "dl/cli-musl.tar.gz",
+    "platform": "linux-musl/arm64",
     "track": {
      "match": "/antigravity-cli/([0-9][0-9A-Za-z.+_-]*)/",
      "resolver": "match",
      "url": "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_amd64.json"
     },
-    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/{version}/linux-x64-musl/cli_linux_x64_musl.tar.gz",
-    "version": "1.5.30-6546581994995712"
-   },
-   {
     "found": {
      "from": "json",
      "path": "sha512",
      "url": "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_arm64_musl.json"
-    },
-    "platform": "linux-musl/arm64",
-    "sha256": "28e5d3b4af95ad2a88f6ce96d4bdcb3a278b48d696a4e128078efcf75732dbec",
-    "to": "dl/cli-musl.tar.gz",
-    "track": {
-     "match": "/antigravity-cli/([0-9][0-9A-Za-z.+_-]*)/",
-     "resolver": "match",
-     "url": "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_amd64.json"
-    },
-    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/{version}/linux-arm-musl/cli_linux_arm64_musl.tar.gz",
-    "version": "1.5.30-6546581994995712"
+    }
    }
   ],
   "steps": [
