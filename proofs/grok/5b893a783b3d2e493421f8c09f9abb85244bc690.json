@@ -1,0 +1,58 @@
+{
+ "walk": "agent-walk",
+ "rev": 2,
+ "agent": "grok",
+ "at": "2026-12-22T18:13:15.161Z",
+ "aerieos": "0.9.0-dev.7811+cd879c1",
+ "ok": true,
+ "steps": [
+  {
+   "name": "start",
+   "ok": true
+  },
+  {
+   "name": "guard",
+   "ok": true
+  },
+  {
+   "name": "conversation",
+   "ok": true
+  },
+  {
+   "name": "turn over",
+   "ok": true
+  },
+  {
+   "name": "end",
+   "ok": true
+  },
+  {
+   "name": "second start",
+   "ok": true
+  },
+  {
+   "name": "held",
+   "ok": true
+  },
+  {
+   "name": "resume",
+   "ok": true
+  },
+  {
+   "name": "tree",
+   "ok": true
+  },
+  {
+   "name": "ended",
+   "ok": true
+  }
+ ],
+ "pack": {
+  "program": "1.0.112",
+  "installed": true,
+  "url": "https://github.com/aquilaelabs/aerieos-catalog",
+  "commit": "5b893a783b3d2e493421f8c09f9abb85244bc690",
+  "path": "packs/agents/grok",
+  "bundled": ""
+ }
+}

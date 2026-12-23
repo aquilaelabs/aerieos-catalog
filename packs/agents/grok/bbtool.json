@@ -37,10 +37,6 @@
    "first_prompt": {
     "how": "after-dashdash"
    },
-   "more_dirs": [
-    "--add-dir",
-    "{dir}"
-   ],
    "respawn": [
     "-c"
    ],

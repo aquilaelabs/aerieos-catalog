@@ -10,7 +10,7 @@
  },
  "proofs": true,
  "version": 1,
- "generated": "2026-12-18T18:31:32Z",
+ "generated": "2026-12-23T14:08:52Z",
  "packs": [
   {
    "name": "jdk",
@@ -1658,9 +1658,9 @@
    "name": "grok",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "f058de1111acd90fc91ea3e4c80ae59dc73042ff",
+   "commit": "5b893a783b3d2e493421f8c09f9abb85244bc690",
    "path": "packs/agents/grok",
-   "sha256": "4a34a0e4360891453ee0c33f97b677582107a7e7a8cc1ce38a283d67ef25ad6e",
+   "sha256": "35526793ce18c785cf67bb05f87573f907d16b4a9a59408b3cbada8a08ea0033",
    "tier": "official",
    "withdrawn": false,
    "about": "xAI's coding agent, Grok Build, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with an xAI account, from its page or in its own terminal, or runs on an xAI API key.",
@@ -1716,17 +1716,11 @@
      "install_rev": 3
     }
    ],
-   "proof": {
-    "walk": "agent-walk/2",
-    "aerieos": "0.9.0-dev.7594+1ffe417",
-    "at": "2026-12-18",
-    "result": "33a7a91431b57272129790e2dc275ec3591f52486f6ad1052054dd27bb1c4e20"
-   },
    "proven": {
     "format": 8,
     "framework": "8.11",
-    "commit": "f058de1111acd90fc91ea3e4c80ae59dc73042ff",
-    "sha256": "4a34a0e4360891453ee0c33f97b677582107a7e7a8cc1ce38a283d67ef25ad6e",
+    "commit": "5b893a783b3d2e493421f8c09f9abb85244bc690",
+    "sha256": "35526793ce18c785cf67bb05f87573f907d16b4a9a59408b3cbada8a08ea0033",
     "platforms": [
      "linux/amd64",
      "linux/arm64"
@@ -1735,10 +1729,16 @@
     "held": "pinned",
     "proof": {
      "walk": "agent-walk/2",
-     "aerieos": "0.9.0-dev.7594+1ffe417",
-     "at": "2026-12-18",
-     "result": "33a7a91431b57272129790e2dc275ec3591f52486f6ad1052054dd27bb1c4e20"
+     "aerieos": "0.9.0-dev.7811+cd879c1",
+     "at": "2026-12-22",
+     "result": "2b8c90ddb8f07e5461d2b0e16c0abc58667aee82314ff23d7716026547941003"
     }
+   },
+   "proof": {
+    "walk": "agent-walk/2",
+    "aerieos": "0.9.0-dev.7811+cd879c1",
+    "at": "2026-12-22",
+    "result": "2b8c90ddb8f07e5461d2b0e16c0abc58667aee82314ff23d7716026547941003"
    }
   },
   {
