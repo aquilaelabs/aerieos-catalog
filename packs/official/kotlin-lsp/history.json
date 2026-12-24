@@ -1,0 +1,17 @@
+{
+ "history": [
+  {
+   "on": "2026-12-24",
+   "version": "271.4960.0",
+   "was": "271.3588.0",
+   "moved": [
+    {
+     "what": "its download",
+     "from": "271.3588.0",
+     "to": "271.4960.0"
+    }
+   ],
+   "after": "241c2acec31e60fda5f317c4dde3b8721d69ae7d"
+  }
+ ]
+}

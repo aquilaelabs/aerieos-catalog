@@ -1,6 +1,26 @@
 {
  "history": [
   {
+   "on": "2026-12-24",
+   "version": "0.180.0",
+   "was": "0.177.4",
+   "moved": [
+    {
+     "what": "dl/codex.tar.gz for linux/amd64",
+     "from": "0.177.4 5723c51c7153",
+     "to": "0.180.0 2cb8bcc392ab"
+    },
+    {
+     "what": "dl/codex.tar.gz for linux/arm64",
+     "from": "0.177.4 708fa553af00",
+     "to": "0.180.0 bb96fb69894e"
+    }
+   ],
+   "notes": "## New Features\n\n- Set reasoning effort with `--effort` in `codex exec` and `codex review`. Local runs also support `--verbosity` and `--reasoning-summary`. (#68370, #68374, #68378)\n- Control service tier, approval reviewer, web search, and memory reads directly from local `codex exec` commands. (#68914, #68935, #68944, #68947)\n- Eligible `workspace-write` sessions now default to automatic approval review, while respecting explicit reviewer choices and managed policies. (#68884)\n- Codex can follow long-running MCP tasks to completion and display live progress in the TUI and `codex exec`. (#68372, #68972)\n- Start a new session, resume a thread by name or ID, or open settings while a turn is running. (#68939)\n- Open file links from either chat in split view, with local documents and media opening in their desktop apps and source locations staying in the sidebar. (#68566, #68986, #68987)\n\n## Bug Fixes\n\n- Fixed `/export` silently omitting messages when conversation history was only partially loaded. (#68976)\n- Reopening a disconnected Cloud thread now avoids resending confirmed messages and preserves interrupted input for review. (#68767)\n- Automatic context compaction now accounts for incoming prompt text before starting a turn, reducing context overflows. (#68618)\n- Fixed Enter and Backspace not working correctly in external editors on Windows. (#68642)\n- Corrected right-to-left rendering for Markdown tables and prose containing inline hex colors. (#68760, #68908)\n- Fixed Linux sandbox permission enforcement across symlinks and bind mounts, and prevented concurrent sandbox runs from removing mount points still in use. (#68890, #68907)\n\n## Documentation\n\n- Added configuration examples for applying shared OpenTelemetry resource attributes to logs, traces, and metrics. (#68881)\n- Documented how app-server clients receive progress updates for long-running MCP tasks. (#68972)\n\n## Chores\n\n- Reduced project configuration discovery overhead by reusing Git checkout lookups and checking configuration directories concurrently. (#68969, #68970)\n- Enabled rotating TUI diagnostic logs by default and included recent session logs in diagnostic reports. (#68619, #68620)\n\n## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.179.0...rust-v0.180.0\n\n- #68367 Extract JSON equivalence checking into `codex-utils-json-equality` @shaqayeq-openai\n- #68370 Add `--effort` to `codex exec` and `codex review` @bc-openai\n- #68372 Support MCP tool calls that return tasks @callie-openai\n- #68374 Add `--verbosity` to local `codex exec` and `codex review` @bc-openai\n- #68378 Add `--reasoning-summary` to local `exec` and `review` @bc-openai\n- #68384 Review HTTPS requests individually on intercepted CONNECT tunnels @viyatb-oai\n- #68387 Honor saved Daybreak preferences when model metadata is incomplete @sayan-oai\n- #68391 Split image detail budget and Top Chats tests into named cases @dylan-hurd-oai\n- #68392 Add opt-in support for mixed output from direct MCP tool calls @shaqayeq-openai\n- #68393 Use structured warnings for analytics delivery failures and queue drops @anorth-oai\n- #68396 Count image edit calls by reference source @verma-oai\n- #68399 Honor saved Daybreak choices for goal turns after an account switch @sayan-oai\n- #68404 Separate host permissions from feature release stages @celia-oai\n- #68422 Enforce host feature policy in managed settings and feature lists @celia-oai\n- #68425 Fix background terminal checks for `/cd` and managed worktree creation @etraut-openai\n- #68431 Enforce host feature policy before merging config layers @celia-oai\n- #68436 Respect feature policy in the CLI and in-process app server @celia-oai\n- #68439 Avoid sharing violations during Windows sandbox profile ACL updates @zm-oai\n- #68448 Gate Windows sandbox profile listing on read access @zm-oai\n- #68460 Let `config/read` clients opt out of origin metadata @btraut-openai",
+   "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+   "after": "a9d2fd8186201a67a09ebd0f505bebc5c2e831e7"
+  },
+  {
    "on": "2026-12-13",
    "version": "0.177.4",
    "was": "0.175.0",

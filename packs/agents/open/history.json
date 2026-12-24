@@ -1,6 +1,46 @@
 {
  "history": [
   {
+   "on": "2026-12-24",
+   "version": "2.6.7",
+   "was": "2.5.1",
+   "moved": [
+    {
+     "what": "dl/opencode.tar.gz for linux/amd64",
+     "from": "2.5.1 44fb9fb3de61",
+     "to": "2.6.7 528ca8f31e12"
+    },
+    {
+     "what": "dl/opencode-baseline.tar.gz for linux/amd64",
+     "from": "2.5.1 44fb9fb3de61",
+     "to": "2.6.7 528ca8f31e12"
+    },
+    {
+     "what": "dl/opencode.tar.gz for linux/arm64",
+     "from": "2.5.1 6afc1b953127",
+     "to": "2.6.7 0dfa90d9c80b"
+    },
+    {
+     "what": "dl/opencode-musl.tar.gz for linux-musl/amd64",
+     "from": "2.5.1 f63eb18f6298",
+     "to": "2.6.7 18c3cc58bf2b"
+    },
+    {
+     "what": "dl/opencode-baseline-musl.tar.gz for linux-musl/amd64",
+     "from": "2.5.1 f63eb18f6298",
+     "to": "2.6.7 18c3cc58bf2b"
+    },
+    {
+     "what": "dl/opencode-musl.tar.gz for linux-musl/arm64",
+     "from": "2.5.1 befa94dd732d",
+     "to": "2.6.7 5395ecbc685f"
+    }
+   ],
+   "notes": "### Highlights\n\n- **Persistent mode on more models**: The `Persistent` variant is now available on Responses API models that support it, keeping the agent working through a task to a verified result. ([#74258](https://github.com/anomalyco/opencode/pull/74258))\n- **Export sessions as Markdown**: Export full transcripts as Markdown or JSON from the `Export` menu or command palette on Desktop and OpenCode Web. ([#74448](https://github.com/anomalyco/opencode/pull/74448))\n- **Inline HTML previews**: Preview local HTML files right inside `Files` instead of leaving the panel, with live CSS, JS, assets, and links on Desktop. ([#72714](https://github.com/anomalyco/opencode/pull/72714))\n- **Screen-reader mode**: Choose `Auto`, `On`, or `Off` under `Settings → Appearance → Screen reader` for native browse mode and thinking or stopping cues. ([#74793](https://github.com/anomalyco/opencode/pull/74793), [#74804](https://github.com/anomalyco/opencode/pull/74804))\n\n### Core\n\n#### Improvements\n\n- Offer `Persistent` on Responses API models declaring `disabled` effort, with per-API effort lists and no subagent inheritance. ([#74258](https://github.com/anomalyco/opencode/pull/74258))\n- Support Azure OpenAI and Google Vertex AI in `decision()` and `decisions` using existing auth. ([#74378](https://github.com/anomalyco/opencode/pull/74378))\n- Graduate OpenID Connect sign-in status in `/connect` and Desktop out of `experimental.identity_status`. ([#74415](https://github.com/anomalyco/opencode/pull/74415))\n- Enrich built-in LiteLLM models from `models.dev` (keeping overrides), and add opt-in separate sign-ins and catalogs for named gateways (`experimental.litellm_gateways`). Thanks [@alilxxey](https://github.com/alilxxey). ([#71623](https://github.com/anomalyco/opencode/pull/71623), [#74424](https://github.com/anomalyco/opencode/pull/74424))\n- Raise the Code Mode `tools.shell` output cap to 1 MiB and remove its line cap. ([#74292](https://github.com/anomalyco/opencode/pull/74292))\n- Add `\"titles\"` and `\"updates\"` to Claude `thinking.display` on Anthropic Messages and Bedrock Converse. ([#74847](https://github.com/anomalyco/opencode/pull/74847))\n- Refresh bundled `models.dev` catalogs (Anthropic, OpenCode, and built-in snapshot). ([#75028](https://github.com/anomalyco/opencode/pull/75028))\n- Remove the opt-in `env_secrets` (including `Settings → Secrets`, `/secret`, and stored values on upgrade), `idle_compaction`, and `wait` experiments. ([#74135](https://github.com/anomalyco/opencode/pull/74135), [#74413](https://github.com/anomalyco/opencode/pull/74413), [#74716](https://github.com/anomalyco/opencode/pull/74716), [#74736](https://github.com/anomalyco/opencode/pull/74736))\n\n#### Bug fixes\n\n- Watch local plugins' `./gui-experimental` folders for edits so remote and OpenCode Web clients reload without restarting. ([#73905](https://github.com/anomalyco/opencode/pull/73905))\n- Report exhausted quotas to ACP as `-32003`, forward updates after background work resumes, and route permissions to the nearest listener. Thanks [@maharshi365](https://github.com/maharshi365). ([#73743](https://github.com/anomalyco/opencode/pull/73743), [#74441](https://github.com/anomalyco/opencode/pull/74441))\n- Read `reasoning_effort_levels` and `default_reasoning_effort` from LiteLLM's `/v1/model/info`. Thanks [@ms1design](https://github.com/ms1design). ([#69752](https://github.com/anomalyco/opencode/pull/69752))\n- Keep MCP OAuth sessions intact on refresh: invalidate refused credentials in place after a 401, accept `code` error fields, retry `invalid_scope` without `scope`, and avoid starting new refreshes while closing. ([#74368](https://github.com/anomalyco/opencode/pull/74368))\n- Omit `?codemode=false` on `agenttools.wolfram.com` and `mcp.launchdarkly.com` MCP URLs. ([#74439](https://github.com/anomalyco/opencode/pull/74439))",
+   "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.7",
+   "after": "a9d2fd8186201a67a09ebd0f505bebc5c2e831e7"
+  },
+  {
    "on": "2026-12-13",
    "version": "2.5.1",
    "was": "2.5.0",
