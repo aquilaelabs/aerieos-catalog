@@ -1,6 +1,17 @@
 {
  "history": [
   {
+   "on": "2026-12-25",
+   "moved": [
+    {
+     "what": "its image nginx",
+     "from": "1.31-alpine 15306c4d7466",
+     "to": "1.31-alpine 25a0ee122bb0"
+    }
+   ],
+   "after": "3317fb08363b76fc13349dedcefad3e641f92dbc"
+  },
+  {
    "on": "2026-12-13",
    "moved": [
     {

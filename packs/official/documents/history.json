@@ -1,6 +1,32 @@
 {
  "history": [
   {
+   "on": "2026-12-25",
+   "moved": [
+    {
+     "what": "its download",
+     "from": "0.13.15",
+     "to": "0.14.0"
+    },
+    {
+     "what": "dl/python.tar.gz for linux/amd64",
+     "from": "20261211 cd332a11067f",
+     "to": "20261215 482ab7e324d4"
+    },
+    {
+     "what": "dl/pandoc.tar.gz for linux/amd64",
+     "from": "3.14 c5f4720cdefb",
+     "to": "3.15 b1b952cf0058"
+    },
+    {
+     "what": "its pip lock (dl/pip)",
+     "from": "43 file(s)",
+     "to": "43 file(s)"
+    }
+   ],
+   "after": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
+  },
+  {
    "on": "2026-12-13",
    "moved": [
     {

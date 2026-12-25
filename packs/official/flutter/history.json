@@ -1,6 +1,20 @@
 {
  "history": [
   {
+   "on": "2026-12-25",
+   "version": "3.50.4",
+   "was": "3.50.3",
+   "moved": [
+    {
+     "what": "its commit",
+     "from": "3.50.3 493b58a7f990",
+     "to": "3.50.4 fd84ba6db81a"
+    }
+   ],
+   "url": "https://github.com/flutter/flutter/blob/master/CHANGELOG.md",
+   "after": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
+  },
+  {
    "on": "2026-12-13",
    "version": "3.50.3",
    "was": "3.50.2",

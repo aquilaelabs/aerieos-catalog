@@ -176,38 +176,38 @@
  "install": {
   "fetch": [
    {
+    "sha256": "8bc94a846d365351c589c3e249b3c15de0f4fa7b17e32b903ad137d9cfdfa2fa",
+    "url": "https://downloads.claude.ai/claude-code-releases/{version}/linux-x64/claude",
+    "version": "2.1.352",
+    "to": "dl/claude",
+    "platform": "linux/amd64",
+    "track": {
+     "match": "^([0-9]+\\.[0-9]+\\.[0-9]+)\\s*$",
+     "resolver": "match",
+     "url": "https://downloads.claude.ai/claude-code-releases/stable"
+    },
     "found": {
      "from": "json",
      "path": "platforms.linux-x64.checksum",
      "url": "https://downloads.claude.ai/claude-code-releases/{version}/manifest.json"
-    },
-    "platform": "linux/amd64",
-    "sha256": "a2df1f41bb00250992926420d0063f89b127cb81abdd284dbefb80c50ff1d026",
+    }
+   },
+   {
+    "sha256": "c8cb45c2b0d99c8ff8c8d5c82bee3164a367da500de74635afb656278edf8588",
+    "url": "https://downloads.claude.ai/claude-code-releases/{version}/linux-arm64/claude",
+    "version": "2.1.352",
     "to": "dl/claude",
+    "platform": "linux/arm64",
     "track": {
      "match": "^([0-9]+\\.[0-9]+\\.[0-9]+)\\s*$",
      "resolver": "match",
      "url": "https://downloads.claude.ai/claude-code-releases/stable"
     },
-    "url": "https://downloads.claude.ai/claude-code-releases/{version}/linux-x64/claude",
-    "version": "2.1.332"
-   },
-   {
     "found": {
      "from": "json",
      "path": "platforms.linux-arm64.checksum",
      "url": "https://downloads.claude.ai/claude-code-releases/{version}/manifest.json"
-    },
-    "platform": "linux/arm64",
-    "sha256": "50c305fcb8912851ce774429131d94ed6f84edbe3d8d0ed7a59dade5d893acc0",
-    "to": "dl/claude",
-    "track": {
-     "match": "^([0-9]+\\.[0-9]+\\.[0-9]+)\\s*$",
-     "resolver": "match",
-     "url": "https://downloads.claude.ai/claude-code-releases/stable"
-    },
-    "url": "https://downloads.claude.ai/claude-code-releases/{version}/linux-arm64/claude",
-    "version": "2.1.332"
+    }
    }
   ],
   "steps": [

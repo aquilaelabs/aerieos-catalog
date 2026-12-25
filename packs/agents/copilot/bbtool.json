@@ -172,34 +172,34 @@
  "install": {
   "fetch": [
    {
-    "found": {
-     "from": "github-asset"
-    },
-    "platform": "linux/amd64",
-    "sha256": "46e3bfbc9d783da4c7013a49cd99528a3f02aa5496ba4e7bfce6397d3f2740e5",
+    "sha256": "b505a3226876543e5f24a20fe00916b80ece8d349a78e7ab6d37dcb368bddf87",
+    "url": "https://github.com/github/copilot-cli/releases/download/v{version}/copilot-linux-x64.tar.gz",
+    "version": "1.0.129",
     "to": "dl/copilot.tar.gz",
+    "platform": "linux/amd64",
     "track": {
      "repo": "github/copilot-cli",
      "resolver": "github-release",
      "trim_prefix": "v"
     },
-    "url": "https://github.com/github/copilot-cli/releases/download/v{version}/copilot-linux-x64.tar.gz",
-    "version": "1.0.125"
+    "found": {
+     "from": "github-asset"
+    }
    },
    {
-    "found": {
-     "from": "github-asset"
-    },
-    "platform": "linux/arm64",
-    "sha256": "8d5dd92fcebe4c68a49683710bd212fc156a791efdf2087cb07c901bc2385781",
+    "sha256": "cf54443fc1a324fa72eb1a5a94f22f622252b54bf43af7c9d8e892f155ea6701",
+    "url": "https://github.com/github/copilot-cli/releases/download/v{version}/copilot-linux-arm64.tar.gz",
+    "version": "1.0.129",
     "to": "dl/copilot.tar.gz",
+    "platform": "linux/arm64",
     "track": {
      "repo": "github/copilot-cli",
      "resolver": "github-release",
      "trim_prefix": "v"
     },
-    "url": "https://github.com/github/copilot-cli/releases/download/v{version}/copilot-linux-arm64.tar.gz",
-    "version": "1.0.125"
+    "found": {
+     "from": "github-asset"
+    }
    }
   ],
   "steps": [
