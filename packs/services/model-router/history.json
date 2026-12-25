@@ -1,6 +1,22 @@
 {
  "history": [
   {
+   "on": "2026-12-25",
+   "moved": [
+    {
+     "what": "its image db",
+     "from": "16-alpine 38fc304aa5b1",
+     "to": "16-alpine e7642ac3e515"
+    },
+    {
+     "what": "its image litellm",
+     "from": "main-stable 81d3e9bd0f7f",
+     "to": "main-stable 77a5829661ef"
+    }
+   ],
+   "after": "3317fb08363b76fc13349dedcefad3e641f92dbc"
+  },
+  {
    "on": "2026-12-13",
    "moved": [
     {
