@@ -10,7 +10,7 @@
  },
  "proofs": true,
  "version": 1,
- "generated": "2026-12-25T10:41:37Z",
+ "generated": "2026-12-25T12:21:17Z",
  "packs": [
   {
    "name": "jdk",
@@ -403,9 +403,9 @@
   {
    "name": "flutter",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/official/flutter",
-   "sha256": "dafbb74cc9acfc8f0f06f58b73e0277a8200b7da5157495379c30199c33c4a11",
+   "sha256": "35a6b542e261ad3a0f2c45dd2d7519388441555ab5756f97e30e387e1ae325f1",
    "tier": "official",
    "withdrawn": false,
    "about": "Flutter with its Dart SDK. Builds Android apps on Linux, and iOS too on a Mac with Xcode.",
@@ -419,7 +419,7 @@
    "framework": "5.5",
    "held": "installer",
    "online": "its first run downloads the Dart SDK and its engine from storage.googleapis.com, and its packages from pub.dev",
-   "shipped_rev": 5,
+   "shipped_rev": 6,
    "topics": [
     "mobile",
     "languages"
@@ -429,13 +429,14 @@
     "walk": "pack-walk/1",
     "aerieos": "0.9.0-dev.7414+8fd59c7",
     "at": "2026-12-15",
-    "result": "e299737f5f0d54efe0ad87a1657034989daa699eda70339eb6d5106b4860a0a9"
+    "result": "e299737f5f0d54efe0ad87a1657034989daa699eda70339eb6d5106b4860a0a9",
+    "of": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
    },
    "proven": {
     "format": 5,
     "framework": "5.5",
-    "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
-    "sha256": "dafbb74cc9acfc8f0f06f58b73e0277a8200b7da5157495379c30199c33c4a11",
+    "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
+    "sha256": "35a6b542e261ad3a0f2c45dd2d7519388441555ab5756f97e30e387e1ae325f1",
     "platforms": [
      "linux/*",
      "darwin/*"
@@ -443,11 +444,13 @@
     "label": "Flutter",
     "held": "installer",
     "online": "its first run downloads the Dart SDK and its engine from storage.googleapis.com, and its packages from pub.dev",
+    "shipped_rev": 6,
     "proof": {
      "walk": "pack-walk/1",
      "aerieos": "0.9.0-dev.7414+8fd59c7",
      "at": "2026-12-15",
-     "result": "e299737f5f0d54efe0ad87a1657034989daa699eda70339eb6d5106b4860a0a9"
+     "result": "e299737f5f0d54efe0ad87a1657034989daa699eda70339eb6d5106b4860a0a9",
+     "of": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
     }
    }
   },
@@ -555,9 +558,9 @@
   {
    "name": "node",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "432a0205233aba0fa950645c6b963501de88b4ec",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/official/node",
-   "sha256": "57ab91f46dda25c6bf3d44c90b2b0916ab650cda8fda2c05ffcd02923df5d3a9",
+   "sha256": "5d3e269109fbe78e016c9ddd9269eab0403f41b77174f0fef8d0d7d0361794b0",
    "tier": "official",
    "withdrawn": false,
    "about": "Node.js and npm, for a project built with npm and for anything that drives a browser with Playwright.",
@@ -571,7 +574,7 @@
    "maker": "OpenJS Foundation",
    "framework": "5.5",
    "held": "pinned",
-   "shipped_rev": 4,
+   "shipped_rev": 5,
    "topics": [
     "languages",
     "web"
@@ -581,12 +584,14 @@
     "walk": "pack-walk/1",
     "aerieos": "0.9.0-dev.7414+8fd59c7",
     "at": "2026-12-15",
-    "result": "2c3d7ff6ba4b018012ca3dd2afeb3eadc59e3c086c4e3d8b00d5ebe55637d4e3"
+    "result": "2c3d7ff6ba4b018012ca3dd2afeb3eadc59e3c086c4e3d8b00d5ebe55637d4e3",
+    "of": "432a0205233aba0fa950645c6b963501de88b4ec"
    },
    "proven": {
+    "format": 1,
     "framework": "5.5",
-    "commit": "432a0205233aba0fa950645c6b963501de88b4ec",
-    "sha256": "57ab91f46dda25c6bf3d44c90b2b0916ab650cda8fda2c05ffcd02923df5d3a9",
+    "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
+    "sha256": "5d3e269109fbe78e016c9ddd9269eab0403f41b77174f0fef8d0d7d0361794b0",
     "platforms": [
      "linux/amd64",
      "linux/arm64",
@@ -595,20 +600,22 @@
     ],
     "label": "Node.js",
     "held": "pinned",
+    "shipped_rev": 5,
     "proof": {
      "walk": "pack-walk/1",
      "aerieos": "0.9.0-dev.7414+8fd59c7",
      "at": "2026-12-15",
-     "result": "2c3d7ff6ba4b018012ca3dd2afeb3eadc59e3c086c4e3d8b00d5ebe55637d4e3"
+     "result": "2c3d7ff6ba4b018012ca3dd2afeb3eadc59e3c086c4e3d8b00d5ebe55637d4e3",
+     "of": "432a0205233aba0fa950645c6b963501de88b4ec"
     }
    }
   },
   {
    "name": "python",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/official/python",
-   "sha256": "6a978183f3cc74e27cfb4e852c071829a72d7f00f1eca2e216f8a4e0e1369880",
+   "sha256": "7ca2ed477ac38b460c360a6b027d5790f1a294a8e892d9b4f620fedc6612183e",
    "tier": "official",
    "withdrawn": false,
    "about": "uv and a Python 3.12 with pip and venv, for a project's own dependencies: uv venv, then uv pip install -r requirements.txt. The node's own python3 has neither.",
@@ -621,7 +628,7 @@
    "framework": "5.5",
    "held": "installer",
    "online": "uv downloads the Python 3.12 interpreter from GitHub and checks it against the sha256 uv carries for it",
-   "shipped_rev": 4,
+   "shipped_rev": 5,
    "topics": [
     "languages"
    ],
@@ -630,33 +637,36 @@
     "walk": "pack-walk/1",
     "aerieos": "0.9.0-dev.7414+8fd59c7",
     "at": "2026-12-15",
-    "result": "cdbed89731a29f5075cefbbc1596890d0bb5c9e5135169e573efd39822e44a20"
+    "result": "cdbed89731a29f5075cefbbc1596890d0bb5c9e5135169e573efd39822e44a20",
+    "of": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
    },
    "proven": {
     "format": 5,
     "framework": "5.5",
-    "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
-    "sha256": "6a978183f3cc74e27cfb4e852c071829a72d7f00f1eca2e216f8a4e0e1369880",
+    "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
+    "sha256": "7ca2ed477ac38b460c360a6b027d5790f1a294a8e892d9b4f620fedc6612183e",
     "platforms": [
      "linux/amd64"
     ],
     "label": "Python (uv)",
     "held": "installer",
     "online": "uv downloads the Python 3.12 interpreter from GitHub and checks it against the sha256 uv carries for it",
+    "shipped_rev": 5,
     "proof": {
      "walk": "pack-walk/1",
      "aerieos": "0.9.0-dev.7414+8fd59c7",
      "at": "2026-12-15",
-     "result": "cdbed89731a29f5075cefbbc1596890d0bb5c9e5135169e573efd39822e44a20"
+     "result": "cdbed89731a29f5075cefbbc1596890d0bb5c9e5135169e573efd39822e44a20",
+     "of": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
     }
    }
   },
   {
    "name": "playwright",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/official/playwright",
-   "sha256": "3fbfb6f78367e117a94418a6895eddc1ffe474ce642cc61cea5a195280878d64",
+   "sha256": "96a00c0564b8cde0918b39f1420da80cb1444c504e6d06a112cf5d6caa71eaff",
    "tier": "official",
    "withdrawn": false,
    "about": "Chromium, Firefox and WebKit with the module that drives them, for aerie capture shot and browser tests. Needs node.",
@@ -669,7 +679,7 @@
    "framework": "5.1",
    "held": "installer",
    "online": "Playwright downloads its Chromium, Firefox and WebKit builds from cdn.playwright.dev, and nothing here checks them",
-   "shipped_rev": 4,
+   "shipped_rev": 5,
    "topics": [
     "web",
     "devtools"
@@ -679,33 +689,36 @@
     "walk": "pack-walk/1",
     "aerieos": "0.9.0-dev.7414+8fd59c7",
     "at": "2026-12-14",
-    "result": "0784e6770e0a3eb6bbf7bb962bde1d1942864b194d2133dbba26bc24d100e6bc"
+    "result": "0784e6770e0a3eb6bbf7bb962bde1d1942864b194d2133dbba26bc24d100e6bc",
+    "of": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
    },
    "proven": {
     "format": 5,
     "framework": "5.1",
-    "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
-    "sha256": "3fbfb6f78367e117a94418a6895eddc1ffe474ce642cc61cea5a195280878d64",
+    "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
+    "sha256": "96a00c0564b8cde0918b39f1420da80cb1444c504e6d06a112cf5d6caa71eaff",
     "platforms": [
      "linux/*"
     ],
     "label": "Playwright browsers",
     "held": "installer",
     "online": "Playwright downloads its Chromium, Firefox and WebKit builds from cdn.playwright.dev, and nothing here checks them",
+    "shipped_rev": 5,
     "proof": {
      "walk": "pack-walk/1",
      "aerieos": "0.9.0-dev.7414+8fd59c7",
      "at": "2026-12-14",
-     "result": "0784e6770e0a3eb6bbf7bb962bde1d1942864b194d2133dbba26bc24d100e6bc"
+     "result": "0784e6770e0a3eb6bbf7bb962bde1d1942864b194d2133dbba26bc24d100e6bc",
+     "of": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
     }
    }
   },
   {
    "name": "lint-tools",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/official/lint-tools",
-   "sha256": "045d7fef64cb8ff940e00536f52c3d47d02855acd88e4135e04e515bc819937c",
+   "sha256": "b634d7d12d8bfc256a48bd8d45442b976f478c9bfadede0e75ae0aa67ebe9b9f",
    "tier": "official",
    "withdrawn": false,
    "about": "What aerie lint runs: shellcheck, hadolint, actionlint and ruff, with yq and fd. Without it, aerie lint on a node skips its checks.",
@@ -717,7 +730,7 @@
    "maker": "AerieOS",
    "framework": "5.1",
    "held": "pinned",
-   "shipped_rev": 4,
+   "shipped_rev": 5,
    "topics": [
     "devtools"
    ],
@@ -726,32 +739,35 @@
     "walk": "pack-walk/1",
     "aerieos": "0.9.0-dev.7414+8fd59c7",
     "at": "2026-12-15",
-    "result": "dd10f2b84a468c660c18a8c6c8e8669d21f6ad314664360dc8fc5497ba0962a1"
+    "result": "dd10f2b84a468c660c18a8c6c8e8669d21f6ad314664360dc8fc5497ba0962a1",
+    "of": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
    },
    "proven": {
     "format": 5,
     "framework": "5.1",
-    "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
-    "sha256": "045d7fef64cb8ff940e00536f52c3d47d02855acd88e4135e04e515bc819937c",
+    "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
+    "sha256": "b634d7d12d8bfc256a48bd8d45442b976f478c9bfadede0e75ae0aa67ebe9b9f",
     "platforms": [
      "linux/amd64"
     ],
     "label": "Lint tools (shellcheck, hadolint, actionlint, ruff, yq, fd)",
     "held": "pinned",
+    "shipped_rev": 5,
     "proof": {
      "walk": "pack-walk/1",
      "aerieos": "0.9.0-dev.7414+8fd59c7",
      "at": "2026-12-15",
-     "result": "dd10f2b84a468c660c18a8c6c8e8669d21f6ad314664360dc8fc5497ba0962a1"
+     "result": "dd10f2b84a468c660c18a8c6c8e8669d21f6ad314664360dc8fc5497ba0962a1",
+     "of": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
     }
    }
   },
   {
    "name": "kubernetes",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "432a0205233aba0fa950645c6b963501de88b4ec",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/official/kubernetes",
-   "sha256": "5cb6e757f385a6d57bcc607be55f83be91fb77aa90d5d0fc9005c35a08b3e964",
+   "sha256": "a5eda825ba008b1161310437453024eaa00b6be2250131106cd1ca30cb45b1a0",
    "tier": "official",
    "withdrawn": false,
    "about": "kubectl and Helm, to reach a Kubernetes cluster and install a chart on it, and kind, a throwaway cluster in Docker where the node's Docker is yours.",
@@ -764,7 +780,7 @@
    "maker": "AerieOS",
    "framework": "5.1",
    "held": "pinned",
-   "shipped_rev": 3,
+   "shipped_rev": 4,
    "topics": [
     "devtools"
    ],
@@ -773,33 +789,36 @@
     "walk": "pack-walk/1",
     "aerieos": "0.9.0-dev.7414+8fd59c7",
     "at": "2026-12-15",
-    "result": "07e123e5af675085c7bc393f022e428d08371d55c08e09691196b380f1a2a731"
+    "result": "07e123e5af675085c7bc393f022e428d08371d55c08e09691196b380f1a2a731",
+    "of": "432a0205233aba0fa950645c6b963501de88b4ec"
    },
    "proven": {
     "format": 5,
     "framework": "5.1",
-    "commit": "432a0205233aba0fa950645c6b963501de88b4ec",
-    "sha256": "5cb6e757f385a6d57bcc607be55f83be91fb77aa90d5d0fc9005c35a08b3e964",
+    "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
+    "sha256": "a5eda825ba008b1161310437453024eaa00b6be2250131106cd1ca30cb45b1a0",
     "platforms": [
      "linux/amd64",
      "linux/arm64"
     ],
     "label": "Kubernetes tools (kubectl, Helm, kind)",
     "held": "pinned",
+    "shipped_rev": 4,
     "proof": {
      "walk": "pack-walk/1",
      "aerieos": "0.9.0-dev.7414+8fd59c7",
      "at": "2026-12-15",
-     "result": "07e123e5af675085c7bc393f022e428d08371d55c08e09691196b380f1a2a731"
+     "result": "07e123e5af675085c7bc393f022e428d08371d55c08e09691196b380f1a2a731",
+     "of": "432a0205233aba0fa950645c6b963501de88b4ec"
     }
    }
   },
   {
    "name": "ffmpeg",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/official/ffmpeg",
-   "sha256": "bba24d96e26d045b87153f71719a7e765967200d547439dfe6daf302473fa381",
+   "sha256": "781cbf15f964673e44748902d301329bb5adb03406b8c239a080027bc6af8df2",
    "tier": "official",
    "withdrawn": false,
    "about": "ffmpeg, ffprobe and ffplay, for cutting, converting and sizing video and audio, and for turning a recording into frames a session can look at.",
@@ -812,7 +831,7 @@
    "maker": "FFmpeg project",
    "framework": "5.1",
    "held": "pinned",
-   "shipped_rev": 2,
+   "shipped_rev": 3,
    "topics": [
     "media"
    ],
@@ -821,33 +840,36 @@
     "walk": "pack-walk/1",
     "aerieos": "0.9.0-dev.7414+8fd59c7",
     "at": "2026-12-15",
-    "result": "d9b206a37fb9f3693eb59752ef740091aadb0770bac43f7cd0894feaf9753427"
+    "result": "d9b206a37fb9f3693eb59752ef740091aadb0770bac43f7cd0894feaf9753427",
+    "of": "4e46cea3ab37355f5b0746c201a800ee94fb0345"
    },
    "proven": {
     "format": 5,
     "framework": "5.1",
-    "commit": "4e46cea3ab37355f5b0746c201a800ee94fb0345",
-    "sha256": "bba24d96e26d045b87153f71719a7e765967200d547439dfe6daf302473fa381",
+    "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
+    "sha256": "781cbf15f964673e44748902d301329bb5adb03406b8c239a080027bc6af8df2",
     "platforms": [
      "linux/amd64",
      "linux/arm64"
     ],
     "label": "FFmpeg (video and audio)",
     "held": "pinned",
+    "shipped_rev": 3,
     "proof": {
      "walk": "pack-walk/1",
      "aerieos": "0.9.0-dev.7414+8fd59c7",
      "at": "2026-12-15",
-     "result": "d9b206a37fb9f3693eb59752ef740091aadb0770bac43f7cd0894feaf9753427"
+     "result": "d9b206a37fb9f3693eb59752ef740091aadb0770bac43f7cd0894feaf9753427",
+     "of": "4e46cea3ab37355f5b0746c201a800ee94fb0345"
     }
    }
   },
   {
    "name": "audio",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/official/audio",
-   "sha256": "345e4d1046c04ce4f634e9507019bcec750496fce870b9ad127a5b8bc048e8d6",
+   "sha256": "cbd84e6dbb91dfd19f3114d1b4c0f9658bb3e4e0c4186e1802d116d3ca435970",
    "tier": "official",
    "withdrawn": false,
    "about": "What aerie tool sound say and hear run: piper turns text into speech, and whisper turns a recording back into text with its times. About 800 MB.",
@@ -859,7 +881,7 @@
    "maker": "AerieOS",
    "framework": "5.1",
    "held": "pinned",
-   "shipped_rev": 6,
+   "shipped_rev": 7,
    "topics": [
     "media",
     "ai"
@@ -869,32 +891,35 @@
     "walk": "pack-walk/1",
     "aerieos": "0.9.0-dev.7414+8fd59c7",
     "at": "2026-12-15",
-    "result": "c99c7cf9ddcfe3e92a3486562e0d064670b58c3a29d5de275d45e8e427d3b7c2"
+    "result": "c99c7cf9ddcfe3e92a3486562e0d064670b58c3a29d5de275d45e8e427d3b7c2",
+    "of": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
    },
    "proven": {
     "format": 5,
     "framework": "5.1",
-    "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
-    "sha256": "345e4d1046c04ce4f634e9507019bcec750496fce870b9ad127a5b8bc048e8d6",
+    "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
+    "sha256": "cbd84e6dbb91dfd19f3114d1b4c0f9658bb3e4e0c4186e1802d116d3ca435970",
     "platforms": [
      "linux/amd64"
     ],
     "label": "Speech in and out (piper, whisper)",
     "held": "pinned",
+    "shipped_rev": 7,
     "proof": {
      "walk": "pack-walk/1",
      "aerieos": "0.9.0-dev.7414+8fd59c7",
      "at": "2026-12-15",
-     "result": "c99c7cf9ddcfe3e92a3486562e0d064670b58c3a29d5de275d45e8e427d3b7c2"
+     "result": "c99c7cf9ddcfe3e92a3486562e0d064670b58c3a29d5de275d45e8e427d3b7c2",
+     "of": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
     }
    }
   },
   {
    "name": "pytorch",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/official/pytorch",
-   "sha256": "3b8a85d0c8e6e851025e89d8ef17daf251f1e4e557bae74f634a2205e5e4441a",
+   "sha256": "09e480efc63aa4759a4c5ed00e18902c744f627eff002a6fa4737b8092c3473c",
    "tier": "official",
    "withdrawn": false,
    "about": "PyTorch with CUDA, numpy and ONNX, run as python-ml, for training or running a model on the node's NVIDIA card (driver 580 or newer); without a card it runs on the CPU. About 6 GB.",
@@ -906,7 +931,7 @@
    "maker": "AerieOS",
    "framework": "5.1",
    "held": "pinned",
-   "shipped_rev": 6,
+   "shipped_rev": 7,
    "topics": [
     "ai"
    ],
@@ -915,23 +940,26 @@
     "walk": "pack-walk/1",
     "aerieos": "0.9.0-dev.7414+8fd59c7",
     "at": "2026-12-15",
-    "result": "b548e2f107e8fc5214c0e9b7d2ba534802f082e96bb6fac111970c01a69fd865"
+    "result": "b548e2f107e8fc5214c0e9b7d2ba534802f082e96bb6fac111970c01a69fd865",
+    "of": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
    },
    "proven": {
     "format": 5,
     "framework": "5.1",
-    "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
-    "sha256": "3b8a85d0c8e6e851025e89d8ef17daf251f1e4e557bae74f634a2205e5e4441a",
+    "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
+    "sha256": "09e480efc63aa4759a4c5ed00e18902c744f627eff002a6fa4737b8092c3473c",
     "platforms": [
      "linux/amd64"
     ],
     "label": "PyTorch with CUDA (python-ml, numpy, ONNX)",
     "held": "pinned",
+    "shipped_rev": 7,
     "proof": {
      "walk": "pack-walk/1",
      "aerieos": "0.9.0-dev.7414+8fd59c7",
      "at": "2026-12-15",
-     "result": "b548e2f107e8fc5214c0e9b7d2ba534802f082e96bb6fac111970c01a69fd865"
+     "result": "b548e2f107e8fc5214c0e9b7d2ba534802f082e96bb6fac111970c01a69fd865",
+     "of": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
     }
    }
   },
@@ -984,9 +1012,9 @@
   {
    "name": "diagrams",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/official/diagrams",
-   "sha256": "42bba6b7fe4624b1090913b2ee4119228cfeb8a2baf2e3652e226de1ede6f951",
+   "sha256": "e2901e4a51830b567ef747c9e9deb99ca53bc8aa0295f8a364a21a5930d4dd6b",
    "tier": "official",
    "withdrawn": false,
    "about": "What aerie tool diagrams runs: PlantUML and Mermaid, diagrams drawn from text. Needs jdk and playwright beside it.",
@@ -998,7 +1026,7 @@
    "maker": "AerieOS",
    "framework": "5.5",
    "held": "pinned",
-   "shipped_rev": 6,
+   "shipped_rev": 7,
    "topics": [
     "documents"
    ],
@@ -1007,32 +1035,35 @@
     "walk": "pack-walk/1",
     "aerieos": "0.9.0-dev.7414+8fd59c7",
     "at": "2026-12-14",
-    "result": "157c03cc1432c00ccb8438ead9a49b8667f055d2d19345d8cc9e6918de898cdd"
+    "result": "157c03cc1432c00ccb8438ead9a49b8667f055d2d19345d8cc9e6918de898cdd",
+    "of": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
    },
    "proven": {
     "format": 5,
     "framework": "5.5",
-    "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
-    "sha256": "42bba6b7fe4624b1090913b2ee4119228cfeb8a2baf2e3652e226de1ede6f951",
+    "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
+    "sha256": "e2901e4a51830b567ef747c9e9deb99ca53bc8aa0295f8a364a21a5930d4dd6b",
     "platforms": [
      "linux/amd64"
     ],
     "label": "Diagram renderers (PlantUML, Mermaid)",
     "held": "pinned",
+    "shipped_rev": 7,
     "proof": {
      "walk": "pack-walk/1",
      "aerieos": "0.9.0-dev.7414+8fd59c7",
      "at": "2026-12-14",
-     "result": "157c03cc1432c00ccb8438ead9a49b8667f055d2d19345d8cc9e6918de898cdd"
+     "result": "157c03cc1432c00ccb8438ead9a49b8667f055d2d19345d8cc9e6918de898cdd",
+     "of": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
     }
    }
   },
   {
    "name": "documents",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/official/documents",
-   "sha256": "cd5441b49fb0dacb58d9a2adbf267169384a96e993d5a99d8f038be714bb1f96",
+   "sha256": "20a2dd618dcc97d6521745fca3e5444c7630a2391b9d3194039d67697f50bb08",
    "tier": "official",
    "withdrawn": false,
    "about": "What aerie tool docs runs: reads a PDF, Word document, slide deck or spreadsheet as Markdown, draws a PDF's pages as pictures, and converts with pandoc. Also lets Claude Code read PDFs. About 650 MB.",
@@ -1044,7 +1075,7 @@
    "maker": "AerieOS",
    "framework": "5.1",
    "held": "pinned",
-   "shipped_rev": 6,
+   "shipped_rev": 7,
    "topics": [
     "documents"
    ],
@@ -1053,23 +1084,26 @@
     "walk": "pack-walk/1",
     "aerieos": "0.9.0-dev.7414+8fd59c7",
     "at": "2026-12-15",
-    "result": "349487ac7674440ed5688b6a9a34fa78eaf24e7bcf4115de3f2b1c61f6e7941b"
+    "result": "349487ac7674440ed5688b6a9a34fa78eaf24e7bcf4115de3f2b1c61f6e7941b",
+    "of": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
    },
    "proven": {
     "format": 5,
     "framework": "5.1",
-    "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
-    "sha256": "cd5441b49fb0dacb58d9a2adbf267169384a96e993d5a99d8f038be714bb1f96",
+    "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
+    "sha256": "20a2dd618dcc97d6521745fca3e5444c7630a2391b9d3194039d67697f50bb08",
     "platforms": [
      "linux/amd64"
     ],
     "label": "Document readers (markitdown, PyMuPDF, pandoc)",
     "held": "pinned",
+    "shipped_rev": 7,
     "proof": {
      "walk": "pack-walk/1",
      "aerieos": "0.9.0-dev.7414+8fd59c7",
      "at": "2026-12-15",
-     "result": "349487ac7674440ed5688b6a9a34fa78eaf24e7bcf4115de3f2b1c61f6e7941b"
+     "result": "349487ac7674440ed5688b6a9a34fa78eaf24e7bcf4115de3f2b1c61f6e7941b",
+     "of": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
     }
    }
   },
@@ -1122,9 +1156,9 @@
   {
    "name": "ftp",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/official/ftp",
-   "sha256": "48641e9f0bae56be853578c00456d7de57fe6a7c52ceaa399defcfddd4035545",
+   "sha256": "d134351dd59bb9848d1771c3c852ff45e22eaf80756bf9165535ae16c5baa711",
    "tier": "official",
    "withdrawn": false,
    "about": "The server behind a project's File access setting: FTPS on the project's node, where people sign in with their own AerieOS name and password. About 60 MB.",
@@ -1136,7 +1170,7 @@
    "maker": "AerieOS",
    "framework": "5.1",
    "held": "pinned",
-   "shipped_rev": 5,
+   "shipped_rev": 6,
    "topics": [
     "files",
     "network"
@@ -1146,23 +1180,26 @@
     "walk": "pack-walk/1",
     "aerieos": "0.9.0-dev.7414+8fd59c7",
     "at": "2026-12-15",
-    "result": "6045cbfaa8a7c3997a2533a66248d4f6868c0ffbcfa1fe39a1992dc42f32265f"
+    "result": "6045cbfaa8a7c3997a2533a66248d4f6868c0ffbcfa1fe39a1992dc42f32265f",
+    "of": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
    },
    "proven": {
     "format": 5,
     "framework": "5.1",
-    "commit": "cccca142c6c30dc46f7756c67a4755e4b12451cd",
-    "sha256": "48641e9f0bae56be853578c00456d7de57fe6a7c52ceaa399defcfddd4035545",
+    "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
+    "sha256": "d134351dd59bb9848d1771c3c852ff45e22eaf80756bf9165535ae16c5baa711",
     "platforms": [
      "linux/amd64"
     ],
     "label": "File access server (FTPS)",
     "held": "pinned",
+    "shipped_rev": 6,
     "proof": {
      "walk": "pack-walk/1",
      "aerieos": "0.9.0-dev.7414+8fd59c7",
      "at": "2026-12-15",
-     "result": "6045cbfaa8a7c3997a2533a66248d4f6868c0ffbcfa1fe39a1992dc42f32265f"
+     "result": "6045cbfaa8a7c3997a2533a66248d4f6868c0ffbcfa1fe39a1992dc42f32265f",
+     "of": "cccca142c6c30dc46f7756c67a4755e4b12451cd"
     }
    }
   },
@@ -1217,9 +1254,9 @@
   {
    "name": "kotlin-lsp",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/official/kotlin-lsp",
-   "sha256": "fa686b4fdf0144196ed5a79bfbe534b947707b6d47ac9c6162d2d601ac743425",
+   "sha256": "ed9b08161b181c16f02ad5fc5d901ee438b0100ea710ac02325acdd7d7d18001",
    "tier": "official",
    "withdrawn": false,
    "about": "JetBrains' Kotlin language server, so a session sees Kotlin errors as it edits. Carries its own Java.",
@@ -1232,7 +1269,7 @@
    "maker": "JetBrains",
    "framework": "5.1",
    "held": "pinned",
-   "shipped_rev": 3,
+   "shipped_rev": 4,
    "topics": [
     "devtools"
    ],
@@ -1241,33 +1278,36 @@
     "walk": "pack-walk/1",
     "aerieos": "0.9.0-dev.7414+8fd59c7",
     "at": "2026-12-15",
-    "result": "8e4fa757bcad03a8ddd8840b5765d37aa2c4a6ff4b7d915813996cf91a802fce"
+    "result": "8e4fa757bcad03a8ddd8840b5765d37aa2c4a6ff4b7d915813996cf91a802fce",
+    "of": "241c2acec31e60fda5f317c4dde3b8721d69ae7d"
    },
    "proven": {
     "format": 5,
     "framework": "5.1",
-    "commit": "241c2acec31e60fda5f317c4dde3b8721d69ae7d",
-    "sha256": "fa686b4fdf0144196ed5a79bfbe534b947707b6d47ac9c6162d2d601ac743425",
+    "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
+    "sha256": "ed9b08161b181c16f02ad5fc5d901ee438b0100ea710ac02325acdd7d7d18001",
     "platforms": [
      "linux/amd64",
      "linux/arm64"
     ],
     "label": "Kotlin language server",
     "held": "pinned",
+    "shipped_rev": 4,
     "proof": {
      "walk": "pack-walk/1",
      "aerieos": "0.9.0-dev.7414+8fd59c7",
      "at": "2026-12-15",
-     "result": "8e4fa757bcad03a8ddd8840b5765d37aa2c4a6ff4b7d915813996cf91a802fce"
+     "result": "8e4fa757bcad03a8ddd8840b5765d37aa2c4a6ff4b7d915813996cf91a802fce",
+     "of": "241c2acec31e60fda5f317c4dde3b8721d69ae7d"
     }
    }
   },
   {
    "name": "rust",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "b91b6e4d7690eec4b3829fd15c807071f671adfa",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/official/rust",
-   "sha256": "c23f7e69c7174b03788061ced3ab35c06dfce34b00cda27303c20259eeda27af",
+   "sha256": "e40c11381bce538d0bd5d2b45a86e90b63bb4d85d89d158053cb67d3db716f5b",
    "tier": "official",
    "withdrawn": false,
    "about": "rustup, cargo and one pinned stable toolchain. Building for Windows also needs a linker: mingw, or zig with cargo-zigbuild.",
@@ -1280,7 +1320,7 @@
    "framework": "5.1",
    "held": "installer",
    "online": "rustup downloads the pinned Rust toolchain (the version this row's channel list names) from static.rust-lang.org and checks each file against that version's list",
-   "shipped_rev": 4,
+   "shipped_rev": 5,
    "topics": [
     "languages"
    ],
@@ -1289,33 +1329,36 @@
     "walk": "pack-walk/1",
     "aerieos": "0.9.0-dev.7424+cc16431",
     "at": "2026-12-15",
-    "result": "c7690c26f42a321a468d0adb68bff74dd7161153a261cf2395564d82626b531e"
+    "result": "c7690c26f42a321a468d0adb68bff74dd7161153a261cf2395564d82626b531e",
+    "of": "b91b6e4d7690eec4b3829fd15c807071f671adfa"
    },
    "proven": {
     "format": 5,
     "framework": "5.1",
-    "commit": "b91b6e4d7690eec4b3829fd15c807071f671adfa",
-    "sha256": "c23f7e69c7174b03788061ced3ab35c06dfce34b00cda27303c20259eeda27af",
+    "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
+    "sha256": "e40c11381bce538d0bd5d2b45a86e90b63bb4d85d89d158053cb67d3db716f5b",
     "platforms": [
      "linux/amd64"
     ],
     "label": "Rust",
     "held": "installer",
     "online": "rustup downloads the pinned Rust toolchain (the version this row's channel list names) from static.rust-lang.org and checks each file against that version's list",
+    "shipped_rev": 5,
     "proof": {
      "walk": "pack-walk/1",
      "aerieos": "0.9.0-dev.7424+cc16431",
      "at": "2026-12-15",
-     "result": "c7690c26f42a321a468d0adb68bff74dd7161153a261cf2395564d82626b531e"
+     "result": "c7690c26f42a321a468d0adb68bff74dd7161153a261cf2395564d82626b531e",
+     "of": "b91b6e4d7690eec4b3829fd15c807071f671adfa"
     }
    }
   },
   {
    "name": "swift",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/official/swift",
-   "sha256": "fc2846c7953029af76b7a9f01909c1c81fd8bfd01e7dd89fa7e2747553623aee",
+   "sha256": "6702d858c1d64fbec0d71063bd990742a60e55a25130c7d8dfb9b306d217499e",
    "tier": "official",
    "withdrawn": false,
    "about": "The Swift toolchain for Linux: shared logic, server-side Swift, and compiling packages. Not an iOS SDK.",
@@ -1326,7 +1369,7 @@
    "maker": "Apple",
    "framework": "5.5",
    "held": "pinned",
-   "shipped_rev": 2,
+   "shipped_rev": 3,
    "topics": [
     "languages",
     "mobile"
@@ -1336,22 +1379,26 @@
     "walk": "pack-walk/1",
     "aerieos": "0.9.0-dev.7414+8fd59c7",
     "at": "2026-12-15",
-    "result": "28523421aaa8101d8d966af5d3c16ebf2ca3d43a18e401ba891420eade32557d"
+    "result": "28523421aaa8101d8d966af5d3c16ebf2ca3d43a18e401ba891420eade32557d",
+    "of": "5df8a02324454ac68f8bed00bb8273febc069d30"
    },
    "proven": {
+    "format": 1,
     "framework": "5.5",
-    "commit": "5df8a02324454ac68f8bed00bb8273febc069d30",
-    "sha256": "fc2846c7953029af76b7a9f01909c1c81fd8bfd01e7dd89fa7e2747553623aee",
+    "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
+    "sha256": "6702d858c1d64fbec0d71063bd990742a60e55a25130c7d8dfb9b306d217499e",
     "platforms": [
      "linux/amd64"
     ],
     "label": "Swift",
     "held": "pinned",
+    "shipped_rev": 3,
     "proof": {
      "walk": "pack-walk/1",
      "aerieos": "0.9.0-dev.7414+8fd59c7",
      "at": "2026-12-15",
-     "result": "28523421aaa8101d8d966af5d3c16ebf2ca3d43a18e401ba891420eade32557d"
+     "result": "28523421aaa8101d8d966af5d3c16ebf2ca3d43a18e401ba891420eade32557d",
+     "of": "5df8a02324454ac68f8bed00bb8273febc069d30"
     }
    }
   },
@@ -1429,9 +1476,9 @@
    "name": "claude",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "a9d2fd8186201a67a09ebd0f505bebc5c2e831e7",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/agents/claude",
-   "sha256": "5929e679e223b08726d4efb023e3c772b07c2bae4031eb47b4fb34ae83db9a18",
+   "sha256": "c80835b97dc9b1436f5e028476723c21c0df3ab36f591b3e19264a060bfa6d27",
    "tier": "official",
    "withdrawn": false,
    "about": "Anthropic's coding agent, Claude Code, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with a Claude account, from its page or in its own terminal.",
@@ -1494,21 +1541,15 @@
      "at": "2026-12-18",
      "result": "eed267a8ce5d1abbb3f6cd114b4238064af2559d4d178e91ce72ef6408778e05"
     }
-   },
-   "proof": {
-    "walk": "agent-walk/2",
-    "aerieos": "0.9.0-dev.7594+1ffe417",
-    "at": "2026-12-18",
-    "result": "eed267a8ce5d1abbb3f6cd114b4238064af2559d4d178e91ce72ef6408778e05"
    }
   },
   {
    "name": "codex",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "a9d2fd8186201a67a09ebd0f505bebc5c2e831e7",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/agents/codex",
-   "sha256": "b3d642725960e0a2a8920f4c963406e5e52dcff6502f682d0efde1a925260d5a",
+   "sha256": "41469f67c4268e086bb3d8b8ca2b7e2d09f9d058b1f854dd84520c3467a18c1f",
    "tier": "official",
    "withdrawn": false,
    "about": "OpenAI's coding agent, Codex CLI, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with a ChatGPT account, from its page or in its own terminal, or runs on an OpenAI API key.",
@@ -1571,21 +1612,15 @@
      "at": "2026-12-18",
      "result": "eab819e2ecabd64e320ae0ac519acc103c3adb5fd06db8767cf8f0e7a3ac1742"
     }
-   },
-   "proof": {
-    "walk": "agent-walk/2",
-    "aerieos": "0.9.0-dev.7594+1ffe417",
-    "at": "2026-12-18",
-    "result": "eab819e2ecabd64e320ae0ac519acc103c3adb5fd06db8767cf8f0e7a3ac1742"
    }
   },
   {
    "name": "copilot",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "a9d2fd8186201a67a09ebd0f505bebc5c2e831e7",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/agents/copilot",
-   "sha256": "93d41ea68c7db48cd24c20083eb35f98869970f30a5d999771949dbd653a7c27",
+   "sha256": "a6c5de9d6a53323dac1111348ec9fa6521faac0c038476e296a848ddea00d9bd",
    "tier": "official",
    "withdrawn": false,
    "about": "GitHub's coding agent, Copilot CLI, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with a GitHub account, from its page or in its own terminal.",
@@ -1646,21 +1681,15 @@
      "at": "2026-12-18",
      "result": "a1bbc19348c5285fc2e38de46f0ffc4fe376065fc4a631e4605200d0fcf6b815"
     }
-   },
-   "proof": {
-    "walk": "agent-walk/2",
-    "aerieos": "0.9.0-dev.7594+1ffe417",
-    "at": "2026-12-18",
-    "result": "a1bbc19348c5285fc2e38de46f0ffc4fe376065fc4a631e4605200d0fcf6b815"
    }
   },
   {
    "name": "grok",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "5b893a783b3d2e493421f8c09f9abb85244bc690",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/agents/grok",
-   "sha256": "35526793ce18c785cf67bb05f87573f907d16b4a9a59408b3cbada8a08ea0033",
+   "sha256": "a5dd24caa884dd6cd1d1941b58852f9d0dbbf7ccb7b090ee8fff6b57b6911182",
    "tier": "official",
    "withdrawn": false,
    "about": "xAI's coding agent, Grok Build, as a session's agent: handed the briefing and held by AerieOS's guards through its own hooks. It signs in with an xAI account, from its page or in its own terminal, or runs on an xAI API key.",
@@ -1733,21 +1762,15 @@
      "at": "2026-12-22",
      "result": "2b8c90ddb8f07e5461d2b0e16c0abc58667aee82314ff23d7716026547941003"
     }
-   },
-   "proof": {
-    "walk": "agent-walk/2",
-    "aerieos": "0.9.0-dev.7811+cd879c1",
-    "at": "2026-12-22",
-    "result": "2b8c90ddb8f07e5461d2b0e16c0abc58667aee82314ff23d7716026547941003"
    }
   },
   {
    "name": "open",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "a9d2fd8186201a67a09ebd0f505bebc5c2e831e7",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/agents/open",
-   "sha256": "cf2b02aa9a71033b310c7cab102ceb02ab2def7be07da9a1a2382e5aef8f8379",
+   "sha256": "911443d9d172c3fb5d6599a137d5fe272cade39cd4c4abc73dd29c5a4df5112e",
    "tier": "official",
    "withdrawn": false,
    "about": "OpenCode, as a session's agent on the models of the space's own model router: handed the briefing and held by AerieOS's guards through a plugin of AerieOS's.",
@@ -1798,9 +1821,9 @@
    "name": "model-router",
    "kind": "service",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "3317fb08363b76fc13349dedcefad3e641f92dbc",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/services/model-router",
-   "sha256": "3e3d3dd2305ad8df23c05d399f183880aa89003ad22d55ed923198f4d396a093",
+   "sha256": "635a9ac60899905645158f2ed4a5216b6b384a7af1aa4761661bbc29f451380d",
    "tier": "official",
    "withdrawn": false,
    "about": "LiteLLM on this node holding your provider keys, Ollama beside it where you turn it on, offered to the spaces you allow: each is handed its address and a key of its own at a session's start, so its spend is its own. What Start's Any model runs through.",
@@ -1822,13 +1845,14 @@
     "walk": "service-walk/1",
     "aerieos": "0.9.0-dev.7446+a941a73",
     "at": "2026-12-15",
-    "result": "f7d31f1aabbd2438c3f451794b7ed1619c8469068b27ff835608e8d15819e7f5"
+    "result": "f7d31f1aabbd2438c3f451794b7ed1619c8469068b27ff835608e8d15819e7f5",
+    "of": "3317fb08363b76fc13349dedcefad3e641f92dbc"
    },
    "proven": {
     "format": 5,
     "framework": "5.1",
-    "commit": "3317fb08363b76fc13349dedcefad3e641f92dbc",
-    "sha256": "3e3d3dd2305ad8df23c05d399f183880aa89003ad22d55ed923198f4d396a093",
+    "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
+    "sha256": "635a9ac60899905645158f2ed4a5216b6b384a7af1aa4761661bbc29f451380d",
     "platforms": [
      "linux/amd64",
      "linux/arm64"
@@ -1839,7 +1863,8 @@
      "walk": "service-walk/1",
      "aerieos": "0.9.0-dev.7446+a941a73",
      "at": "2026-12-15",
-     "result": "f7d31f1aabbd2438c3f451794b7ed1619c8469068b27ff835608e8d15819e7f5"
+     "result": "f7d31f1aabbd2438c3f451794b7ed1619c8469068b27ff835608e8d15819e7f5",
+     "of": "3317fb08363b76fc13349dedcefad3e641f92dbc"
     }
    }
   },
@@ -1847,9 +1872,9 @@
    "name": "nginx",
    "kind": "service",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "3317fb08363b76fc13349dedcefad3e641f92dbc",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/services/nginx",
-   "sha256": "7b4c8c6284033198ae5b9be50f38d50136836d0d075a8e16fd6998de86b09913",
+   "sha256": "95a7fe161379aca6521b350848097c012551288142f2783df0ffb7bb46a4010e",
    "tier": "official",
    "withdrawn": false,
    "about": "nginx on this node in front of its containers: a hostname routed to a container's port, with a certificate of your own or one from Let's Encrypt kept renewed. Its routes and certificates are on its own page, opened from Installed.",
@@ -1870,13 +1895,14 @@
     "walk": "service-walk/1",
     "aerieos": "0.9.0-dev.7432+2bad746.dirty",
     "at": "2026-12-15",
-    "result": "b857c8af0fd4a873c12dc85498add392fd7d3b1977879deb3c6512aa6da0a5d6"
+    "result": "b857c8af0fd4a873c12dc85498add392fd7d3b1977879deb3c6512aa6da0a5d6",
+    "of": "3317fb08363b76fc13349dedcefad3e641f92dbc"
    },
    "proven": {
     "format": 5,
     "framework": "5.1",
-    "commit": "3317fb08363b76fc13349dedcefad3e641f92dbc",
-    "sha256": "7b4c8c6284033198ae5b9be50f38d50136836d0d075a8e16fd6998de86b09913",
+    "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
+    "sha256": "95a7fe161379aca6521b350848097c012551288142f2783df0ffb7bb46a4010e",
     "platforms": [
      "linux/amd64",
      "linux/arm64"
@@ -1886,7 +1912,8 @@
      "walk": "service-walk/1",
      "aerieos": "0.9.0-dev.7432+2bad746.dirty",
      "at": "2026-12-15",
-     "result": "b857c8af0fd4a873c12dc85498add392fd7d3b1977879deb3c6512aa6da0a5d6"
+     "result": "b857c8af0fd4a873c12dc85498add392fd7d3b1977879deb3c6512aa6da0a5d6",
+     "of": "3317fb08363b76fc13349dedcefad3e641f92dbc"
     }
    }
   },
@@ -2481,9 +2508,9 @@
    "name": "nextcloud",
    "kind": "app",
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "11c8c7625eef66587ae682a368849aa80ff59cdf",
+   "commit": "4e935861bcd63e5d1d0cfef41c91ee79ae8701a1",
    "path": "packs/apps/nextcloud",
-   "sha256": "e79160dd3f36318e6f51855b26c1cec9055b7793cbe1c19819c7e2a1f7842f7f",
+   "sha256": "fe0bcc163a1bb3f2bface3366e46e71b6b3ce4707a5d8ca0d66e32accd62f41c",
    "tier": "aerie",
    "withdrawn": false,
    "about": "Files, calendars and contacts with its apps, on a database of its own. Its admin account is made as it first starts.",
