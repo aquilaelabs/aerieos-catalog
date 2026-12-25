@@ -15,7 +15,7 @@ index is signed by AerieOS's maintainers.
 | Kind | Where | What it is |
 |---|---|---|
 | Toolchains | `packs/official` | What builds and tests need: JDK, Node, Python, Rust, Go, the Android tools and more. |
-| Coding agents | `packs/agents`, `packs/aerie` | Claude Code, Codex, Copilot, Grok and OpenCode, which AerieOS carries, and Gemini, each with how it is installed, briefed, guarded and signed in. |
+| Coding agents | `packs/agents`, `packs/aerie` | Claude Code, Codex, Copilot, Grok, OpenCode and Gemini, each with how it is installed, briefed, guarded and signed in. None comes with AerieOS: an install adds one from its Library. |
 | Services | `packs/services` | What a machine runs for its spaces, like the model router. |
 | Docker apps | `packs/apps` | Jellyfin, Plex, Immich, Nextcloud, Home Assistant and others, every image named by its digest. |
 

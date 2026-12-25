@@ -65,16 +65,17 @@
   job reads, a second opens the pull request where the check passed, a
   third comments ([Submitting a pack](submitting.md)).
 - `packs/official/NAME`, `packs/agents/NAME` and `packs/services/NAME`:
-  every toolchain, coding agent and service AerieOS ships, as a pack in
-  bbtool.json's format. The toolchains' and the services' folders are
-  written by AerieOS's `tools/packs-export.py --catalog` from its own
-  tables so the two cannot drift; a coding agent's is a whole pack kept by
-  hand in AerieOS (`packs/agents/NAME`: its manifest with its install and
-  verify scripts) and copied here by the same tool. Each has an entry in
+  every toolchain and service AerieOS ships, and every coding agent its
+  maintainers keep, as a pack in bbtool.json's format. The toolchains' and
+  the services' folders are written by AerieOS's `tools/packs-export.py
+  --catalog` from its own tables so the two cannot drift; a coding agent's
+  is a whole pack kept by hand here (`packs/agents/NAME`: its manifest
+  with its install and verify scripts), since no AerieOS release carries
+  one: an install adds it from its Library. Each has an entry in
   the index at tier `official`, pinned to this repository's commit with
   its folder as `path` and the sha256 of `git archive --format=tar COMMIT
-  PATH`. An install lists them on its Library as the shipped things they
-  are, and the index says which commit of the catalog vetted them. A
+  PATH`. An install lists them on its Library as packaged by Aerie,
+  and the index says which commit of the catalog vetted them. A
   coding agent is installed as every pack is, by the declared downloads
   and the steps at the top of its manifest, and its `agent` block says how
   it is launched, hooked and signed in. So a vendor's changed download, a

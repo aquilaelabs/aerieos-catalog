@@ -7,7 +7,4 @@
 # promise to its installs and the older pins only it needed. Served are the
 # stable releases of the two newest minor lines and the newest dev build;
 # the tool takes the rest off as a release is listed.
-v0.9.0-dev.7385
-v0.9.0-dev.7467
-v0.9.0-dev.7528
-v0.9.0-dev.7546
+v0.9.0-dev.7862
