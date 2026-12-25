@@ -5,7 +5,7 @@ words:
 
 | On the card | `tier` | What it is |
 |---|---|---|
-| Packaged by Aerie | `official` | One of the toolchains, coding agents and services AerieOS ships, as a pack (`packs/official`, `packs/agents`, `packs/services`). |
+| Packaged by Aerie | `official` | One of the toolchains and services AerieOS ships, or a coding agent its maintainers keep here, as a pack (`packs/official`, `packs/agents`, `packs/services`). |
 | Packaged by Aerie | `aerie` | A pack AerieOS's maintainers wrote, for somebody else's tool or an app; it lives in this repository (`packs/aerie`, `packs/apps`). |
 | Verified | `verified` | A vendor's own pack, in a repository of a vendor `verified-vendors.json` lists: a shorter list than vetted, since the maintainers have checked who the vendor is. |
 | Vetted | `vetted` | Anybody's pack, reviewed by the maintainers. |
