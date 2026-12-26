@@ -169,10 +169,6 @@
    "respawn": [
     "--continue"
    ],
-   "more_dirs": [
-    "--add-dir",
-    "{dir}"
-   ],
    "resume": {
     "args": [
      "--conversation",
