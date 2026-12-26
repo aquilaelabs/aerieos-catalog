@@ -10,7 +10,7 @@
  },
  "proofs": true,
  "version": 1,
- "generated": "2026-12-25T10:41:37Z",
+ "generated": "2026-12-26T19:54:47Z",
  "packs": [
   {
    "name": "jdk",
@@ -2037,9 +2037,9 @@
    "name": "gemini",
    "agent": true,
    "url": "https://github.com/aquilaelabs/aerieos-catalog",
-   "commit": "3f5bd30c73641f3da034b21758c69772ea89d4aa",
+   "commit": "7bf154a75af445a1dd612b7b0a99f151979fb885",
    "path": "packs/aerie/gemini",
-   "sha256": "7dd9ceb30e9832ec7a9ca86d606b5eb191124c49da0196c85240e701c5523446",
+   "sha256": "e7f79a3237e2fafaa1660de177b850489e92177e6e95fe099bd1d9e595fb36ee",
    "tier": "aerie",
    "withdrawn": false,
    "about": "Google's coding agent, Antigravity CLI (agy), as a session's agent: handed the briefing and held by the same guards through its own hooks. It signs in with a Google account, from its page or in its own terminal, or runs on a Gemini API key.",
@@ -2091,17 +2091,11 @@
      ]
     }
    ],
-   "proof": {
-    "walk": "agent-walk/2",
-    "aerieos": "0.9.0-dev.7601+691e056",
-    "at": "2026-12-18",
-    "result": "3463804a937d472fcef3e6509488d8f7ff874e543bfff5939d163f712812bade"
-   },
    "proven": {
     "format": 8,
     "framework": "8.11",
-    "commit": "3f5bd30c73641f3da034b21758c69772ea89d4aa",
-    "sha256": "7dd9ceb30e9832ec7a9ca86d606b5eb191124c49da0196c85240e701c5523446",
+    "commit": "7bf154a75af445a1dd612b7b0a99f151979fb885",
+    "sha256": "e7f79a3237e2fafaa1660de177b850489e92177e6e95fe099bd1d9e595fb36ee",
     "platforms": [
      "linux/amd64",
      "linux/arm64"
@@ -2110,10 +2104,16 @@
     "held": "pinned",
     "proof": {
      "walk": "agent-walk/2",
-     "aerieos": "0.9.0-dev.7601+691e056",
-     "at": "2026-12-18",
-     "result": "3463804a937d472fcef3e6509488d8f7ff874e543bfff5939d163f712812bade"
+     "aerieos": "0.9.0-dev.7941+5488092.dirty",
+     "at": "2026-12-26",
+     "result": "4d6805ac7e068254cbaa92709bf518bd24741e748f819c8a1239e64ae26df3cf"
     }
+   },
+   "proof": {
+    "walk": "agent-walk/2",
+    "aerieos": "0.9.0-dev.7941+5488092.dirty",
+    "at": "2026-12-26",
+    "result": "4d6805ac7e068254cbaa92709bf518bd24741e748f819c8a1239e64ae26df3cf"
    }
   },
   {
