@@ -135,6 +135,11 @@ class Shape(unittest.TestCase):
         self.assertEqual(self.bad(entry(held="installer", online="Its installer downloads the rest from its vendor.")), [])
         self.assertEqual(self.bad(entry(kind="app", format=5, framework="5.2"), formats={"5": "0.9.0"}), [])
 
+    def test_every_kind_an_entry_is_written_with_is_taken(self):
+        for kind in ("app", "service", "agent", "toolchain", "skills"):
+            self.assertEqual(self.bad(entry(kind=kind)), [], kind)
+        self.assertTrue(any("kind is app" in e for e in self.bad(entry(kind="theme"))))
+
     def test_nothing_offered_is_open_or_says_no_word(self):
         self.assertTrue(any("held is open" in b for b in self.bad(entry(held="open"))))
         gone = entry()
