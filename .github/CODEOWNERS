@@ -12,6 +12,9 @@
 /follows.json           @aquilae-dev
 /makers.json            @aquilae-dev
 /pin-waits.json         @aquilae-dev
+# The options a program takes that its help leaves out, vouched for by hand:
+# the check of an entry's words passes over each one named here.
+/options-unlisted.json  @aquilae-dev
 /templates/             @aquilae-dev
 /tools/                 @aquilae-dev
 /.github/               @aquilae-dev

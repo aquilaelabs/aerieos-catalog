@@ -679,6 +679,18 @@ class Release(unittest.TestCase):
         with open(os.path.join(self.d, "aerieos-releases"), encoding="utf-8") as f:
             self.assertEqual(f.read(), before)
 
+    def test_the_workflow_an_author_copies_names_a_release_that_is_listed(self):
+        p = os.path.join(self.d, "templates", "follow-pins.yml")
+        os.makedirs(os.path.dirname(p))
+        body = 'env:\n  PACK: "."\n  AERIEOS: v0.8.0\nsteps:\n  - ref: ${{ env.AERIEOS }}   # AERIEOS: by its tag\n'
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(body)
+        code, out = self.run_tool("v0.9.0-dev.5700")
+        self.assertEqual(code, 0, out)
+        self.assertIn("templates/follow-pins.yml runs the pin tool of v0.9.0-dev.5700", out)
+        with open(p, encoding="utf-8") as f:
+            self.assertEqual(f.read(), body.replace("v0.8.0", "v0.9.0-dev.5700"))
+
     def test_the_first_release(self):
         code, out = self.run_tool("v0.9.0-dev.5700")
         self.assertEqual(code, 0, out)
