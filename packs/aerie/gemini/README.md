@@ -5,7 +5,9 @@ Google account's Gemini runs since June 2026. Like every coding agent,
 it comes from the catalog: this pack brings its program and its adapter (AerieOS's
 docs/tool-packs.md, "A coding agent of your own"). Installed from the
 Library on a node, Start offers Gemini there like any other agent. It needs
-an AerieOS that reads pack format 5.
+an AerieOS that reads pack framework 8.12; an earlier one installs the pin
+before it. Google publishes it for glibc systems, so a node on musl (Alpine)
+cannot run it.
 
 - **The program** is a declared download (`install.fetch` in `bbtool.json`):
   the archive of one release for each platform, from Google's own storage,
@@ -15,7 +17,16 @@ an AerieOS that reads pack format 5.
   catalog: the manifest says where Google states the newest release and its
   sha512 (`track`, `found`), which the tool that proposes a pin reads and
   no install does. The copy a session runs is the node's, which a session
-  cannot write, so its own background updater changes nothing that runs.
+  cannot write, and its own background updater is switched off
+  (`AGY_CLI_DISABLE_AUTO_UPDATE`).
+- **Its folders**: a session is given its own tree alone, since the program
+  runs a command in the first of its folders by name. In a space of several
+  repositories its own setting lets it read and edit the others
+  (`allowNonWorkspaceAccess`), for that session only. Each session runs its
+  own server (`--no-server`), never one shared with another, whose hooks
+  would answer for the wrong session.
+- **Skills** a space's packs carry are placed in `~/.gemini/config/skills`,
+  where it reads them.
 - **The briefing** is put into the conversation as a system message by its
   own hook when a conversation starts, and again on the first prompt after
   a restart changed it. Antigravity CLI has no option for one, and its
@@ -34,7 +45,8 @@ an AerieOS that reads pack format 5.
   and always if you prefer, the first session shows the link in its
   terminal and the code is pasted back there. The sign-in is kept in
   `~/.gemini/antigravity-cli/antigravity-oauth-token-unified` in your home on that
-  node. A `GEMINI_API_KEY` in the session's environment, with
+  node, and the copy the program writes beside it is removed once that one
+  is sealed. Sign out ends it with Google (`agy logout`) and removes both. A `GEMINI_API_KEY` in the session's environment, with
   `"modelProvider": "gemini"` in `~/.gemini/antigravity-cli/settings.json`,
   runs it on a key instead.
 

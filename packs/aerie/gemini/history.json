@@ -1,6 +1,25 @@
 {
  "history": [
   {
+   "on": "2026-12-27",
+   "version": "1.6.4-4620199824064512",
+   "was": "1.5.30-6546581994995712",
+   "moved": [
+    {
+     "what": "dl/cli.tar.gz for linux/amd64",
+     "from": "1.5.30-6546581994995712 716f4af3c714",
+     "to": "1.6.4-4620199824064512 67034c90fbd8"
+    },
+    {
+     "what": "dl/cli.tar.gz for linux/arm64",
+     "from": "1.5.30-6546581994995712 7e03cd5ba796",
+     "to": "1.6.4-4620199824064512 eeade1b2b4f1"
+    }
+   ],
+   "says": "Skills packs reach a Gemini session. In a space of several repositories it reads and edits the others without asking. Its page says who is signed in, and signing out leaves no sign-in behind. Google no longer publishes a build for musl (Alpine), so it is offered on glibc systems alone.",
+   "after": "7bf154a75af445a1dd612b7b0a99f151979fb885"
+  },
+  {
    "on": "2026-12-13",
    "version": "1.5.30-6546581994995712",
    "was": "1.5.27-6126849739325440",
