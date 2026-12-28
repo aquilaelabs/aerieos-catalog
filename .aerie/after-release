@@ -27,7 +27,7 @@ fi
 if ! grep -qx "$tag" aerieos-releases; then
     git merge -q --no-edit origin/main || { git merge --abort; echo "main does not merge into $branch cleanly: merge it by hand, then follow again"; exit 1; }
     python3 -I tools/aerieos-release.py "$tag" --aerieos "$AERIE_RELEASE_TREE"
-    git add aerieos-releases index.json
+    git add aerieos-releases index.json templates/follow-pins.yml
     git commit -q -m "AerieOS $tag is listed beside the releases the catalog serves"
     # Named whole: a branch that follows main upstream is refused by a bare push.
     aerie git push origin "HEAD:refs/heads/$branch" >/dev/null
