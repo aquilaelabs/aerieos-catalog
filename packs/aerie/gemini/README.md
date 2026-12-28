@@ -46,7 +46,12 @@ cannot run it.
   terminal and the code is pasted back there. The sign-in is kept in
   `~/.gemini/antigravity-cli/antigravity-oauth-token-unified` in your home on that
   node, and the copy the program writes beside it is removed once that one
-  is sealed. Sign out ends it with Google (`agy logout`) and removes both. A `GEMINI_API_KEY` in the session's environment, with
+  is sealed. From 1.6.4 the program reads that file only where the marker of
+  its unified sign-in stands beside it (`antigravity-oauth-token-unified-session`,
+  empty), and looks for the earlier name otherwise: an account signed in
+  before the program wrote the marker read as signed out after the update.
+  The pack names the marker, and an AerieOS that reads that (the framework's
+  8.14) makes it before the program is asked or run. Sign out ends it with Google (`agy logout`) and removes both. A `GEMINI_API_KEY` in the session's environment, with
   `"modelProvider": "gemini"` in `~/.gemini/antigravity-cli/settings.json`,
   runs it on a key instead.
 
