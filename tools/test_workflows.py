@@ -65,6 +65,16 @@ def scripts(name):
     return out
 
 
+class Template(unittest.TestCase):
+    def test_the_release_an_author_is_told_to_run_is_one_the_catalog_serves(self):
+        # One no longer published has no tag to check out: every copy of the
+        # workflow made since failed at its first step.
+        with open(os.path.join(ROOT, "templates", "follow-pins.yml"), encoding="utf-8") as f:
+            named = re.search(r"^\s+AERIEOS: (\S+)$", f.read(), re.M).group(1)
+        with open(os.path.join(ROOT, "aerieos-releases"), encoding="utf-8") as f:
+            self.assertIn(named, [ln.strip() for ln in f if not ln.startswith("#")])
+
+
 class Every(unittest.TestCase):
     """What holds for every workflow."""
 

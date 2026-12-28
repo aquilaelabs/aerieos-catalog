@@ -201,8 +201,9 @@ def check_index(d, dated=True):
             bad.append(f"{where}.format is the pack format its manifest is written in, a whole number from 1")
         if "framework" in p and not (isinstance(p["framework"], str) and re.fullmatch(r"[1-9]\d{0,3}\.\d{1,4}", p["framework"])):
             bad.append(f"{where}.framework is the framework version its manifest is written for, as \"5.2\"")
-        if p.get("kind", "pack") not in ("pack", "app", "service"):
-            bad.append(f"{where}.kind is app for a Docker app, service for one of AerieOS's own services, and left out for a pack")
+        if p.get("kind", "pack") not in ("pack", "app", "service", "agent", "toolchain", "skills"):
+            bad.append(f"{where}.kind is app for a Docker app, service for one of AerieOS's own services, agent, toolchain or skills for a pack that is "
+                       "one of those, and left out for a tool pack")
         # What its downloads are held to, and the same of each older pin:
         # nothing that is offered is open, or says no word.
         offered = p.get("withdrawn") is not True

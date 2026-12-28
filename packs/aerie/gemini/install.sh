@@ -9,15 +9,17 @@
 set -eu
 
 dir="$(cd "$(dirname "$0")" && pwd)"
-# A musl system (Alpine) cannot load the glibc build. Its own archive is
-# declared beside the other and is here only on such a machine.
+# Google publishes no build for a musl system (Alpine), and its own installer
+# refuses one: the glibc build cannot load there, so that is said here.
+for musl in /lib/ld-musl-*.so.1; do
+    [ ! -e "$musl" ] || { echo "Antigravity CLI needs a glibc system: Google publishes no build for musl (Alpine)" >&2; exit 1; }
+done
 archive="$dir/dl/cli.tar.gz"
-if [ -f "$dir/dl/cli-musl.tar.gz" ]; then archive="$dir/dl/cli-musl.tar.gz"; fi
 [ -f "$archive" ] || { echo "the archive this pack declares for this machine is not at $archive" >&2; exit 1; }
 
 mkdir -p "$dir/bin"
 tar -xzf "$archive" -C "$dir/bin" antigravity
 mv -f "$dir/bin/antigravity" "$dir/bin/agy"
 chmod 0755 "$dir/bin/agy"
-rm -f "$dir/dl/cli.tar.gz" "$dir/dl/cli-musl.tar.gz"
+rm -f "$dir/dl/cli.tar.gz"
 echo "Antigravity CLI is at $dir/bin/agy"

@@ -16,6 +16,11 @@ out. It does the two things only a release's version can:
     brought, whether an entry is written in them yet or not, and an entry
     that arrives later in one of them needs nothing more.
 
+The workflow a pack's author copies to follow their own tool's releases
+(templates/follow-pins.yml) names the release whose pin tool it runs: it is
+moved to the newest one listed, so a copy taken today checks out a release
+that is there.
+
 The pack format TAG reads is read from AerieOS itself, at TAG: a checkout
 tools/aerieos-checkouts.sh makes, or DIR where one is named (taken as TAG's
 on the word of whoever names it). A format the index uses that TAG does not
@@ -49,6 +54,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get("CATALOG_ROOT") or os.path.dirname(HERE)
 RELEASES, INDEX = os.path.join(ROOT, "aerieos-releases"), os.path.join(ROOT, "index.json")
+FOLLOW = os.path.join(ROOT, "templates", "follow-pins.yml")
+FOLLOWS = re.compile(r"^(\s+AERIEOS: )v[0-9A-Za-z.-]+$", re.M)
 TAG = re.compile(r"v\d{1,4}\.\d{1,4}\.\d{1,4}(-[0-9A-Za-z]+(\.[0-9A-Za-z]+){0,3})?")
 
 # What aerieos-releases says above the releases it lists, written here so
@@ -231,6 +238,14 @@ def main(argv):
     print(f"{a.tag} is listed" if a.tag not in was else f"{a.tag} was listed already")
     with open(RELEASES, "w", encoding="utf-8") as f:
         f.write(releases_text(tags))
+    if os.path.isfile(FOLLOW):
+        with open(FOLLOW, encoding="utf-8") as f:
+            had = f.read()
+        now = FOLLOWS.sub(rf"\g<1>{tags[-1]}", had)
+        if now != had:
+            with open(FOLLOW, "w", encoding="utf-8") as f:
+                f.write(now)
+            print(f"templates/follow-pins.yml runs the pin tool of {tags[-1]}")
     for ln in said:
         print(ln)
     if formats != d.get("formats"):
