@@ -93,94 +93,94 @@
  "install": {
   "fetch": [
    {
-    "found": {
-     "from": "github-asset"
-    },
-    "platform": "linux/amd64",
-    "sha256": "44fb9fb3de611c98ea42a1f5b5fc016952044f69afafd392b86f867b64291def",
-    "to": "dl/opencode.tar.gz",
-    "track": {
-     "repo": "anomalyco/opencode",
-     "resolver": "github-release",
-     "trim_prefix": "v"
-    },
+    "sha256": "528ca8f31e1260ac12e3a1898227637fec5254fd0286f0b56dbe740b8ba87217",
     "url": "https://github.com/anomalyco/opencode/releases/download/v{version}/opencode-linux-x64.tar.gz",
-    "version": "2.5.1"
-   },
-   {
-    "found": {
-     "from": "github-asset"
-    },
-    "platform": "linux/amd64",
-    "sha256": "44fb9fb3de611c98ea42a1f5b5fc016952044f69afafd392b86f867b64291def",
-    "to": "dl/opencode-baseline.tar.gz",
-    "track": {
-     "repo": "anomalyco/opencode",
-     "resolver": "github-release",
-     "trim_prefix": "v"
-    },
-    "url": "https://github.com/anomalyco/opencode/releases/download/v{version}/opencode-linux-x64-baseline.tar.gz",
-    "version": "2.5.1"
-   },
-   {
-    "found": {
-     "from": "github-asset"
-    },
-    "platform": "linux/arm64",
-    "sha256": "6afc1b953127381518082622e338aec53d4f11f4840d99c3123e3b8845f23372",
+    "version": "2.6.7",
     "to": "dl/opencode.tar.gz",
+    "platform": "linux/amd64",
     "track": {
      "repo": "anomalyco/opencode",
      "resolver": "github-release",
      "trim_prefix": "v"
     },
+    "found": {
+     "from": "github-asset"
+    }
+   },
+   {
+    "sha256": "528ca8f31e1260ac12e3a1898227637fec5254fd0286f0b56dbe740b8ba87217",
+    "url": "https://github.com/anomalyco/opencode/releases/download/v{version}/opencode-linux-x64-baseline.tar.gz",
+    "version": "2.6.7",
+    "to": "dl/opencode-baseline.tar.gz",
+    "platform": "linux/amd64",
+    "track": {
+     "repo": "anomalyco/opencode",
+     "resolver": "github-release",
+     "trim_prefix": "v"
+    },
+    "found": {
+     "from": "github-asset"
+    }
+   },
+   {
+    "sha256": "0dfa90d9c80b232d017b6d14432306e47ed491eb9e99efdf2a8c2b4e261ee184",
     "url": "https://github.com/anomalyco/opencode/releases/download/v{version}/opencode-linux-arm64.tar.gz",
-    "version": "2.5.1"
-   },
-   {
-    "found": {
-     "from": "github-asset"
-    },
-    "platform": "linux-musl/amd64",
-    "sha256": "f63eb18f629813fa5a79585c054964bbb85d28423a70ca2602d1949b43c16ed2",
-    "to": "dl/opencode-musl.tar.gz",
+    "version": "2.6.7",
+    "to": "dl/opencode.tar.gz",
+    "platform": "linux/arm64",
     "track": {
      "repo": "anomalyco/opencode",
      "resolver": "github-release",
      "trim_prefix": "v"
     },
+    "found": {
+     "from": "github-asset"
+    }
+   },
+   {
+    "sha256": "18c3cc58bf2b81da9722d435e7af45609d194b3a504dc2cbf5806785176451a6",
     "url": "https://github.com/anomalyco/opencode/releases/download/v{version}/opencode-linux-x64-musl.tar.gz",
-    "version": "2.5.1"
-   },
-   {
-    "found": {
-     "from": "github-asset"
-    },
-    "platform": "linux-musl/amd64",
-    "sha256": "f63eb18f629813fa5a79585c054964bbb85d28423a70ca2602d1949b43c16ed2",
-    "to": "dl/opencode-baseline-musl.tar.gz",
-    "track": {
-     "repo": "anomalyco/opencode",
-     "resolver": "github-release",
-     "trim_prefix": "v"
-    },
-    "url": "https://github.com/anomalyco/opencode/releases/download/v{version}/opencode-linux-x64-baseline-musl.tar.gz",
-    "version": "2.5.1"
-   },
-   {
-    "found": {
-     "from": "github-asset"
-    },
-    "platform": "linux-musl/arm64",
-    "sha256": "befa94dd732dbb13cfc10c01bb5c84cba25885ee82b4fa8edf656d6958ff96d7",
+    "version": "2.6.7",
     "to": "dl/opencode-musl.tar.gz",
+    "platform": "linux-musl/amd64",
     "track": {
      "repo": "anomalyco/opencode",
      "resolver": "github-release",
      "trim_prefix": "v"
     },
+    "found": {
+     "from": "github-asset"
+    }
+   },
+   {
+    "sha256": "18c3cc58bf2b81da9722d435e7af45609d194b3a504dc2cbf5806785176451a6",
+    "url": "https://github.com/anomalyco/opencode/releases/download/v{version}/opencode-linux-x64-baseline-musl.tar.gz",
+    "version": "2.6.7",
+    "to": "dl/opencode-baseline-musl.tar.gz",
+    "platform": "linux-musl/amd64",
+    "track": {
+     "repo": "anomalyco/opencode",
+     "resolver": "github-release",
+     "trim_prefix": "v"
+    },
+    "found": {
+     "from": "github-asset"
+    }
+   },
+   {
+    "sha256": "5395ecbc685f6ead39d783c8fbb9cbdd0fbbd09b6435283e1ca7cb15f96074cc",
     "url": "https://github.com/anomalyco/opencode/releases/download/v{version}/opencode-linux-arm64-musl.tar.gz",
-    "version": "2.5.1"
+    "version": "2.6.7",
+    "to": "dl/opencode-musl.tar.gz",
+    "platform": "linux-musl/arm64",
+    "track": {
+     "repo": "anomalyco/opencode",
+     "resolver": "github-release",
+     "trim_prefix": "v"
+    },
+    "found": {
+     "from": "github-asset"
+    }
    }
   ],
   "steps": [
