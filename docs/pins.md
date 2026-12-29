@@ -48,11 +48,14 @@ job's pull request for a maintainer:
   `tools/moved-pins.py` before the job with the key is handed anything and
   again over exactly what is pushed: a version, a digest, a lock's files,
   an image's digest under the name and tag it had, a download from a host
-  the pack already downloaded from into a folder it already wrote to, and
+  the pack already downloaded from into a folder it already wrote to (and,
+  for a download the pack names by its address, from the same place on
+  that host: the address moves only where a version or a digest stands in
+  it, so another repository, package or bucket is more than a pin), and
   the index's entry pinning the new commit; and beside it one entry more
   at the top of the pack's history, in the shape the tool writes, its
   address the one the pack's own manifest gives for that version's notes.
-  A step, a new host, what an agent may do, another tag, a tool, a
+  A step, a new host, another place on a host, what an agent may do, another tag, a tool, a
   workflow, or a history rewritten is more than that.
 - **Its image scans no worse.** Trivy, the scanner AerieOS ships, named by
   its digest (`tools/scan-image.txt`), reads the image at the new digest

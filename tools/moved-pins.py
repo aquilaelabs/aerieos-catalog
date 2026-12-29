@@ -37,7 +37,10 @@ What passes, and nothing else:
     pack already downloaded from, over https, lands in a folder it already
     wrote to, and is otherwise one of the downloads it was (its platform,
     how its newer version is found), as many as there were but for a
-    lock's own files. Every other word is as it was: the
+    lock's own files; a download the pack names by its address comes
+    from the place it did, its address moved only where a version or a
+    digest stands in it (another repository, package or bucket on the
+    same host is another download). Every other word is as it was: the
     steps, the variables, what an agent may do, what a service is given;
   - in a compose file: an image's digest, on its own line, under the name
     and tag it had;
@@ -111,6 +114,20 @@ def _host(url):
     return (u.hostname or "").lower() if u.scheme == "https" else ""
 
 
+def _shape(url):
+    """An address with what a version moves in it taken out: its host, and
+    its path with each digest and each run of digits one mark. A release at
+    v1.2 and the same at v1.10 are one shape, and another repository on the
+    same host is another: github.com, a registry and a bucket's host each
+    serve everybody, so the host alone says nothing of whose download it is."""
+    try:
+        u = urllib.parse.urlsplit(url)
+    except ValueError:
+        return ""
+    path = re.sub(r"(?<![0-9A-Za-z])(?=[0-9a-f]*[0-9])[0-9a-f]{7,64}(?![0-9A-Za-z])", "0", u.path)
+    return (u.hostname or "").lower() + re.sub(r"[0-9]+", "0", path) + ("?" if u.query else "")
+
+
 def _form(d):
     """Which download one is: everything of it but its pin."""
     return json.dumps({k: v for k, v in d.items() if k not in PINNED}, sort_keys=True)
@@ -132,6 +149,12 @@ def _fetch(old, new, path, why, moved, locked):
     lock_old = {_form(d) for d in old if loose(d)}
     if any(_form(d) not in lock_old for d in new if loose(d)):
         why.append(f"{path}: a file with no way of its own to be found, where the pack had none like it")
+    # A download the pack names stays at the place it was, at another
+    # version: its address may move only in what a version moves.
+    shapes = {(_form(d), _shape(str(d.get("url") or ""))) for d in old if not loose(d)}
+    for d in new:
+        if not loose(d) and (_form(d), _shape(str(d.get("url") or ""))) not in shapes:
+            why.append(f"{path}: {str(d.get('url') or '')[:100]} is not where the pack downloaded this from, at another version")
     if sum(1 for d in old if "sha256" not in d) != sum(1 for d in new if "sha256" not in d):
         why.append(f"{path}: a download gained or lost its sha256")
     for d in new:
