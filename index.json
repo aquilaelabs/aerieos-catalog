@@ -2090,9 +2090,9 @@
    ],
    "proven": {
     "format": 8,
-    "framework": "8.12",
-    "commit": "61363381f6dd8636e80c78b722ef010995047442",
-    "sha256": "38402c85d892a1ea93e128076e5e5bcc76f5fb8de3bc9996e37e13d5e2fe4e6b",
+    "framework": "8.14",
+    "commit": "7bdeaed5266c7a718ee913e4f9df0bef447ba311",
+    "sha256": "77d70ed742392202d660e74779cd5c6b7dd9541246e7e355afd6328fb8190894",
     "platforms": [
      "linux/amd64",
      "linux/arm64"
@@ -2101,10 +2101,16 @@
     "held": "pinned",
     "proof": {
      "walk": "agent-walk/2",
-     "aerieos": "0.9.0-dev.8005+d829e45",
-     "at": "2026-12-27",
-     "result": "eb3603008bc16a0fcd9683e80999bed264b4e6a716ec202b6c5371c10b4b8796"
+     "aerieos": "0.9.0-dev.8089+2dac61f",
+     "at": "2026-12-29",
+     "result": "cdae14d1da6ec1d57860a6effa282140ed26e0dadb63cc0a40eda2108ae20fff"
     }
+   },
+   "proof": {
+    "walk": "agent-walk/2",
+    "aerieos": "0.9.0-dev.8089+2dac61f",
+    "at": "2026-12-29",
+    "result": "cdae14d1da6ec1d57860a6effa282140ed26e0dadb63cc0a40eda2108ae20fff"
    }
   },
   {
