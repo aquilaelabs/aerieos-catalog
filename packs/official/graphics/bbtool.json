@@ -77,9 +77,9 @@
    },
    "fetch": [
     {
-     "sha256": "77cd33eca32b54057a507887b65587c8f30356b8816695f141cad3d9eddc7585",
+     "sha256": "ac41264692adfcb9745cf8d4ef3d0bda0434f1dd7171b86dfad606eb7c787ea1",
      "url": "https://github.com/ImageMagick/ImageMagick/releases/download/{version}/ImageMagick-{version}-x86_64.AppImage",
-     "version": "7.1.2-38",
+     "version": "7.1.2-39",
      "to": "dl/magick.AppImage",
      "platform": "linux/amd64",
      "track": {
@@ -171,6 +171,6 @@
   "updatable": true,
   "tool": "graphics",
   "reports": "magick",
-  "rev": 4
+  "rev": 5
  }
 }

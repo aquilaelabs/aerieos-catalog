@@ -1,6 +1,46 @@
 {
  "history": [
   {
+   "on": "2026-12-30",
+   "version": "2.7.0",
+   "was": "2.5.1",
+   "moved": [
+    {
+     "what": "dl/opencode.tar.gz for linux/amd64",
+     "from": "2.5.1 44fb9fb3de61",
+     "to": "2.7.0 da3079ad0a80"
+    },
+    {
+     "what": "dl/opencode-baseline.tar.gz for linux/amd64",
+     "from": "2.5.1 44fb9fb3de61",
+     "to": "2.7.0 da3079ad0a80"
+    },
+    {
+     "what": "dl/opencode.tar.gz for linux/arm64",
+     "from": "2.5.1 6afc1b953127",
+     "to": "2.7.0 15ed34ebf682"
+    },
+    {
+     "what": "dl/opencode-musl.tar.gz for linux-musl/amd64",
+     "from": "2.5.1 f63eb18f6298",
+     "to": "2.7.0 36e0e3b5ab66"
+    },
+    {
+     "what": "dl/opencode-baseline-musl.tar.gz for linux-musl/amd64",
+     "from": "2.5.1 f63eb18f6298",
+     "to": "2.7.0 36e0e3b5ab66"
+    },
+    {
+     "what": "dl/opencode-musl.tar.gz for linux-musl/arm64",
+     "from": "2.5.1 befa94dd732d",
+     "to": "2.7.0 f20b75477ccf"
+    }
+   ],
+   "notes": "### Highlights\n\n- **Call OpenCode from Code Mode**: Scripts can now call allowlisted OpenCode API routes with `fetch(\"opencode:///api/...\")`, controlled by the new `opencode_api` permission. ([#76688](https://github.com/anomalyco/opencode/pull/76688), [#76081](https://github.com/anomalyco/opencode/pull/76081), [#77067](https://github.com/anomalyco/opencode/pull/77067), [#77072](https://github.com/anomalyco/opencode/pull/77072))\n- **Web fetching moves into Code Mode**: Replaced the standalone `webfetch` tool with `fetch()` inside Code Mode, still gated by the `webfetch` permission, and enabled `execute` on `explore` by default. ([#75741](https://github.com/anomalyco/opencode/pull/75741), [#75480](https://github.com/anomalyco/opencode/pull/75480), [#77063](https://github.com/anomalyco/opencode/pull/77063))\n- **Subagents and background jobs stay in sync**: Subagents now wait for their background work before reporting, `persistent: true` keeps servers running, and compaction checkpoints retain subagents and active jobs. ([#75744](https://github.com/anomalyco/opencode/pull/75744), [#75467](https://github.com/anomalyco/opencode/pull/75467))\n- **Cleaner Markdown tables on Desktop**: Tables now use balanced column sizing, break out of narrow prose columns with soft edge fades, and reflow live as you resize panes. ([#75195](https://github.com/anomalyco/opencode/pull/75195), [#76767](https://github.com/anomalyco/opencode/pull/76767), [#77029](https://github.com/anomalyco/opencode/pull/77029))\n\n### Upgrade notes\n\n- **Removed `webfetch` tool**: Web fetching now goes through Code Mode `fetch`, still gated by the `webfetch` permission. Built-in `explore` now allows `execute` by default; custom agents that deny `execute` need to allow it to fetch URLs directly. ([#75741](https://github.com/anomalyco/opencode/pull/75741), [#77063](https://github.com/anomalyco/opencode/pull/77063))\n- **New `opencode_api` permission**: `opencode://` requests use `opencode_api` (for example `POST /api/session`) instead of `shell` rules for `opencode api`. The built-in `plan` agent denies `opencode_api` by default, requests targeting other directories check `external_directory`, and saved approvals match the specific route pattern. Add an `opencode_api` rule if you restrict `shell` or run locked-down custom agents. ([#76081](https://github.com/anomalyco/opencode/pull/76081), [#76688](https://github.com/anomalyco/opencode/pull/76688), [#77067](https://github.com/anomalyco/opencode/pull/77067), [#77072](https://github.com/anomalyco/opencode/pull/77072))\n- **Graduated and removed flags**: `subagent_join`, `codemode_shell_timeout`, `opencode_api`, `compaction_jobs`, and `litellm_gateways` are now always on, and `no_project` was replaced by the experimental Desktop Home folder setting. Leftover `experimental.` entries in config are ignored, so `false` opt-outs no longer apply. ([#75744](https://github.com/anomalyco/opencode/pull/75744), [#75726](https://github.com/anomalyco/opencode/pull/75726), [#75467](https://github.com/anomalyco/opencode/pull/75467), [#75096](https://github.com/anomalyco/opencode/pull/75096), [#75716](https://github.com/anomalyco/opencode/pull/75716))\n- **Normalized Git project IDs**: Repositories with mixed-case remotes on major hosts or userless SCP remotes now share one project ID. Sessions, automations, saved permissions, and local artifacts move automatically. ([#75880](https://github.com/anomalyco/opencode/pull/75880), [#77079](https://github.com/anomalyco/opencode/pull/77079))\n- **CLI and header changes**: `opencode api` no longer appends a trailing newline when stdout is not a TTY, and custom provider/model `headers` now override default auth and `content-type` headers. ([#75796](https://github.com/anomalyco/opencode/pull/75796), [#76675](https://github.com/anomalyco/opencode/pull/76675))\n\n### Core\n\n#### Improvements",
+   "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
+   "after": "a9d2fd8186201a67a09ebd0f505bebc5c2e831e7"
+  },
+  {
    "on": "2026-12-13",
    "version": "2.5.1",
    "was": "2.5.0",
