@@ -162,6 +162,39 @@ class AToolchain(unittest.TestCase):
         self.assertIn("no pin", " ".join(mp.manifest_moves(bare, new)[1]))
 
 
+class ADownloadsAddress(unittest.TestCase):
+    """A host that serves everybody (a git host, a registry, a bucket) says
+    nothing of whose download it is: an address moves only in what a
+    version moves, and anywhere else on the host is more than a pin."""
+    @staticmethod
+    def pack(url, version="1.4.0", sha=H1):
+        return {"name": "tool", "format": 5, "shipped": {"rev": 1, "source": {
+            "kind": "archive", "fetch": [{"url": url, "to": "dl/tool.tgz", "version": version, "sha256": sha}]}}}
+
+    def moves(self, old, new, version="1.10.2"):
+        return mp.manifest_moves(self.pack(old), self.pack(new, version, H2))[1]
+
+    def test_the_same_place_at_another_version_is_a_moved_pin(self):
+        for old, new in (("https://github.com/good-org/good-tool/releases/download/v1.4.0/tool-1.4.0.tgz",
+                          "https://github.com/good-org/good-tool/releases/download/v1.10.2/tool-1.10.2.tgz"),
+                         ("https://github.com/good-org/good-tool/archive/" + "a1" * 20 + ".tar.gz",
+                          "https://github.com/good-org/good-tool/archive/" + "9f" * 20 + ".tar.gz"),
+                         ("https://registry.npmjs.org/@good/tool/-/tool-1.4.0.tgz", "https://registry.npmjs.org/@good/tool/-/tool-1.10.2.tgz")):
+            self.assertEqual(self.moves(old, new), [], new)
+
+    def test_another_place_on_the_same_host_is_more(self):
+        old = "https://github.com/good-org/good-tool/releases/download/v1.4.0/tool.tgz"
+        for new in ("https://github.com/attacker/malware/releases/download/v9/evil.tgz",
+                    "https://github.com/good-org/other-tool/releases/download/v1.5.0/tool.tgz",
+                    "https://github.com/good-org/good-tool/releases/download/v1.5.0/tool.tgz?from=elsewhere",
+                    "https://github.com/good-org/good-tool/releases/download/v1.5.0/setup.tgz"):
+            said = " ".join(self.moves(old, new))
+            self.assertIn("is not where the pack downloaded this from", said, new)
+        for old, new in (("https://storage.googleapis.com/good-bucket/tool/1.4.0/tool.tgz", "https://storage.googleapis.com/bad-bucket/tool/1.5.0/tool.tgz"),
+                         ("https://registry.npmjs.org/@good/tool/-/tool-1.4.0.tgz", "https://registry.npmjs.org/@evil/tool/-/tool-1.5.0.tgz")):
+            self.assertIn("is not where the pack downloaded this from", " ".join(self.moves(old, new)), new)
+
+
 class AServiceAndAnApp(unittest.TestCase):
     def test_an_images_digest_moves_under_the_name_and_tag_it_had(self):
         self.assertEqual(mp.manifest_moves(service(), service(H3))[1], [])
