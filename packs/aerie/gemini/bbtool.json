@@ -226,6 +226,9 @@
    },
    "login": [
     "agy"
+   ],
+   "present": [
+    ".gemini/antigravity-cli/antigravity-oauth-token-unified-session"
    ]
   },
   "skills": {
@@ -238,7 +241,7 @@
   }
  },
  "format": 8,
- "framework": "8.12",
+ "framework": "8.14",
  "install": {
   "fetch": [
    {
