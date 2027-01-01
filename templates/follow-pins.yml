@@ -34,7 +34,7 @@ jobs:
       contents: write
     env:
       PACK: "."
-      AERIEOS: v0.9.0-dev.8193
+      AERIEOS: v0.9.0-dev.8212
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, pinned by commit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, pinned by commit
