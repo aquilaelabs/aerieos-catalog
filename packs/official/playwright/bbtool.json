@@ -24,7 +24,7 @@
   "requires": [
    "node"
   ],
-  "rev": 4,
+  "rev": 5,
   "source": {
    "download": {
     "match": "Download url:\\s+(\\S+)",
@@ -43,19 +43,19 @@
    },
    "fetch": [
     {
-     "sha256": "b32ea4c01fcedb2ed06dbb1c220834880fd7429f5f34070430fd44f0d1ea4569",
-     "to": "dl/npm/playwright-1.66.0.tgz",
-     "url": "https://registry.npmjs.org/playwright/-/playwright-1.66.0.tgz"
+     "sha256": "572dae9215ae554dcb8356ca57ca636766ca7968bf0acee666156c06dc2af1c2",
+     "to": "dl/npm/playwright-1.66.1.tgz",
+     "url": "https://registry.npmjs.org/playwright/-/playwright-1.66.1.tgz"
     },
     {
-     "sha256": "48c71e982a7bfa578df2dd534f26aab915d19e85ea7aa931ea550da25ef30890",
-     "to": "dl/npm/playwright-core-1.66.0.tgz",
-     "url": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.0.tgz"
+     "sha256": "278b23535e0c0047aba3e773dc6733320afcc029d045664ee56b6e0d272ec743",
+     "to": "dl/npm/playwright-core-1.66.1.tgz",
+     "url": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.1.tgz"
     }
    ],
    "files": {
-    "dl/npm/package-lock.json": "{\"name\":\"entry\",\"lockfileVersion\":3,\"requires\":true,\"packages\":{\"\":{\"dependencies\":{\"playwright\":\"^1.66.0\"}},\"node_modules/playwright\":{\"version\":\"1.66.0\",\"resolved\":\"https://registry.npmjs.org/playwright/-/playwright-1.66.0.tgz\",\"integrity\":\"sha512-GG19jftmeefQi14e+ovv4xQP+ZSZubqV7ZMcszvP27vE9Ke2SX/RlwmToHvq+IWCTZnidHuEWgdG3j8tqgwTfg==\",\"license\":\"Apache-2.0\",\"dependencies\":{\"playwright-core\":\"1.66.0\"},\"bin\":{\"playwright\":\"cli.js\"},\"engines\":{\"node\":\">=20\"}},\"node_modules/playwright-core\":{\"version\":\"1.66.0\",\"resolved\":\"https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.0.tgz\",\"integrity\":\"sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==\",\"license\":\"Apache-2.0\",\"bin\":{\"playwright-core\":\"cli.js\"},\"engines\":{\"node\":\">=20\"}}}}\n",
-    "dl/npm/package.json": "{\n  \"private\": true,\n  \"dependencies\": {\n    \"playwright\": \"^1.66.0\"\n  }\n}\n"
+    "dl/npm/package-lock.json": "{\"name\":\"entry\",\"lockfileVersion\":3,\"requires\":true,\"packages\":{\"\":{\"dependencies\":{\"playwright\":\"^1.66.1\"}},\"node_modules/playwright\":{\"version\":\"1.66.1\",\"resolved\":\"https://registry.npmjs.org/playwright/-/playwright-1.66.1.tgz\",\"integrity\":\"sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw==\",\"license\":\"Apache-2.0\",\"dependencies\":{\"playwright-core\":\"1.66.1\"},\"bin\":{\"playwright\":\"cli.js\"},\"engines\":{\"node\":\">=20\"}},\"node_modules/playwright-core\":{\"version\":\"1.66.1\",\"resolved\":\"https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.1.tgz\",\"integrity\":\"sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==\",\"license\":\"Apache-2.0\",\"bin\":{\"playwright-core\":\"cli.js\"},\"engines\":{\"node\":\">=20\"}}}}\n",
+    "dl/npm/package.json": "{\n  \"private\": true,\n  \"dependencies\": {\n    \"playwright\": \"^1.66.1\"\n  }\n}\n"
    },
    "kind": "command",
    "link": {
